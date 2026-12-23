@@ -55,7 +55,9 @@ const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 app.disable('x-powered-by');
-app.set('trust proxy', 'loopback');
+// الثقة بالبروكسي الأمامي (Render/Railway/Fly/VPS + nginx) حتى يُقرأ البروتوكول الصحيح
+// من X-Forwarded-Proto، فتُبنى روابط إعادة التوجيه https://domain تلقائيًا بدون BASE_URL.
+app.set('trust proxy', true);
 
 app.use(express.json({ limit: '20kb' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' })); // callback آبل (form_post)
@@ -340,7 +342,7 @@ app.get('/api/health', (req, res) => {
     ok: dbOk,
     version: require('./package.json').version,
     commit,
-    baseUrl: (process.env.BASE_URL || '').replace(/\/+$/, '') || null,
+    baseUrl: baseUrl(req), // العنوان الفعّال المُستخدَم في روابط إعادة التوجيه (BASE_URL أو من الطلب)
     time: new Date().toISOString(),
   });
 });
