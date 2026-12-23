@@ -340,6 +340,7 @@ app.get('/api/health', (req, res) => {
     ok: dbOk,
     version: require('./package.json').version,
     commit,
+    baseUrl: (process.env.BASE_URL || '').replace(/\/+$/, '') || null,
     time: new Date().toISOString(),
   });
 });
