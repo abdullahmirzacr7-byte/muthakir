@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مُذاكِر — لوحة المدير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="admin">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/admin" class="brand-logo" style="text-decoration:none">
+        <span class="mark">م</span>
+        <span>مُذاكِر <span style="color:var(--muted);font-weight:500;font-size:.9rem">/ لوحة المدير</span></span>
+      </a>
+      <div class="topbar-right">
+        <a class="btn btn-ghost btn-sm" href="/app">حسابي</a>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="section-title">
+      <h2>نظرة عامة</h2>
+      <span id="refreshedAt"></span>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><div class="n" id="stUsers">—</div><div class="l">إجمالي المستخدمين</div></div>
+      <div class="stat"><div class="n" id="stStudents">—</div><div class="l">الطلاب</div></div>
+      <div class="stat"><div class="n" id="stPro">—</div><div class="l">مشتركو المميّز</div></div>
+      <div class="stat"><div class="n" id="stWeek">—</div><div class="l">جدد هذا الأسبوع</div></div>
+    </div>
+
+    <div class="section-title">
+      <h2>تحديثات الموقع</h2>
+      <span id="updVersion"></span>
+    </div>
+
+    <div class="card" style="margin-bottom:26px">
+      <div class="kv">
+        <div class="row"><span class="k">الحالة</span><span class="v" id="updState" style="direction:rtl;text-align:left">…</span></div>
+        <div class="row"><span class="k">المستودع</span><span class="v" id="updRepo">…</span></div>
+        <div class="row"><span class="k">الفرع</span><span class="v" id="updBranch">…</span></div>
+        <div class="row"><span class="k">آخر فحص</span><span class="v" id="updChecked">…</span></div>
+      </div>
+      <div class="prov-actions" style="flex-wrap:wrap">
+        <button type="button" class="btn btn-ghost btn-sm" id="updCheckBtn">فحص الآن</button>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="updApplyBtn">تحديث الآن</button>
+        <label class="switch"><input type="checkbox" id="updAuto" /> <span>تحديث تلقائي من GitHub</span></label>
+        <span class="prov-msg" id="updMsg"></span>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>تسجيل الدخول الاجتماعي</h2>
+      <span>Google · Apple · Microsoft · GitHub</span>
+    </div>
+
+    <div class="card" style="margin-bottom:26px">
+      <p style="margin-bottom:0">
+        أضف مفاتيح المزوّد ليظهر زرّه في صفحة الدخول مباشرةً (بدون إعادة تشغيل الخادم).
+        أنشئ التطبيق في لوحة المزوّد، ثم انسخ «رابط إعادة التوجيه» من هنا والصقه هناك، وارجع بلصق المفاتيح.
+      </p>
+      <div class="oauth-admin-list" id="oauthAdminList">
+        <div class="empty">جارٍ التحميل…</div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>المستخدمون</h2>
+      <span id="usersCount"></span>
+    </div>
+
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="ابحث بالاسم أو البريد الإلكتروني…" />
+      <button class="btn btn-ghost" id="refreshBtn">تحديث</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>الاسم</th>
+            <th>البريد الإلكتروني</th>
+            <th>الدور</th>
+            <th>الخطة</th>
+            <th>تاريخ التسجيل</th>
+            <th>آخر دخول</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody">
+          <tr><td colspan="7"><div class="empty">جارٍ التحميل…</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

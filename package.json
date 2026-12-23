@@ -1,0 +1,20 @@
+{
+  "name": "study-hub",
+  "version": "1.0.0",
+  "description": "مُذاكِر — منصة مراجعة الاختبارات وأوراق العمل والمشاريع",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "admin": "node scripts/create-admin.js",
+    "update": "node scripts/self-update.js"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

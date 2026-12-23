@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مُذاكِر — حسابي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body data-page="app">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/app" class="brand-logo" style="text-decoration:none">
+        <span class="mark">م</span>
+        <span>مُذاكِر</span>
+      </a>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span class="avatar" id="chipAvatar">؟</span>
+          <span class="name" id="chipName">…</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="hero">
+      <h1 id="heroTitle">أهلًا 👋</h1>
+      <p id="heroSub">حسابك جاهز. هذه هي النسخة الأساسية من المنصة — المحتوى والميزات قادمة قريبًا.</p>
+      <div class="row">
+        <span class="badge free" id="planBadge">الخطة: مجانية</span>
+        <span class="badge admin hidden" id="adminBadge">مدير المنصة</span>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <div>
+        <div class="section-title">
+          <h2>ما ينتظرك في مُذاكِر</h2>
+          <span>الميزات القادمة</span>
+        </div>
+
+        <div class="grid" id="featureGrid">
+          <article class="card feature">
+            <div class="ic">📝</div>
+            <h3>مراجعات الاختبارات</h3>
+            <p>ملخصات ومراجعات مرتبة حسب المادة والوحدة.</p>
+            <div class="card-foot">
+              <span class="badge free">مجاني</span>
+              <span class="badge soon">قريبًا</span>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="ic">📄</div>
+            <h3>أوراق العمل</h3>
+            <p>أوراق عمل قابلة للتحميل والحل مع نماذج إجابة.</p>
+            <div class="card-foot">
+              <span class="badge free">مجاني</span>
+              <span class="badge soon">قريبًا</span>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="ic">🎯</div>
+            <h3>اختبارات تدريبية</h3>
+            <p>اختبر نفسك مع تصحيح فوري وشرح للإجابات.</p>
+            <div class="card-foot">
+              <span class="badge free">مجاني</span>
+              <span class="badge soon">قريبًا</span>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="ic">🚀</div>
+            <h3>المشاريع</h3>
+            <p>أفكار مشاريع جاهزة مع خطوات التنفيذ ومعايير التقييم.</p>
+            <div class="card-foot">
+              <span class="badge pro">مميّز</span>
+              <span class="badge soon">قريبًا</span>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="ic">🗂️</div>
+            <h3>بطاقات المراجعة</h3>
+            <p>بطاقات سريعة لحفظ المصطلحات والمفاهيم.</p>
+            <div class="card-foot">
+              <span class="badge pro">مميّز</span>
+              <span class="badge soon">قريبًا</span>
+            </div>
+          </article>
+
+          <article class="card feature">
+            <div class="ic">📊</div>
+            <h3>تقارير التقدّم</h3>
+            <p>تابع نتائجك ونقاط ضعفك لتحدد أولويات المراجعة.</p>
+            <div class="card-foot">
+              <span class="badge pro">مميّز</span>
+              <span class="badge soon">قريبًا</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside>
+        <div class="section-title">
+          <h2>حسابي</h2>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="kv">
+            <div class="row"><span class="k">الاسم</span><span class="v" id="accName">…</span></div>
+            <div class="row"><span class="k">البريد الإلكتروني</span><span class="v" id="accEmail">…</span></div>
+            <div class="row"><span class="k">نوع الحساب</span><span class="v" id="accRole">…</span></div>
+            <div class="row"><span class="k">الخطة</span><span class="v" id="accPlan">…</span></div>
+            <div class="row"><span class="k">عضو منذ</span><span class="v" id="accSince">…</span></div>
+          </div>
+        </div>
+
+        <div class="card" id="adminCard" style="margin-bottom:16px; display:none">
+          <div class="ic">🛡️</div>
+          <h3>لوحة المدير</h3>
+          <p>إدارة المستخدمين وإصدار رموز الاشتراك.</p>
+          <div class="card-foot">
+            <a class="btn btn-primary btn-sm" href="/admin" style="width:100%">فتح لوحة المدير</a>
+          </div>
+        </div>
+
+        <div class="card soft">
+          <div class="ic">✨</div>
+          <h3>الاشتراك المميّز</h3>
+          <p>افتح كل الميزات: المشاريع، بطاقات المراجعة، التقارير، وأوراق العمل المميزة — عبر رمز تفعيل.</p>
+          <div class="card-foot">
+            <button class="btn btn-ghost btn-sm" id="redeemBtn" style="width:100%">عندي رمز تفعيل</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

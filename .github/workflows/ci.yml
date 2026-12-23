@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Syntax check
+        run: |
+          for f in server.js src/*.js scripts/*.js public/js/*.js; do
+            node --check "$f"
+          done
+
+      - name: Smoke test
+        run: |
+          PORT=3999 node server.js &
+          sleep 2
+          curl -sf http://localhost:3999/api/auth/providers
+          curl -sf -o /dev/null http://localhost:3999/
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3999/app)" = "302"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3999/api/admin/stats)" = "401"
+          echo "✔ smoke test passed"

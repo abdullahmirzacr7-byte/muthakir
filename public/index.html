@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مُذاكِر — تسجيل الدخول</title>
+  <meta name="description" content="مُذاكِر: منصّتك لمراجعة الاختبارات وأوراق العمل والمشاريع." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="auth-shell">
+
+    <!-- اللوحة التعريفية -->
+    <aside class="brand-panel">
+      <span class="ring r1"></span>
+      <span class="ring r2"></span>
+
+      <div class="brand-logo">
+        <span class="mark">م</span>
+        <span>مُذاكِر</span>
+      </div>
+
+      <div class="brand-copy">
+        <h1>راجع بذكاء،<br><em>واحصل على الدرجة كاملة.</em></h1>
+        <p>كل ما تحتاجه للمدرسة في مكان واحد: مراجعات الاختبارات، أوراق العمل، والمشاريع.</p>
+
+        <ul class="feature-list">
+          <li><span class="ic">📝</span> مراجعات وملخصات لكل مادة ودرس</li>
+          <li><span class="ic">📄</span> أوراق عمل قابلة للتحميل والحل</li>
+          <li><span class="ic">🚀</span> مشاريع جاهزة مع خطوات التنفيذ</li>
+          <li><span class="ic">🎯</span> اختبارات تدريبية وتصحيح فوري</li>
+        </ul>
+      </div>
+
+      <div class="brand-foot">ابدأ مجانًا — وارفع مستواك بالاشتراك المميّز لاحقًا.</div>
+    </aside>
+
+    <!-- نموذج الدخول / إنشاء الحساب -->
+    <main class="form-panel">
+      <section class="auth-card">
+        <div class="brand-logo mobile-logo">
+          <span class="mark">م</span>
+          <span>مُذاكِر</span>
+        </div>
+
+        <div class="auth-head">
+          <h2 id="headTitle">مرحبًا بعودتك 👋</h2>
+          <p id="headSub">سجّل دخولك لمتابعة مراجعتك.</p>
+        </div>
+
+        <div class="tabs" data-active="login" role="tablist" aria-label="الدخول أو إنشاء حساب">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" id="tabLogin" class="active" role="tab" aria-selected="true">تسجيل الدخول</button>
+          <button type="button" id="tabSignup" role="tab" aria-selected="false">إنشاء حساب</button>
+        </div>
+
+        <div id="alertBox" class="alert hidden" role="alert" aria-live="polite"></div>
+
+        <!-- تسجيل الدخول الاجتماعي (تظهر الأزرار تلقائيًا للمزوّدين المفعّلين) -->
+        <div class="oauth-list hidden" id="oauthList"></div>
+        <div class="divider hidden" id="oauthDivider"><span>أو أكمل بالبريد الإلكتروني</span></div>
+
+        <!-- تسجيل الدخول -->
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">البريد الإلكتروني</label>
+            <input id="loginEmail" name="email" type="email" inputmode="email" dir="ltr"
+                   autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field with-eye">
+            <label for="loginPassword">كلمة المرور</label>
+            <div class="input-wrap">
+              <input id="loginPassword" name="password" type="password" dir="ltr"
+                     autocomplete="current-password" placeholder="••••••••" required />
+              <button type="button" class="eye-btn" data-eye="loginPassword" aria-label="إظهار كلمة المرور">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="loginBtn">
+            <span class="btn-label">دخول</span>
+          </button>
+          <p class="auth-foot">ما عندك حساب؟ <a href="#" id="goSignup">أنشئ حسابًا مجانيًا</a></p>
+        </form>
+
+        <!-- إنشاء حساب -->
+        <form id="signupForm" class="hidden" novalidate>
+          <div class="field">
+            <label for="signupName">الاسم الكامل</label>
+            <input id="signupName" name="name" type="text" autocomplete="name"
+                   placeholder="مثال: عبدالله محمد" maxlength="50" required />
+          </div>
+          <div class="field">
+            <label for="signupEmail">البريد الإلكتروني</label>
+            <input id="signupEmail" name="email" type="email" inputmode="email" dir="ltr"
+                   autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field with-eye">
+            <label for="signupPassword">كلمة المرور</label>
+            <div class="input-wrap">
+              <input id="signupPassword" name="password" type="password" dir="ltr"
+                     autocomplete="new-password" placeholder="8 أحرف على الأقل" required />
+              <button type="button" class="eye-btn" data-eye="signupPassword" aria-label="إظهار كلمة المرور">👁</button>
+            </div>
+            <div class="hint">8 أحرف على الأقل، وتحتوي على أحرف وأرقام.</div>
+          </div>
+          <div class="field with-eye">
+            <label for="signupConfirm">تأكيد كلمة المرور</label>
+            <div class="input-wrap">
+              <input id="signupConfirm" name="confirm" type="password" dir="ltr"
+                     autocomplete="new-password" placeholder="أعد كتابة كلمة المرور" required />
+              <button type="button" class="eye-btn" data-eye="signupConfirm" aria-label="إظهار كلمة المرور">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="signupBtn">
+            <span class="btn-label">إنشاء الحساب</span>
+          </button>
+          <p class="auth-foot">عندك حساب؟ <a href="#" id="goLogin">سجّل الدخول</a></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+'use strict';
+
+const crypto = require('node:crypto');
+const { db } = require('./db');
+
+const SESSION_DAYS = 30;
+const COOKIE_NAME = 'mz_sid';
+
+/* ---------- كلمات المرور (scrypt) ---------- */
+
+function hashPassword(plain) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const key = crypto.scryptSync(String(plain).normalize('NFKC'), salt, 64).toString('hex');
+  return `scrypt$${salt}$${key}`;
+}
+
+function verifyPassword(plain, stored) {
+  try {
+    const [alg, salt, key] = String(stored).split('$');
+    if (alg !== 'scrypt' || !salt || !key) return false;
+    const got = crypto.scryptSync(String(plain).normalize('NFKC'), salt, 64);
+    const want = Buffer.from(key, 'hex');
+    return got.length === want.length && crypto.timingSafeEqual(got, want);
+  } catch {
+    return false;
+  }
+}
+
+/* ---------- الجلسات ---------- */
+
+const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
+
+function createSession(userId) {
+  const token = crypto.randomBytes(32).toString('hex');
+  const now = new Date();
+  const expires = new Date(now.getTime() + SESSION_DAYS * 86400 * 1000);
+  db.prepare(
+    'INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'
+  ).run(sha256(token), userId, now.toISOString(), expires.toISOString());
+  return { token, maxAgeSec: SESSION_DAYS * 86400 };
+}
+
+function destroySession(token) {
+  if (!token) return;
+  db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(token));
+}
+
+function userFromToken(token) {
+  if (!token) return null;
+  const row = db
+    .prepare(
+      `SELECT u.id, u.name, u.email, u.role, u.plan, u.plan_expires_at, u.is_active, u.created_at, u.last_login_at,
+              s.expires_at AS session_expires
+         FROM sessions s JOIN users u ON u.id = s.user_id
+        WHERE s.token_hash = ?`
+    )
+    .get(sha256(token));
+  if (!row) return null;
+  if (new Date(row.session_expires).getTime() < Date.now() || !row.is_active) {
+    destroySession(token);
+    return null;
+  }
+  return row;
+}
+
+function parseCookies(req) {
+  const out = {};
+  const header = req.headers.cookie;
+  if (!header) return out;
+  for (const part of header.split(';')) {
+    const i = part.indexOf('=');
+    if (i < 0) continue;
+    const k = part.slice(0, i).trim();
+    const v = part.slice(i + 1).trim();
+    try { out[k] = decodeURIComponent(v); } catch { out[k] = v; }
+  }
+  return out;
+}
+
+function setSessionCookie(res, token, maxAgeSec) {
+  res.setHeader(
+    'Set-Cookie',
+    `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`
+  );
+}
+
+function clearSessionCookie(res) {
+  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+}
+
+function publicUser(u) {
+  return {
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    role: u.role,
+    plan: u.plan,
+    planExpiresAt: u.plan_expires_at || null,
+    createdAt: u.created_at,
+  };
+}
+
+module.exports = {
+  COOKIE_NAME,
+  hashPassword,
+  verifyPassword,
+  createSession,
+  destroySession,
+  userFromToken,
+  parseCookies,
+  setSessionCookie,
+  clearSessionCookie,
+  publicUser,
+};
