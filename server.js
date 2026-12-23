@@ -326,6 +326,24 @@ app.post('/api/admin/update/auto', requireAdminApi, (req, res) => {
   res.json({ autoUpdate: autoUpdateEnabled() });
 });
 
+/* ---------- فحص سلامة الخدمة (للمراقبة والتحقق من النشر) ---------- */
+
+app.get('/api/health', (req, res) => {
+  let dbOk = true;
+  try {
+    db.prepare('SELECT 1 AS x').get();
+  } catch {
+    dbOk = false;
+  }
+  const commit = (process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null;
+  res.status(dbOk ? 200 : 500).json({
+    ok: dbOk,
+    version: require('./package.json').version,
+    commit,
+    time: new Date().toISOString(),
+  });
+});
+
 /* ---------- الصفحات ---------- */
 
 const page = (name) => path.join(PUBLIC_DIR, name);

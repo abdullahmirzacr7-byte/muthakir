@@ -31,6 +31,7 @@ jobs:
           PORT=3999 node server.js &
           sleep 2
           curl -sf http://localhost:3999/api/auth/providers
+          curl -sf http://localhost:3999/api/health
           curl -sf -o /dev/null http://localhost:3999/
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3999/app)" = "302"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3999/api/admin/stats)" = "401"
