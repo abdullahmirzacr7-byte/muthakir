@@ -2,6 +2,8 @@
 
 منصّة عربية (RTL) لمراجعة الاختبارات: حسابات طلاب، لوحة مدير، تسجيل دخول اجتماعي (Google · Apple · Microsoft · GitHub)، قاعدة بيانات جاهزة لرموز الاشتراك، وتحديث تلقائي من GitHub.
 
+**قاعدة البيانات:** PostgreSQL في الإنتاج (`DATABASE_URL`) أو SQLite محليًا بلا أي إعداد — نفس الكود ونفس الاستعلامات.
+
 > **الحالة:** النسخة الأساسية — الحسابات والدخول ولوحة المدير جاهزة. المحتوى (مراجعات، أوراق عمل، مشاريع) هو الخطوة القادمة.
 
 ---
@@ -46,6 +48,7 @@ npm run admin -- --name "اسمك" --email "you@example.com" --password "***"
 
 > بياناتك آمنة: التحديث لا يلمس `data/` (قاعدة البيانات) ولا `.env` — هذه الملفات مستثناة في `.gitignore` ولا تُرفع للمستودع أبدًا.
 > التحديث التلقائي يعمل فقط عندما يكون المشروع نسخة Git مرتبطة بمستودع (`git clone`). أما من حمّل ZIP فنزّل ZIP جديدًا.
+> **على Render** يتكفّل Render بالنشر تلقائيًا من GitHub عند كل دفعة — التحديث الذاتي داخل الخادم يُعطَّل هناك تلقائيًا.
 
 ---
 
@@ -57,8 +60,8 @@ npm run admin -- --name "اسمك" --email "you@example.com" --password "***"
 1. ارفع المستودع على GitHub (عام أو خاص).
 2. Render → **New → Web Service** → اختر المستودع.
 3. Build Command: `npm install` · Start Command: `npm start`.
-4. Environment: `BASE_URL=https://your-site.onrender.com` (و `PORT` تعطيه الاستضافة).
-5. أضف **Persistent Disk** مثبتًا على مسار `data` عشان ما تنمسح قاعدة البيانات عند إعادة النشر.
+4. Render → **New → Postgres** (خطة مجانية 90 يومًا) → انسخ **Internal Database URL** → أضفها في Environment باسم `DATABASE_URL` (و`BASE_URL` اختياري — يُحسب تلقائيًا من الطلب).
+5. Environment: `ADMIN_EMAIL` + `ADMIN_PASSWORD` (ينشئان حساب المدير تلقائيًا عند الإقلاع).
 6. في Google Cloud Console وغيره من المزوّدين: أضف رابط إعادة التوجيه الجديد `https://your-site.onrender.com/api/auth/oauth/google/callback` (لوحة المدير تعرض الروابط الجديدة تلقائيًا حسب `BASE_URL`).
 
 **VPS (بسيط):**
@@ -76,7 +79,8 @@ PORT=3000 BASE_URL=https://your-domain.com npm start   # مع systemd / pm2
 
 ```
 server.js                الخادم (Express) + كل المسارات
-src/db.js                قاعدة البيانات SQLite (data/muthakir.db) + الجداول
+src/db.js                طبقة البيانات: PostgreSQL (pg pool) أو SQLite محلي + Migrations
+migrations/*.sql         تغييرات المخطط لـ PostgreSQL (تُطبَّق تلقائيًا عند الإقلاع)
 src/auth.js              تشفير كلمات المرور (scrypt) + الجلسات + الكوكيز
 src/oauth.js             تسجيل الدخول الاجتماعي (Google · Apple · Microsoft · GitHub)
 src/update.js            فحص وتطبيق تحديثات GitHub + إعادة التشغيل
@@ -84,6 +88,10 @@ src/config.js            قراءة ملف .env بدون مكتبات
 scripts/create-admin.js  إنشاء/تحديث حساب المدير
 scripts/restart.js       إعادة تشغيل الخادم بعد التحديث
 scripts/self-update.js   تحديث يدوي (npm run update)
+scripts/migrate-sqlite-to-pg.js  نقل بيانات SQLite → PostgreSQL (npm run migrate:pg)
+scripts/smoke.js         اختبار دخاني شامل يعمل على المحركين (npm run smoke)
+docs/PROJECT_PROGRESS.md التدقيق + خارطة الطريق + سجل التقدم
+docs/POSTGRES.md         خطوات PostgreSQL والترحيل
 public/index.html        صفحة تسجيل الدخول / إنشاء حساب
 public/app.html          لوحة الحساب (بعد الدخول)
 public/admin.html        لوحة المدير (للمدير فقط)
@@ -92,6 +100,19 @@ public/js/*.js           منطق الواجهات
 .github/workflows/ci.yml فحص تلقائي للكود + اختبار تشغيل عند كل دفعة
 OAUTH-SETUP.md           خطوات تسجيل الدخول الاجتماعي لكل مزوّد
 ```
+
+## قاعدة البيانات: PostgreSQL + SQLite
+
+| الوضع | متى | الإعداد |
+|---|---|---|
+| **PostgreSQL** (الإنتاج) | عند وجود `DATABASE_URL` | رابط اتصال واحد |
+| SQLite محلي | بدون `DATABASE_URL` | صفر إعداد — `data/muthakir.db` |
+
+- Pool اتصالات عبر `pg` + SSL تلقائي للاتصالات خارج الجهاز.
+- **Migrations** في `migrations/*.sql` تُطبَّق تلقائيًا عند تشغيل الخادم (جدول `schema_migrations`).
+- كل الاستعلامات Parameterized (لا SQL Injection).
+- نقل بياناتك من SQLite إلى PostgreSQL: `DATABASE_URL="..." npm run migrate:pg` (مع الحفاظ على المعرّفات + آمنة للإعادة).
+- خطوات Render والنسخ الاحتياطي في **`docs/POSTGRES.md`**.
 
 ## الجداول
 
@@ -122,6 +143,9 @@ OAUTH-SETUP.md           خطوات تسجيل الدخول الاجتماعي �
 | `PORT` | منفذ الخادم (افتراضي 3000) |
 | `BASE_URL` | العنوان العام للموقع (يُستخدم في روابط إعادة التوجيه) |
 | `AUTO_UPDATE` | `0` يوقف التحديث التلقائي من GitHub |
+| `DATABASE_URL` | رابط PostgreSQL — بدونها يعمل الموقع على SQLite محلي |
+| `PGSSL` | `auto` (افتراضي) \| `require` \| `disable` |
+| `PG_POOL_MAX` | أقصى اتصالات في الـ Pool (افتراضي 5) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | إنشاء (أو ضبط) حساب المدير تلقائيًا عند التشغيل — ضروري على الاستضافات بدون طرفية مثل Render |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | مفاتيح Google (بديل عن حفظها من لوحة المدير) |
 | `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` | مفاتيح Microsoft |

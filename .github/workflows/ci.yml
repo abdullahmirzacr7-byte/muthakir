@@ -7,8 +7,33 @@ on:
   workflow_dispatch:
 
 jobs:
-  check:
+  test:
+    name: tests (${{ matrix.db }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [sqlite, postgres]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: muthakir
+          POSTGRES_PASSWORD: muthakir_test_pw
+          POSTGRES_DB: muthakir_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U muthakir"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    env:
+      PORT: 3999
+      ADMIN_EMAIL: admin@ci.local
+      ADMIN_PASSWORD: CiAdminPass123
+      ADMIN_NAME: CI Admin
+      DATABASE_URL: ${{ matrix.db == 'postgres' && 'postgres://muthakir:muthakir_test_pw@localhost:5432/muthakir_test' || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -26,13 +51,61 @@ jobs:
             node --check "$f"
           done
 
-      - name: Smoke test
+      - name: Smoke test (${{ matrix.db }})
         run: |
-          PORT=3999 node server.js &
-          sleep 2
-          curl -sf http://localhost:3999/api/auth/providers
-          curl -sf http://localhost:3999/api/health
-          curl -sf -o /dev/null http://localhost:3999/
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3999/app)" = "302"
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:3999/api/admin/stats)" = "401"
-          echo "✔ smoke test passed"
+          node server.js &
+          sleep 3
+          SMOKE_BASE=http://localhost:3999 node scripts/smoke.js
+          kill %1
+
+  migration:
+    name: sqlite → postgres migration
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: muthakir
+          POSTGRES_PASSWORD: muthakir_test_pw
+          POSTGRES_DB: muthakir_mig
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U muthakir"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Seed SQLite database
+        run: |
+          node scripts/create-admin.js --name "CI Admin" --email admin@ci.local --password CiAdminPass123
+          node scripts/create-admin.js --name "CI Student" --email student@ci.local --password StudentPass123
+
+      - name: Migrate SQLite → PostgreSQL (مرّتين للتأكد من أنها آمنة للإعادة)
+        env:
+          DATABASE_URL: postgres://muthakir:muthakir_test_pw@localhost:5432/muthakir_mig
+        run: |
+          node scripts/migrate-sqlite-to-pg.js
+          node scripts/migrate-sqlite-to-pg.js
+
+      - name: Verify migrated data works on the app
+        env:
+          PORT: 3998
+          DATABASE_URL: postgres://muthakir:muthakir_test_pw@localhost:5432/muthakir_mig
+          ADMIN_EMAIL: admin@ci.local
+          ADMIN_PASSWORD: CiAdminPass123
+        run: |
+          node server.js &
+          sleep 3
+          SMOKE_BASE=http://localhost:3998 node scripts/smoke.js
+          kill %1

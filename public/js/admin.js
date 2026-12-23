@@ -218,6 +218,19 @@ function renderUpdate(d) {
   const applyBtn = $('#updApplyBtn');
   state.style.color = '';
 
+  $('#updAuto').disabled = !!d.managed;
+  $('#updCheckBtn').disabled = !!d.managed;
+
+  if (d.managed) {
+    state.textContent = 'Render ينشر التحديثات تلقائيًا من GitHub عند كل دفعة ✓';
+    state.style.color = 'var(--ok)';
+    applyBtn.classList.add('hidden');
+    $('#updRepo').textContent = 'GitHub → Render';
+    $('#updBranch').textContent = 'main';
+    $('#updChecked').textContent = '—';
+    return;
+  }
+
   if (!repo.isGit) {
     state.textContent = 'التحديث التلقائي غير متاح — المجلد ليس نسخة Git';
     applyBtn.classList.add('hidden');

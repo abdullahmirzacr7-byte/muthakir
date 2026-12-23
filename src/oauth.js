@@ -10,7 +10,7 @@
 
 const crypto = require('node:crypto');
 const fs = require('node:fs');
-const { db } = require('./db');
+const db = require('./db');
 
 /* ============================================================
    المزوّدون
@@ -94,34 +94,43 @@ const URL_ENV = { authorize: 'AUTH', token: 'TOKEN', userinfo: 'USERINFO', email
    إعدادات (قاعدة البيانات + .env)
    ============================================================ */
 
-function getSetting(key) {
-  const row = db.prepare('SELECT value FROM settings WHERE key = ?').get(key);
+async function getSetting(key) {
+  const row = await db.get('SELECT value FROM settings WHERE key = ?', [key]);
   return row ? row.value : '';
 }
 
-function setSetting(key, value) {
+async function setSetting(key, value) {
   if (value === '' || value == null) {
-    db.prepare('DELETE FROM settings WHERE key = ?').run(key);
+    await db.run('DELETE FROM settings WHERE key = ?', [key]);
   } else {
-    db.prepare(
-      'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value'
-    ).run(key, String(value));
+    await db.run(
+      'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
+      [key, String(value)]
+    );
   }
 }
 
-function getCredentials(id) {
+/** قراءة كل الإعدادات مرة واحدة (لتقليل الاستعلامات) */
+async function readSettings() {
+  const rows = await db.all('SELECT key, value FROM settings');
+  const map = {};
+  for (const r of rows) map[r.key] = r.value;
+  return map;
+}
+
+function getCredentials(id, settings = {}) {
   const p = PROVIDERS[id];
   if (!p) return null;
   const creds = {};
   for (const f of p.fields) {
     const envName = p.env[f.key];
-    creds[f.key] = (envName && process.env[envName]) || getSetting(`oauth.${id}.${f.key}`) || '';
+    creds[f.key] = (envName && process.env[envName]) || settings[`oauth.${id}.${f.key}`] || '';
   }
   creds.enabled = p.fields.filter((f) => f.required).every((f) => !!creds[f.key]);
   return creds;
 }
 
-function setCredentials(id, values) {
+async function setCredentials(id, values) {
   const p = PROVIDERS[id];
   if (!p) return false;
   for (const f of p.fields) {
@@ -129,7 +138,7 @@ function setCredentials(id, values) {
     const raw = String(values[f.key] ?? '').trim();
     // الحقول السرية الفارغة تعني: أبقِ القيمة المحفوظة كما هي
     if (f.secret && raw === '') continue;
-    setSetting(`oauth.${id}.${f.key}`, raw);
+    await setSetting(`oauth.${id}.${f.key}`, raw);
   }
   return true;
 }
@@ -143,18 +152,20 @@ function callbackUrl(id, baseUrl) {
   return `${baseUrl}/api/auth/oauth/${id}/callback`;
 }
 
-function publicProviders() {
+async function publicProviders() {
+  const settings = await readSettings();
   return Object.keys(PROVIDERS)
-    .filter((id) => getCredentials(id).enabled)
+    .filter((id) => getCredentials(id, settings).enabled)
     .map((id) => ({ id, label: PROVIDERS[id].label }));
 }
 
-function describe(baseUrl) {
+async function describe(baseUrl) {
+  const settings = await readSettings();
   return Object.keys(PROVIDERS).map((id) => {
     const p = PROVIDERS[id];
-    const creds = getCredentials(id);
+    const creds = getCredentials(id, settings);
     const fromEnv = p.fields.some((f) => p.env[f.key] && process.env[p.env[f.key]]);
-    const fromDb = p.fields.some((f) => getSetting(`oauth.${id}.${f.key}`));
+    const fromDb = p.fields.some((f) => settings[`oauth.${id}.${f.key}`]);
     return {
       id,
       label: p.label,
@@ -356,7 +367,7 @@ async function fetchProfile(id, creds, tokenData, extraUser) {
    إنشاء/ربط المستخدم
    ============================================================ */
 
-function signIn(provider, profile) {
+async function signIn(provider, profile) {
   const now = new Date().toISOString();
   const email = String(profile.email || '').trim().toLowerCase();
   if (!profile.providerId || !email) {
@@ -366,12 +377,11 @@ function signIn(provider, profile) {
   }
 
   // 1) حساب مرتبط بهذا المزوّد من قبل
-  const linked = db
-    .prepare(
-      `SELECT u.* FROM oauth_accounts a JOIN users u ON u.id = a.user_id
-        WHERE a.provider = ? AND a.provider_user_id = ?`
-    )
-    .get(provider, profile.providerId);
+  const linked = await db.get(
+    `SELECT u.* FROM oauth_accounts a JOIN users u ON u.id = a.user_id
+      WHERE a.provider = ? AND a.provider_user_id = ?`,
+    [provider, profile.providerId]
+  );
 
   if (linked) {
     if (!linked.is_active) {
@@ -379,12 +389,12 @@ function signIn(provider, profile) {
       e.code = 'inactive';
       throw e;
     }
-    db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').run(now, linked.id);
+    await db.run('UPDATE users SET last_login_at = ? WHERE id = ?', [now, linked.id]);
     return linked;
   }
 
   // 2) حساب محلي بنفس البريد → نربطه بالمزوّد وندخله
-  let user = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+  let user = await db.get('SELECT * FROM users WHERE email = ?', [email]);
 
   if (user) {
     if (!user.is_active) {
@@ -392,23 +402,24 @@ function signIn(provider, profile) {
       e.code = 'inactive';
       throw e;
     }
-    db.prepare('UPDATE users SET last_login_at = ? WHERE id = ?').run(now, user.id);
+    await db.run('UPDATE users SET last_login_at = ? WHERE id = ?', [now, user.id]);
   } else {
     // 3) مستخدم جديد: حساب طالب مجاني بدون كلمة مرور (قيمة غير صالحة للتحقق = لا يمكن الدخول بكلمة مرور)
     const name = String(profile.name || email.split('@')[0]).trim().slice(0, 50) || 'طالب';
-    const info = db
-      .prepare(
-        `INSERT INTO users (name, email, password_hash, role, plan, created_at, last_login_at)
-         VALUES (?, ?, ?, 'student', 'free', ?, ?)`
-      )
-      .run(name, email, `oauth$${crypto.randomBytes(24).toString('hex')}`, now, now);
-    user = db.prepare('SELECT * FROM users WHERE id = ?').get(info.lastInsertRowid);
+    const id = await db.insert(
+      `INSERT INTO users (name, email, password_hash, role, plan, created_at, last_login_at)
+       VALUES (?, ?, ?, 'student', 'free', ?, ?)`,
+      [name, email, `oauth$${crypto.randomBytes(24).toString('hex')}`, now, now]
+    );
+    user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
   }
 
-  db.prepare(
-    `INSERT OR IGNORE INTO oauth_accounts (provider, provider_user_id, user_id, email, created_at)
-     VALUES (?, ?, ?, ?, ?)`
-  ).run(provider, profile.providerId, user.id, email, now);
+  await db.insertIgnore(
+    `INSERT INTO oauth_accounts (provider, provider_user_id, user_id, email, created_at)
+     VALUES (?, ?, ?, ?, ?)`,
+    [provider, profile.providerId, user.id, email, now],
+    'provider, provider_user_id'
+  );
 
   return user;
 }
@@ -419,6 +430,7 @@ module.exports = {
   setCredentials,
   getSetting,
   setSetting,
+  readSettings,
   callbackUrl,
   publicProviders,
   describe,

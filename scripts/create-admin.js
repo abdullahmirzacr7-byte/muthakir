@@ -2,6 +2,7 @@
 
 /**
  * إنشاء حساب المدير (أو إعادة تعيين كلمة مروره إن كان موجودًا).
+ * يعمل مع PostgreSQL (عند وجود DATABASE_URL) أو SQLite المحلي.
  *
  * الاستخدام:
  *   node scripts/create-admin.js --name "عبدالله" --email "admin@muthakir.app"
@@ -9,10 +10,9 @@
  */
 
 const crypto = require('node:crypto');
-const { db, initDb } = require('../src/db');
+require('../src/config').loadEnv();
+const db = require('../src/db');
 const auth = require('../src/auth');
-
-initDb();
 
 const args = process.argv.slice(2);
 const getArg = (flag) => {
@@ -38,23 +38,36 @@ if (password.length < 8) {
   process.exit(1);
 }
 
-const now = new Date().toISOString();
-const existing = db.prepare('SELECT id FROM users WHERE email = ?').get(email);
+(async () => {
+  try {
+    await db.initDb();
 
-if (existing) {
-  db.prepare(
-    "UPDATE users SET name = ?, password_hash = ?, role = 'admin', plan = 'pro', is_active = 1 WHERE id = ?"
-  ).run(name, auth.hashPassword(password), existing.id);
-  console.log(`\n✔ تم تحديث حساب المدير الموجود: ${email}`);
-} else {
-  db.prepare(
-    `INSERT INTO users (name, email, password_hash, role, plan, created_at)
-     VALUES (?, ?, ?, 'admin', 'pro', ?)`
-  ).run(name, email, auth.hashPassword(password), now);
-  console.log(`\n✔ تم إنشاء حساب المدير: ${email}`);
-}
+    const existing = await db.get('SELECT id FROM users WHERE email = ?', [email]);
 
-console.log(`  الاسم:        ${name}`);
-console.log(`  البريد:       ${email}`);
-console.log(`  كلمة المرور:  ${password}`);
-console.log('  احفظ كلمة المرور في مكان آمن — لن تُعرض مرة أخرى.\n');
+    if (existing) {
+      await db.run(
+        "UPDATE users SET name = ?, password_hash = ?, role = 'admin', plan = 'pro', is_active = TRUE WHERE id = ?",
+        [name, auth.hashPassword(password), existing.id]
+      );
+      console.log(`\n✔ تم تحديث حساب المدير الموجود: ${email}`);
+    } else {
+      await db.run(
+        `INSERT INTO users (name, email, password_hash, role, plan, created_at)
+         VALUES (?, ?, ?, 'admin', 'pro', ?)`,
+        [name, email, auth.hashPassword(password), new Date().toISOString()]
+      );
+      console.log(`\n✔ تم إنشاء حساب المدير: ${email}`);
+    }
+
+    console.log(`  الاسم:        ${name}`);
+    console.log(`  البريد:       ${email}`);
+    console.log(`  كلمة المرور:  ${password}`);
+    console.log(`  قاعدة البيانات: ${db.driver}`);
+    console.log('  احفظ كلمة المرور في مكان آمن — لن تُعرض مرة أخرى.\n');
+  } catch (err) {
+    console.error('✖ فشل إنشاء/تحديث حساب المدير:', err.message);
+    process.exitCode = 1;
+  } finally {
+    await db.close();
+  }
+})();

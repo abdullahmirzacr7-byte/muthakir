@@ -1,7 +1,7 @@
 'use strict';
 
 const crypto = require('node:crypto');
-const { db } = require('./db');
+const db = require('./db');
 
 const SESSION_DAYS = 30;
 const COOKIE_NAME = 'mz_sid';
@@ -30,34 +30,34 @@ function verifyPassword(plain, stored) {
 
 const sha256 = (s) => crypto.createHash('sha256').update(s).digest('hex');
 
-function createSession(userId) {
+async function createSession(userId) {
   const token = crypto.randomBytes(32).toString('hex');
   const now = new Date();
   const expires = new Date(now.getTime() + SESSION_DAYS * 86400 * 1000);
-  db.prepare(
-    'INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'
-  ).run(sha256(token), userId, now.toISOString(), expires.toISOString());
+  await db.run(
+    'INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)',
+    [sha256(token), userId, now.toISOString(), expires.toISOString()]
+  );
   return { token, maxAgeSec: SESSION_DAYS * 86400 };
 }
 
-function destroySession(token) {
+async function destroySession(token) {
   if (!token) return;
-  db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha256(token));
+  await db.run('DELETE FROM sessions WHERE token_hash = ?', [sha256(token)]);
 }
 
-function userFromToken(token) {
+async function userFromToken(token) {
   if (!token) return null;
-  const row = db
-    .prepare(
-      `SELECT u.id, u.name, u.email, u.role, u.plan, u.plan_expires_at, u.is_active, u.created_at, u.last_login_at,
-              s.expires_at AS session_expires
-         FROM sessions s JOIN users u ON u.id = s.user_id
-        WHERE s.token_hash = ?`
-    )
-    .get(sha256(token));
+  const row = await db.get(
+    `SELECT u.id, u.name, u.email, u.role, u.plan, u.plan_expires_at, u.is_active, u.created_at, u.last_login_at,
+            s.expires_at AS session_expires
+       FROM sessions s JOIN users u ON u.id = s.user_id
+      WHERE s.token_hash = ?`,
+    [sha256(token)]
+  );
   if (!row) return null;
   if (new Date(row.session_expires).getTime() < Date.now() || !row.is_active) {
-    destroySession(token);
+    await destroySession(token);
     return null;
   }
   return row;
@@ -77,15 +77,16 @@ function parseCookies(req) {
   return out;
 }
 
-function setSessionCookie(res, token, maxAgeSec) {
+/** secure = true تضيف خاصية Secure للكوكي (عند الاتصال عبر HTTPS) */
+function setSessionCookie(res, token, maxAgeSec, secure = false) {
   res.setHeader(
     'Set-Cookie',
-    `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}`
+    `${COOKIE_NAME}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSec}${secure ? '; Secure' : ''}`
   );
 }
 
-function clearSessionCookie(res) {
-  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`);
+function clearSessionCookie(res, secure = false) {
+  res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? '; Secure' : ''}`);
 }
 
 function publicUser(u) {

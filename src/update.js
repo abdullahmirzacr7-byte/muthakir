@@ -155,9 +155,9 @@ function scheduleRestart(delayMs = 600) {
 
 /** فحص دوري: إن وُجد تحديث نطبقه ونعيد التشغيل */
 function startAutoUpdate({ enabled, port, log = console.log }) {
-  if (!enabled()) return;
   const tick = async (first) => {
     try {
+      if (enabled && !(await enabled())) return;
       if (!(await repoInfo()).isGit) return;
       const s = await checkForUpdate({ force: true });
       if (s.available) {
