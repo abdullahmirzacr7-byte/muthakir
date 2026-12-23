@@ -13,6 +13,43 @@ const update = require('./src/update');
 
 initDb();
 
+/**
+ * حساب المدير من متغيرات البيئة — للاستضافات التي لا توفر طرفية (مثل Render).
+ * ADMIN_EMAIL + ADMIN_PASSWORD (+ ADMIN_NAME اختياري):
+ *   - ينشئ حساب المدير إن لم يوجد، أو يرقّي الحساب الموجود لنفس البريد إلى مدير.
+ *   - ADMIN_PASSWORD هي مصدر كلمة مرور المدير (تُحدَّث إن تغيّرت).
+ */
+(function ensureAdminFromEnv() {
+  const email = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const password = String(process.env.ADMIN_PASSWORD || '');
+  const name = String(process.env.ADMIN_NAME || 'مدير المنصة').trim() || 'مدير المنصة';
+  if (!email || !password) return;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    console.warn('[admin] ADMIN_EMAIL غير صالح — تم تجاهله.');
+    return;
+  }
+  if (password.length < 8) {
+    console.warn('[admin] ADMIN_PASSWORD يجب أن تكون 8 أحرف على الأقل — تم تجاهلها.');
+    return;
+  }
+  const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+  if (existing) {
+    const pwOk = auth.verifyPassword(password, existing.password_hash);
+    if (existing.role !== 'admin' || !existing.is_active || !pwOk) {
+      db.prepare(
+        "UPDATE users SET role = 'admin', is_active = 1, plan = 'pro', password_hash = ? WHERE id = ?"
+      ).run(pwOk ? existing.password_hash : auth.hashPassword(password), existing.id);
+      console.log(`[admin] تم ضبط حساب المدير من متغيرات البيئة: ${email}`);
+    }
+  } else {
+    db.prepare(
+      `INSERT INTO users (name, email, password_hash, role, plan, created_at)
+       VALUES (?, ?, ?, 'admin', 'pro', ?)`
+    ).run(name, email, auth.hashPassword(password), new Date().toISOString());
+    console.log(`[admin] تم إنشاء حساب المدير من متغيرات البيئة: ${email}`);
+  }
+})();
+
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');

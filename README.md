@@ -11,7 +11,7 @@
 **المتطلبات:** [Node.js 24 أو أحدث](https://nodejs.org) و Git (اختياري، لكن مفضّل ليعمل التحديث التلقائي).
 
 ```bash
-git clone <رابط-المستودع> muthakir
+git clone https://github.com/abdullahmirzacr7-byte/muthakir.git muthakir
 cd muthakir
 npm install
 npm start
@@ -64,7 +64,7 @@ npm run admin -- --name "اسمك" --email "you@example.com" --password "***"
 **VPS (بسيط):**
 
 ```bash
-git clone <رابط-المستودع> /opt/muthakir && cd /opt/muthakir
+git clone https://github.com/abdullahmirzacr7-byte/muthakir.git /opt/muthakir && cd /opt/muthakir
 npm install --omit=dev
 PORT=3000 BASE_URL=https://your-domain.com npm start   # مع systemd / pm2
 # ولا تنسَ reverse proxy (nginx/caddy) مع HTTPS
@@ -122,6 +122,7 @@ OAUTH-SETUP.md           خطوات تسجيل الدخول الاجتماعي �
 | `PORT` | منفذ الخادم (افتراضي 3000) |
 | `BASE_URL` | العنوان العام للموقع (يُستخدم في روابط إعادة التوجيه) |
 | `AUTO_UPDATE` | `0` يوقف التحديث التلقائي من GitHub |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_NAME` | إنشاء (أو ضبط) حساب المدير تلقائيًا عند التشغيل — ضروري على الاستضافات بدون طرفية مثل Render |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | مفاتيح Google (بديل عن حفظها من لوحة المدير) |
 | `MICROSOFT_CLIENT_ID` / `MICROSOFT_CLIENT_SECRET` | مفاتيح Microsoft |
 | `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | مفاتيح GitHub |
