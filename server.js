@@ -29,7 +29,14 @@ app.use(express.urlencoded({ extended: false, limit: '20kb' })); // callback آ�
 /* ---------- helpers ---------- */
 
 const now = () => new Date().toISOString();
-const baseUrl = (req) => (process.env.BASE_URL || `${req.protocol}://${req.get('host')}`).replace(/\/+$/, '');
+const baseUrl = (req) => {
+  // BASE_URL اختياري؛ لو نُسي البروتوكول (مثل "muthakir.onrender.com") نضيف https:// تلقائيًا
+  // لأن Google يرفض redirect_uri بلا بروتوكول أو بلا https.
+  let b = String(process.env.BASE_URL || '').trim();
+  if (!b) b = `${req.protocol}://${req.get('host')}`;
+  if (!/^https?:\/\//i.test(b)) b = `https://${b}`;
+  return b.replace(/\/+$/, '');
+};
 
 // حماية بسيطة من CSRF: أي طلب تعديل يجب أن يكون من نفس الأصل
 // (باستثناء callback المزوّدين — يأتي من نطاق المزوّد ومحمي بقيمة state)
