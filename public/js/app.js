@@ -267,6 +267,7 @@ async function viewHome() {
       <h2>المواد الدراسية</h2>
       <span class="row" style="gap:8px">
         <a class="btn btn-ghost btn-sm" href="#/quizzes">📝 الاختبارات</a>
+        <a class="btn btn-ghost btn-sm" href="#/results">📊 نتائجي</a>
         <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل</a>
       </span>
     </div>
@@ -643,6 +644,53 @@ function renderQuizResult(id, r) {
   window.scrollTo({ top: 0 });
 }
 
+
+/* ---------- نتائجي ---------- */
+
+async function viewResults() {
+  const app = $('#app');
+  const [ov, data] = await Promise.all([api('/api/overview'), api('/api/me/attempts')]);
+  me.status = ov.status;
+  renderChrome();
+  const attempts = data.attempts || [];
+  const avg = attempts.length ? Math.round(attempts.reduce((n, x) => n + Number(x.percent), 0) / attempts.length) : null;
+  const best = attempts.length ? Math.max(...attempts.map((x) => Number(x.percent))) : null;
+
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>📊 نتائجي</h1>
+      <p>آخر محاولاتك في الاختبارات التدريبية.</p>
+    </section>
+    ${
+      attempts.length
+        ? `<div class="stats" style="margin-bottom:22px">
+            <div class="stat"><div class="n">${attempts.length}</div><div class="l">محاولة</div></div>
+            <div class="stat"><div class="n">${avg}%</div><div class="l">متوسط النتائج</div></div>
+            <div class="stat"><div class="n">${best}%</div><div class="l">أفضل نتيجة</div></div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الاختبار</th><th>النتيجة</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead>
+              <tbody>${attempts
+                .map(
+                  (x) => `
+                <tr>
+                  <td>${esc(x.subjectIcon || '')} ${esc(x.quizTitle)}</td>
+                  <td><b>${x.percent}%</b> <span class="muted">(${x.score} / ${x.maxScore})</span></td>
+                  <td>${x.passed ? '<span class="badge ok">ناجح</span>' : '<span class="badge soon">لم تنجح</span>'}</td>
+                  <td>${fmtDate(x.finishedAt)}</td>
+                  <td><a class="btn btn-ghost btn-sm" href="#/quiz/${x.quizId}">إعادة</a></td>
+                </tr>`
+                )
+                .join('')}</tbody>
+            </table>
+          </div>`
+        : '<div class="card empty">ما عندك محاولات بعد — جرّب اختبارًا من صفحة الاختبارات.</div>'
+    }`;
+  window.scrollTo({ top: 0 });
+}
+
 /* ---------- التوجيه ---------- */
 
 async function route() {
@@ -655,6 +703,7 @@ async function route() {
     else if (view === 'lesson' && arg) await viewLesson(arg);
     else if (view === 'materials') await viewMaterials(arg || '');
     else if (view === 'quizzes') await viewQuizzes();
+    else if (view === 'results') await viewResults();
     else if (view === 'quiz' && arg) await viewQuiz(arg);
     else await viewHome();
   } catch (err) {

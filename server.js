@@ -255,13 +255,13 @@ app.get('/api/admin/users', requireAdminApi, async (req, res) => {
   const q = String(req.query.q ?? '').trim().toLowerCase();
   const rows = q
     ? await db.all(
-        `SELECT id, name, email, role, plan, plan_expires_at, created_at, last_login_at
+        `SELECT id, name, email, role, plan, plan_expires_at, trial_ends_at, is_active, created_at, last_login_at
            FROM users WHERE lower(name) LIKE ? OR lower(email) LIKE ?
           ORDER BY id DESC LIMIT 200`,
         [`%${q}%`, `%${q}%`]
       )
     : await db.all(
-        `SELECT id, name, email, role, plan, plan_expires_at, created_at, last_login_at
+        `SELECT id, name, email, role, plan, plan_expires_at, trial_ends_at, is_active, created_at, last_login_at
            FROM users ORDER BY id DESC LIMIT 200`
       );
   res.json({
@@ -272,10 +272,41 @@ app.get('/api/admin/users', requireAdminApi, async (req, res) => {
       role: u.role,
       plan: u.plan,
       planExpiresAt: u.plan_expires_at || null,
+      trialEndsAt: u.trial_ends_at || null,
+      isActive: !!u.is_active,
       createdAt: u.created_at,
       lastLoginAt: u.last_login_at || null,
     })),
   });
+});
+
+/* ---------- إجراءات على المستخدمين (للمدير) ---------- */
+
+app.post('/api/admin/users/:id/status', requireAdminApi, async (req, res) => {
+  const id = Number(req.params.id);
+  const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
+  if (!user) return res.status(404).json({ error: 'المستخدم غير موجود.' });
+  const raw = req.body?.isActive;
+  const isActive = raw === true || raw === 'true' || raw === 1;
+  if (user.id === req.user.id && !isActive) return res.status(400).json({ error: 'لا يمكنك إيقاف حسابك الحالي.' });
+  if (user.role === 'admin' && !isActive) return res.status(400).json({ error: 'لا يمكن إيقاف حساب مدير.' });
+  await db.run('UPDATE users SET is_active = ? WHERE id = ?', [isActive, user.id]);
+  if (!isActive) await db.run('DELETE FROM sessions WHERE user_id = ?', [user.id]);
+  res.json({ ok: true, isActive });
+});
+
+app.post('/api/admin/users/:id/plan', requireAdminApi, async (req, res) => {
+  const id = Number(req.params.id);
+  const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
+  if (!user) return res.status(404).json({ error: 'المستخدم غير موجود.' });
+  if (req.body?.plan === 'pro') {
+    const days = parseInt(req.body?.days, 10);
+    const expires = Number.isFinite(days) && days > 0 ? new Date(Date.now() + days * 86400000).toISOString() : null;
+    await db.run("UPDATE users SET plan = 'pro', plan_expires_at = ? WHERE id = ?", [expires, user.id]);
+    return res.json({ ok: true, plan: 'pro', expiresAt: expires });
+  }
+  await db.run("UPDATE users SET plan = 'free', plan_expires_at = NULL WHERE id = ?", [user.id]);
+  res.json({ ok: true, plan: 'free' });
 });
 
 /* ---------- إدارة: مفاتيح تسجيل الدخول الاجتماعي ---------- */
@@ -372,6 +403,10 @@ const page = (name) => path.join(PUBLIC_DIR, name);
 app.get('/', (req, res) => {
   if (req.user) return res.redirect('/app');
   res.sendFile(page('index.html'));
+});
+
+app.get('/pricing', (req, res) => {
+  res.sendFile(page('pricing.html'));
 });
 
 app.get('/app', (req, res) => {

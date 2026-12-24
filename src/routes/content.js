@@ -42,6 +42,36 @@ router.get('/overview', needAuth, async (req, res) => {
   });
 });
 
+/* ---------- نتائجي (محاولات الاختبارات) ---------- */
+
+router.get('/me/attempts', needAuth, async (req, res) => {
+  const rows = await db.all(
+    `SELECT a.id, a.quiz_id, a.percent, a.score, a.max_score, a.passed, a.finished_at,
+            q.title AS quiz_title, q.pass_score, s.name AS subject_name, s.icon AS subject_icon
+       FROM quiz_attempts a
+       JOIN quizzes q ON q.id = a.quiz_id
+       LEFT JOIN subjects s ON s.id = q.subject_id
+      WHERE a.user_id = ?
+      ORDER BY a.id DESC LIMIT 100`,
+    [req.user.id]
+  );
+  res.json({
+    attempts: rows.map((a) => ({
+      id: a.id,
+      quizId: a.quiz_id,
+      quizTitle: a.quiz_title,
+      subjectName: a.subject_name || null,
+      subjectIcon: a.subject_icon || null,
+      percent: a.percent,
+      score: a.score,
+      maxScore: a.max_score,
+      passed: !!a.passed,
+      passScore: a.pass_score,
+      finishedAt: a.finished_at,
+    })),
+  });
+});
+
 /* ---------- المواد ---------- */
 
 router.get('/subjects', needAuth, async (req, res) => {

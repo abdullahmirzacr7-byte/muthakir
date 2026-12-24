@@ -11,7 +11,8 @@
     "db:admin": "node scripts/create-admin.js",
     "smoke": "node scripts/smoke.js",
     "test:content": "node scripts/test-content.js",
-    "test:quiz": "node scripts/test-quiz.js"
+    "test:quiz": "node scripts/test-quiz.js",
+    "test:users": "node scripts/test-users.js"
   },
   "license": "MIT",
   "engines": {

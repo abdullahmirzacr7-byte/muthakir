@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مُذاكِر — الخطط والأسعار</title>
+  <meta name="description" content="مُذاكِر: تجربة مجانية 7 أيام لكل الميزات، ثم اشتراك مميز برمز تفعيل." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    .pr-wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
+    .pr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
+    .pr-hero { text-align: center; margin-bottom: 30px; }
+    .pr-hero h1 { font-size: 2.1rem; margin: 0 0 8px; }
+    .pr-hero p { color: var(--ink-soft); margin: 0; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 34px; }
+    .plan { padding: 26px; display: flex; flex-direction: column; }
+    .plan h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .plan .price { font-size: 1.8rem; font-weight: 800; color: var(--brand-dark); margin: 8px 0 2px; }
+    .plan .price small { font-size: .85rem; font-weight: 600; color: var(--muted); }
+    .plan ul { list-style: none; padding: 0; margin: 16px 0 22px; flex: 1; }
+    .plan li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .95rem; }
+    .plan li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
+    .plan li.off { color: var(--muted); }
+    .plan li.off::before { content: "— "; color: var(--muted); }
+    .plan.pro { border: 2px solid var(--brand); position: relative; }
+    .plan.pro .tag { position: absolute; top: -12px; inset-inline-start: 20px; background: var(--brand); color: #fff; padding: 3px 12px; border-radius: 999px; font-size: .78rem; font-weight: 800; }
+    .steps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 34px; }
+    .step3 { padding: 18px; }
+    .step3 .n { width: 30px; height: 30px; border-radius: 50%; background: #eef2ff; color: var(--brand-dark); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; }
+    .faq details { padding: 12px 16px; }
+    .faq details + details { border-top: 1px solid var(--line); }
+    .faq summary { font-weight: 800; cursor: pointer; }
+    .faq p { color: var(--ink-soft); margin: 8px 0 0; }
+    .pr-cta { text-align: center; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="pr-wrap">
+    <div class="pr-top">
+      <a class="brand-logo" href="/" style="text-decoration:none">
+        <span class="mark">م</span>
+        <span>مُذاكِر</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="/">تسجيل الدخول / إنشاء حساب</a>
+    </div>
+
+    <section class="pr-hero">
+      <h1>خطط بسيطة… ومراجعة بلا حدود</h1>
+      <p>جرّب كل شي مجانًا لمدة <b>٧ أيام</b> — وبعدها فعّل برمز اشتراك.</p>
+    </section>
+
+    <div class="plans">
+      <article class="card plan">
+        <h2>🎁 التجربة المجانية</h2>
+        <div class="price">٧ أيام <small>مجانًا بالكامل</small></div>
+        <ul>
+          <li>كل الدروس والمواد المنشورة</li>
+          <li>كل الاختبارات التدريبية والتصحيح الفوري</li>
+          <li>أوراق العمل والملفات والمشاريع</li>
+          <li>تتبّع تقدّمك ونتائجك</li>
+        </ul>
+        <a class="btn btn-ghost" href="/">ابدأ التجربة الآن</a>
+        <p class="muted" style="font-size:.82rem;margin:10px 0 0">بعد انتهاء الأيام السبعة تبقى الدروس المعلّمة «مجاني» متاحة.</p>
+      </article>
+
+      <article class="card plan pro">
+        <span class="tag">الأكثر قيمة</span>
+        <h2>⭐ الاشتراك المميز</h2>
+        <div class="price">برمز تفعيل <small>مدد مرنة (شهر / فصل / سنة)</small></div>
+        <ul>
+          <li>كل المحتوى بلا حدود ودون انتظار</li>
+          <li>الاختبارات والمحتوى المعلّم «مميز»</li>
+          <li>تحميل أوراق العمل والملفات المميزة</li>
+          <li>المشاريع الكاملة بخطواتها</li>
+          <li>ميزات قادمة: المساعد الذكي وبطاقات المراجعة</li>
+        </ul>
+        <a class="btn btn-primary" href="/">أنشئ حسابك ثم فعّل الرمز</a>
+        <p class="muted" style="font-size:.82rem;margin:10px 0 0">للحصول على رمز التفعيل (MZK-XXXX) تواصل معنا.</p>
+      </article>
+    </div>
+
+    <div class="section-title"><h2>كيف يشتغل الاشتراك؟</h2></div>
+    <div class="steps3">
+      <div class="card step3"><div class="n">1</div><b>أنشئ حسابك مجانًا</b><p class="muted" style="margin:6px 0 0">تبدأ تجربتك (٧ أيام) تلقائيًا بكل الميزات.</p></div>
+      <div class="card step3"><div class="n">2</div><b>احصل على رمز التفعيل</b><p class="muted" style="margin:6px 0 0">رمز يبدأ بـ MZK- بصيغة MZK-XXXX-XXXX-XXXX.</p></div>
+      <div class="card step3"><div class="n">3</div><b>فعّله من حسابك</b><p class="muted" style="margin:6px 0 0">زر «لدي رمز تفعيل» ← تستمر ميزاتك المميزة للمدة المحددة.</p></div>
+    </div>
+
+    <div class="section-title"><h2>أسئلة شائعة</h2></div>
+    <div class="card faq">
+      <details>
+        <summary>هل أحتاج بطاقة بنكية للتجربة المجانية؟</summary>
+        <p>لا. أنشئ حسابًا وتبدأ التجربة مباشرة لمدة ٧ أيام.</p>
+      </details>
+      <details>
+        <summary>ماذا يحدث بعد انتهاء التجربة؟</summary>
+        <p>تُقفل الدروس والاختبارات المدفوعة، وتبقى الدروس المعلّمة «مجاني» متاحة — وتقدر تفعّل الرمز في أي وقت للعودة.</p>
+      </details>
+      <details>
+        <summary>هل يمكن تمديد الاشتراك قبل انتهائه؟</summary>
+        <p>نعم، تفعيل رمز جديد يضيف المدة فوق المتبقي من اشتراكك الحالي.</p>
+      </details>
+    </div>
+
+    <div class="pr-cta">
+      <a class="btn btn-primary" href="/">ابدأ الآن مجانًا</a>
+    </div>
+  </div>
+</body>
+</html>

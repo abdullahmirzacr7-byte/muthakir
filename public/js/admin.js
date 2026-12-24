@@ -25,15 +25,23 @@ function row(u) {
   const planBadge = u.plan === 'pro'
     ? '<span class="badge pro">مميّزة</span>'
     : '<span class="badge free">مجانية</span>';
+  const stopped = u.isActive === false ? ' <span class="badge soon">موقوف</span>' : '';
+  const acts = u.role === 'admin'
+    ? '—'
+    : `<button class="btn btn-ghost btn-sm" data-user-act="status" data-id="${u.id}" data-active="${u.isActive === false ? '1' : '0'}">${u.isActive === false ? 'تفعيل' : 'إيقاف'}</button>
+       ${u.plan === 'pro'
+         ? `<button class="btn btn-ghost btn-sm" data-user-act="free" data-id="${u.id}">إلغاء المميز</button>`
+         : `<button class="btn btn-ghost btn-sm" data-user-act="pro" data-id="${u.id}" data-days="30">مميز 30 يوم</button>`}`;
   return `
     <tr>
       <td>${u.id}</td>
-      <td><span class="mini-avatar">${esc((u.name || '؟').trim()[0] || '؟')}</span>${esc(u.name)}</td>
+      <td><span class="mini-avatar">${esc((u.name || '؟').trim()[0] || '؟')}</span>${esc(u.name)}${stopped}</td>
       <td class="email">${esc(u.email)}</td>
       <td>${roleBadge}</td>
       <td>${planBadge}</td>
       <td>${fmt(u.createdAt)}</td>
       <td>${u.lastLoginAt ? fmt(u.lastLoginAt) : '—'}</td>
+      <td style="white-space:nowrap">${acts}</td>
     </tr>`;
 }
 
@@ -64,9 +72,9 @@ async function loadUsers() {
     $('#usersCount').textContent = `${users.length} مستخدم`;
     body.innerHTML = users.length
       ? users.map(row).join('')
-      : '<tr><td colspan="7"><div class="empty">لا توجد نتائج مطابقة.</div></td></tr>';
+      : '<tr><td colspan="8"><div class="empty">لا توجد نتائج مطابقة.</div></td></tr>';
   } catch (e) {
-    body.innerHTML = '<tr><td colspan="7"><div class="empty">تعذّر تحميل المستخدمين.</div></td></tr>';
+    body.innerHTML = '<tr><td colspan="8"><div class="empty">تعذّر تحميل المستخدمين.</div></td></tr>';
   }
 }
 
@@ -1205,5 +1213,32 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#addQuizBtn')) {
     openModal('اختبار جديد', quizFormHtml());
     bindQuizForm(null);
+  }
+});
+
+
+/* ---------- إجراءات المستخدمين (إيقاف/تفعيل · مميز/مجاني) ---------- */
+
+document.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-user-act]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const act = btn.dataset.userAct;
+  btn.disabled = true;
+  try {
+    if (act === 'status') {
+      const makeActive = btn.dataset.active === '1';
+      await req('POST', `/api/admin/users/${id}/status`, { isActive: makeActive });
+    } else if (act === 'pro') {
+      await req('POST', `/api/admin/users/${id}/plan`, { plan: 'pro', days: Number(btn.dataset.days) || 30 });
+    } else if (act === 'free') {
+      await req('POST', `/api/admin/users/${id}/plan`, { plan: 'free' });
+    }
+    loadStats().catch(() => {});
+    loadUsers();
+  } catch (err) {
+    alert(err.message);
+  } finally {
+    btn.disabled = false;
   }
 });
