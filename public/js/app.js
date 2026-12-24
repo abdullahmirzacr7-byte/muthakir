@@ -265,7 +265,10 @@ async function viewHome() {
 
     <div class="section-title">
       <h2>المواد الدراسية</h2>
-      <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل والمشاريع</a>
+      <span class="row" style="gap:8px">
+        <a class="btn btn-ghost btn-sm" href="#/quizzes">📝 الاختبارات</a>
+        <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل</a>
+      </span>
     </div>
 
     ${
@@ -368,6 +371,11 @@ async function viewLesson(id) {
   renderChrome();
   const l = data.lesson;
 
+  let lessonQuizzes = [];
+  try {
+    lessonQuizzes = (await api(`/api/quizzes?lesson_id=${l.id}`)).quizzes || [];
+  } catch {}
+
   app.innerHTML = `
     <div class="row" style="gap:8px;flex-wrap:wrap">
       <a class="btn btn-ghost btn-sm" href="#/subject/${l.subjectId}">→ ${esc(l.subjectName)}</a>
@@ -385,6 +393,13 @@ async function viewLesson(id) {
       ${videoBlock(l.videoUrl)}
       <div class="lesson-content">${renderContent(l.content)}</div>
     </article>
+
+    ${
+      lessonQuizzes.length
+        ? `<div class="section-title"><h2>اختبار الدرس</h2></div>
+           <div class="grid">${lessonQuizzes.map(quizCard).join('')}</div>`
+        : ''
+    }
 
     ${
       data.materials.length
@@ -438,6 +453,196 @@ async function viewMaterials(kind) {
   `;
 }
 
+
+/* ---------- الاختبارات التدريبية ---------- */
+
+let quizState = null;
+let quizTimer = null;
+
+function quizCard(q) {
+  return `
+  <a class="card subj-card ${q.locked ? 'locked' : ''}" href="#/quiz/${q.id}" ${q.locked ? 'data-locked="1"' : ''} style="--c:#0d9488">
+    <div class="subj-icon">📝</div>
+    <div class="subj-body">
+      <h3>${esc(q.title)}</h3>
+      ${q.subjectName ? `<span class="subj-stage">${esc(q.subjectIcon || '')} ${esc(q.subjectName)}</span>` : ''}
+      ${q.description ? `<p>${esc(q.description)}</p>` : ''}
+      <span class="subj-meta">${q.questionsCount} سؤال${q.timeLimitMin ? ` · ⏱ ${q.timeLimitMin} د` : ''}${q.myAttempts ? ` · أفضل نتيجة ${Math.round(q.bestPercent)}%` : ''}${q.isPro ? ' · ⭐ مميز' : ''}</span>
+    </div>
+  </a>`;
+}
+
+async function viewQuizzes() {
+  const app = $('#app');
+  const data = await api('/api/quizzes');
+  me.status = data.status;
+  renderChrome();
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>📝 الاختبارات التدريبية</h1>
+      <p>اختبر نفسك، وشوف النتيجة والشرح فورًا بعد التسليم.</p>
+    </section>
+    ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
+    ${
+      data.quizzes.length
+        ? `<div class="subjects-grid">${data.quizzes.map(quizCard).join('')}</div>`
+        : '<div class="card empty">لا توجد اختبارات منشورة بعد.</div>'
+    }`;
+  window.scrollTo({ top: 0 });
+}
+
+function paywallPage(msg) {
+  return `
+    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
+    <div class="card paywall" style="margin-top:16px">
+      <div class="big-ic">🔒</div>
+      <h2>${esc(msg)}</h2>
+      <p>هذا المحتوى متاح للمشتركين المميزين. فعّل رمز الاشتراك للمتابعة.</p>
+      <button class="btn btn-primary" data-action="redeem">تفعيل رمز الاشتراك</button>
+    </div>`;
+}
+
+async function viewQuiz(id) {
+  const app = $('#app');
+  let data;
+  try {
+    data = await api('/api/quizzes/' + id);
+  } catch (err) {
+    if (err.data?.code === 'paywall') {
+      me.status = err.data.status;
+      renderChrome();
+      app.innerHTML = paywallPage('هذا الاختبار للمشتركين');
+      return;
+    }
+    throw err;
+  }
+
+  me.status = data.status;
+  renderChrome();
+  const { quiz: q, questions, attempts } = data;
+  quizState = { quiz: q, questions, answers: {} };
+
+  const inputs = questions
+    .map((qq, i) => {
+      let body = '';
+      if (qq.type === 'mcq' || qq.type === 'truefalse') {
+        body = `<div class="q-opts">${qq.options
+          .map(
+            (o, oi) =>
+              `<label class="q-opt"><input type="radio" name="q${qq.id}" value="${oi}" data-qid="${qq.id}" /><span>${esc(o)}</span></label>`
+          )
+          .join('')}</div>`;
+      } else {
+        body = `<input class="q-short-input" type="text" data-qid="${qq.id}" placeholder="اكتب إجابتك…" autocomplete="off" />`;
+      }
+      return `<div class="card q-card" data-q="${qq.id}">
+        <div class="q-head"><span class="q-num">${i + 1}</span><span class="q-text">${esc(qq.text)}</span><span class="badge free">${qq.points} درجة</span></div>
+        ${body}
+      </div>`;
+    })
+    .join('');
+
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/quizzes">→ كل الاختبارات</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>📝 ${esc(q.title)}</h1>
+      <p>${esc(q.description || '')}</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <span class="badge free">${questions.length} سؤال</span>
+        <span class="badge free">النجاح: ${q.passScore}%</span>
+        ${q.timeLimitMin ? `<span class="badge soon" id="quizTimer">⏱ ${q.timeLimitMin}:00</span>` : ''}
+        ${attempts.length ? `<span class="badge admin">محاولاتك: ${attempts.length} · أفضل ${Math.round(Math.max(...attempts.map((x) => x.percent)))}%</span>` : ''}
+      </div>
+    </section>
+    <div id="quizQuestions">${inputs || '<div class="card empty">لا توجد أسئلة في هذا الاختبار.</div>'}</div>
+    <div class="lesson-foot">
+      <button class="btn btn-primary" type="button" id="quizSubmit">تسليم الاختبار</button>
+      <span class="prov-msg" id="quizMsg"></span>
+    </div>`;
+
+  const box = app.querySelector('#quizQuestions');
+  const onChange = (e) => {
+    const el = e.target.closest('[data-qid]');
+    if (!el) return;
+    quizState.answers[el.dataset.qid] = el.value;
+  };
+  box.addEventListener('change', onChange);
+  box.addEventListener('input', onChange);
+  app.querySelector('#quizSubmit').addEventListener('click', () => submitQuiz(id));
+
+  clearInterval(quizTimer);
+  if (q.timeLimitMin > 0) {
+    let left = q.timeLimitMin * 60;
+    const tick = () => {
+      const el = document.getElementById('quizTimer');
+      if (!el) {
+        clearInterval(quizTimer);
+        return;
+      }
+      const m = Math.floor(left / 60);
+      const s = left % 60;
+      el.textContent = `⏱ ${m}:${String(s).padStart(2, '0')}`;
+      if (left <= 0) {
+        clearInterval(quizTimer);
+        toast('انتهى الوقت — جارٍ التسليم تلقائيًا');
+        submitQuiz(id);
+      }
+      left -= 1;
+    };
+    tick();
+    quizTimer = setInterval(tick, 1000);
+  }
+  window.scrollTo({ top: 0 });
+}
+
+async function submitQuiz(id) {
+  clearInterval(quizTimer);
+  const btn = document.getElementById('quizSubmit');
+  if (btn) btn.disabled = true;
+  try {
+    const r = await api(`/api/quizzes/${id}/submit`, { method: 'POST', body: { answers: quizState.answers } });
+    renderQuizResult(id, r);
+  } catch (err) {
+    toast(err.message);
+    if (err.data?.code === 'paywall') route();
+    else if (btn) btn.disabled = false;
+  }
+}
+
+function renderQuizResult(id, r) {
+  const app = $('#app');
+  const details = r.details
+    .map(
+      (d, i) => `
+    <div class="card q-card ${d.correct ? 'q-right' : 'q-wrong'}">
+      <div class="q-head">
+        <span class="q-num">${d.correct ? '✓' : '✗'}</span>
+        <span class="q-text">${i + 1}. ${esc(d.text)}</span>
+        <span class="badge ${d.correct ? 'ok' : 'admin'}">${d.correct ? `+${d.earned}` : '0'} من ${d.points}</span>
+      </div>
+      <div class="q-answer">إجابتك: <b>${d.yourAnswer ? esc(d.yourAnswer) : '— لم تُجب —'}</b></div>
+      ${!d.correct ? `<div class="q-answer">الإجابة الصحيحة: <b>${esc(d.correctAnswer)}</b></div>` : ''}
+      ${d.explanation ? `<div class="q-expl">💡 ${esc(d.explanation)}</div>` : ''}
+    </div>`
+    )
+    .join('');
+
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/quizzes">→ كل الاختبارات</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>${r.passed ? '🎉 أحسنت! نجحت' : '📚 حاول مرة أخرى'}</h1>
+      <p>نتيجتك: ${r.percent}% (${r.score} من ${r.maxScore}) — نسبة النجاح ${r.passScore}%</p>
+      <div class="row" style="gap:8px"><span class="pill ${r.passed ? 'pro' : 'soon'}">${r.passed ? 'ناجح ✓' : 'لم تنجح'}</span></div>
+    </section>
+    ${details}
+    <div class="lesson-foot">
+      <button class="btn btn-primary" type="button" data-retry="${id}">إعادة المحاولة</button>
+      <a class="btn btn-ghost btn-sm" href="#/quizzes">العودة للاختبارات</a>
+    </div>`;
+  window.scrollTo({ top: 0 });
+}
+
 /* ---------- التوجيه ---------- */
 
 async function route() {
@@ -449,6 +654,8 @@ async function route() {
     else if (view === 'subject' && arg) await viewSubject(arg);
     else if (view === 'lesson' && arg) await viewLesson(arg);
     else if (view === 'materials') await viewMaterials(arg || '');
+    else if (view === 'quizzes') await viewQuizzes();
+    else if (view === 'quiz' && arg) await viewQuiz(arg);
     else await viewHome();
   } catch (err) {
     if (err.message !== 'unauthenticated') {
@@ -462,6 +669,13 @@ async function route() {
 
 document.addEventListener('click', async (e) => {
   const t = e.target;
+
+  const retry = t.closest('[data-retry]');
+  if (retry) {
+    e.preventDefault();
+    viewQuiz(retry.dataset.retry);
+    return;
+  }
 
   const stageChip = t.closest('.chip[data-stage]');
   if (stageChip) {

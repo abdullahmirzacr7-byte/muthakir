@@ -58,6 +58,7 @@ jobs:
           SMOKE_BASE=http://localhost:3999 node scripts/smoke.js
           if [ "${{ matrix.db }}" = "sqlite" ]; then
             SMOKE_BASE=http://localhost:3999 node scripts/test-content.js
+            SMOKE_BASE=http://localhost:3999 node scripts/test-quiz.js
           fi
           kill %1
 

@@ -392,6 +392,7 @@ async function loadContent() {
   } catch {
     $('#materialsList').innerHTML = '<div class="empty">تعذّر تحميل المواد الإضافية.</div>';
   }
+  loadQuizzesAdmin();
 }
 
 function renderTree() {
@@ -951,5 +952,258 @@ document.addEventListener('click', (e) => {
   if (e.target.closest('#addMaterialBtn')) {
     openModal('عنصر جديد', materialFormHtml());
     bindMaterialForm(null);
+  }
+});
+
+
+/* ---------- الاختبارات (إدارة) ---------- */
+
+let quizzesAdmin = [];
+
+async function loadQuizzesAdmin() {
+  try {
+    quizzesAdmin = (await api('/api/admin/quizzes')).quizzes || [];
+    const box = $('#quizList');
+    if (!box) return;
+    if (!quizzesAdmin.length) {
+      box.innerHTML = '<div class="card empty">لا توجد اختبارات بعد — أضف أول اختبار.</div>';
+      return;
+    }
+    box.innerHTML = quizzesAdmin.map((q) => `
+      <div class="tree-lesson" style="margin-top:8px">
+        <span class="tt">📝 ${esc(q.title)}</span>
+        <span class="row" style="gap:6px;flex-wrap:wrap">
+          <span class="badge free">${q.questions_count} سؤال</span>
+          <span class="badge admin">${q.attempts_count} محاولة</span>
+          ${q.isPro ? '<span class="badge pro">مميز</span>' : ''}
+          ${q.isPublished ? '' : '<span class="badge soon">مخفي</span>'}
+          ${q.subject_name ? `<span class="muted" style="font-size:.8rem">${esc(q.subject_name)}</span>` : ''}
+        </span>
+        <span class="tree-actions">
+          <button class="btn btn-ghost btn-sm" data-quiz-act="questions" data-id="${q.id}">الأسئلة (${q.questions_count})</button>
+          <button class="btn btn-ghost btn-sm" data-quiz-act="edit" data-id="${q.id}">تعديل</button>
+          <button class="btn btn-ghost btn-sm" data-quiz-act="del" data-id="${q.id}">حذف</button>
+        </span>
+      </div>`).join('');
+  } catch {
+    const box = $('#quizList');
+    if (box) box.innerHTML = '<div class="empty">تعذّر تحميل الاختبارات.</div>';
+  }
+}
+
+function quizFormHtml(q = {}) {
+  const subjOpts = ['<option value="">— بدون —</option>']
+    .concat(tree.map((s) => `<option value="${s.id}" ${Number(q.subject_id) === s.id ? 'selected' : ''}>${esc(s.icon || '📘')} ${esc(s.name)}</option>`))
+    .join('');
+  const lessonOpts = ['<option value="">— بدون —</option>'];
+  for (const s of tree) for (const u of s.units || []) for (const l of u.lessons || []) {
+    lessonOpts.push(`<option value="${l.id}" ${Number(q.lesson_id) === l.id ? 'selected' : ''}>${esc(s.name)} / ${esc(u.title)} / ${esc(l.title)}</option>`);
+  }
+  return `
+    <form id="quizForm" class="form-grid">
+      <div class="full"><label>عنوان الاختبار *</label><input type="text" name="title" value="${esc(q.title || '')}" required /></div>
+      <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(q.description || '')}" /></div>
+      <div><label>المادة</label><select name="subjectId">${subjOpts}</select></div>
+      <div><label>الدرس (اختياري)</label><select name="lessonId">${lessonOpts.join('')}</select></div>
+      <div><label>حد الزمن (دقائق، 0 = بلا حد)</label><input type="number" name="timeLimitMin" min="0" max="600" value="${q.time_limit_min ?? 0}" /></div>
+      <div><label>نسبة النجاح %</label><input type="number" name="passScore" min="0" max="100" value="${q.pass_score ?? 50}" /></div>
+      <div class="check"><input type="checkbox" name="isPro" ${q.is_pro ? 'checked' : ''} /> <span>للمشتركين المميزين فقط</span></div>
+      <div class="check"><input type="checkbox" name="isPublished" ${q.is_published === 0 || q.is_published === false ? '' : 'checked'} /> <span>منشور</span></div>
+      <div class="full alert error hidden" id="formErr"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </div>
+    </form>`;
+}
+
+function bindQuizForm(id) {
+  const form = $('#quizForm');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const body = readForm(form);
+    try {
+      const r = id ? await req('PATCH', `/api/admin/quizzes/${id}`, body) : await req('POST', '/api/admin/quizzes', body);
+      await loadQuizzesAdmin();
+      if (!id) openQuestionsModal(r.quiz.id, 'الاختبار أُنشئ ✓ — أضف الأسئلة الآن');
+      else closeModal();
+    } catch (err) {
+      formError(form, err.message);
+    }
+  });
+}
+
+/* ---------- إدارة أسئلة اختبار ---------- */
+
+const TYPE_LABELS = { mcq: 'اختيار من متعدد', truefalse: 'صح / خطأ', short: 'إجابة قصيرة' };
+
+function questionFormHtml(qzId, q = null) {
+  const isEdit = !!q;
+  const type = q?.type || 'mcq';
+  return `
+    <form id="questionForm" class="form-grid" data-quiz="${qzId}" data-qid="${q?.id || ''}">
+      <div><label>نوع السؤال</label>
+        <select name="type" id="qType">
+          ${Object.entries(TYPE_LABELS).map(([k, v]) => `<option value="${k}" ${type === k ? 'selected' : ''}>${v}</option>`).join('')}
+        </select>
+      </div>
+      <div><label>الدرجة</label><input type="number" name="points" min="1" max="50" value="${q?.points ?? 1}" /></div>
+      <div class="full"><label>نص السؤال *</label><textarea name="text" style="min-height:70px" required>${esc(q?.text || '')}</textarea></div>
+      <div class="full q-mcq">
+        <label>الخيارات (سطر لكل خيار — من 2 إلى 8) *</label>
+        <textarea name="options" style="min-height:90px" placeholder="الخيار الأول&#10;الخيار الثاني&#10;الخيار الثالث">${esc((q?.options || []).join('\n'))}</textarea>
+        <label style="margin-top:6px">رقم الإجابة الصحيحة (1 = أول خيار)</label>
+        <input type="number" name="mcqAnswer" min="1" max="8" value="${q && q.type === 'mcq' ? Number(q.answer?.[0] ?? 0) + 1 : 1}" />
+      </div>
+      <div class="full q-tf">
+        <label>الإجابة الصحيحة</label>
+        <select name="tfAnswer">
+          <option value="0" ${q && q.type === 'truefalse' && Number(q.answer?.[0]) === 0 ? 'selected' : ''}>صح</option>
+          <option value="1" ${q && q.type === 'truefalse' && Number(q.answer?.[0]) === 1 ? 'selected' : ''}>خطأ</option>
+        </select>
+      </div>
+      <div class="full q-short">
+        <label>الإجابة الصحيحة (افصل البدائل بـ |) *</label>
+        <input type="text" name="shortAnswer" value="${esc(q && q.type === 'short' ? (q.answer || []).join(' | ') : '')}" placeholder="مثال: 42 | اثنان وأربعون" />
+      </div>
+      <div class="full"><label>الشرح (يظهر للطالب بعد التصحيح)</label><input type="text" name="explanation" value="${esc(q?.explanation || '')}" /></div>
+      <div class="full alert error hidden" id="formErr"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" data-qcancel>إلغاء</button>
+        <button type="submit" class="btn btn-primary">${isEdit ? 'حفظ التعديل' : 'إضافة السؤال'}</button>
+      </div>
+    </form>`;
+}
+
+function wireQuestionForm() {
+  const form = $('#questionForm');
+  if (!form) return;
+  const typeSel = form.querySelector('#qType');
+  const sync = () => {
+    const t = typeSel.value;
+    form.querySelector('.q-mcq').style.display = t === 'mcq' ? '' : 'none';
+    form.querySelector('.q-tf').style.display = t === 'truefalse' ? '' : 'none';
+    form.querySelector('.q-short').style.display = t === 'short' ? '' : 'none';
+  };
+  sync();
+  typeSel.addEventListener('change', sync);
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const quizId = form.dataset.quiz;
+    const qid = form.dataset.qid;
+    const t = typeSel.value;
+    const body = {
+      type: t,
+      text: form.querySelector('[name=text]').value,
+      explanation: form.querySelector('[name=explanation]').value,
+      points: Number(form.querySelector('[name=points]').value) || 1,
+    };
+    if (t === 'mcq') {
+      body.options = form.querySelector('[name=options]').value.split('\n').map((x) => x.trim()).filter(Boolean);
+      body.answer = Number(form.querySelector('[name=mcqAnswer]').value) - 1;
+      if (!Number.isInteger(body.answer) || body.answer < 0) body.answer = null;
+    } else if (t === 'truefalse') {
+      body.answer = Number(form.querySelector('[name=tfAnswer]').value);
+    } else {
+      body.answer = form.querySelector('[name=shortAnswer]').value;
+    }
+    try {
+      if (qid) await req('PATCH', `/api/admin/questions/${qid}`, body);
+      else await req('POST', `/api/admin/quizzes/${quizId}/questions`, body);
+      openQuestionsModal(Number(quizId));
+    } catch (err) {
+      formError(form, err.message);
+    }
+  });
+}
+
+async function openQuestionsModal(quizId, note) {
+  let data;
+  try {
+    data = await api('/api/admin/quizzes/' + quizId);
+  } catch (err) {
+    alert(err.message);
+    return;
+  }
+  const qz = data.quiz;
+  const qs = data.questions;
+  openModal(
+    `أسئلة: ${qz.title}`,
+    `${note ? `<div class="alert ok">${esc(note)}</div>` : ''}
+     <div id="qList">${
+       qs.length
+         ? qs.map((q, i) => `
+            <div class="tree-lesson" style="margin-top:8px">
+              <span class="tt" style="flex:1">${i + 1}. ${esc(q.text)}</span>
+              <span class="badge free">${TYPE_LABELS[q.type] || q.type}</span>
+              <span class="muted" style="font-size:.8rem">${q.points} درجة</span>
+              <span class="tree-actions">
+                <button class="btn btn-ghost btn-sm" data-q-act="edit" data-qid="${q.id}">تعديل</button>
+                <button class="btn btn-ghost btn-sm" data-q-act="del" data-qid="${q.id}">حذف</button>
+              </span>
+            </div>`).join('')
+         : '<div class="empty">لا توجد أسئلة بعد — أضف أول سؤال.</div>'
+     }</div>
+     <div class="section-title" style="margin-top:18px"><h2>إضافة سؤال</h2></div>
+     ${questionFormHtml(quizId)}
+     <div style="margin-top:10px"><button class="btn btn-ghost btn-sm" data-q-done>✓ تم</button></div>`
+  );
+  wireQuestionForm();
+
+  const body = $('#modalBody');
+  body.querySelectorAll('[data-q-act]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const qid = Number(btn.dataset.qid);
+      const q = qs.find((x) => x.id === qid);
+      if (!q) return;
+      if (btn.dataset.qAct === 'edit') {
+        openModal(
+          `تعديل سؤال — ${qz.title}`,
+          questionFormHtml(quizId, q) + '<div style="margin-top:10px"><button class="btn btn-ghost btn-sm" id="qBackBtn">→ رجوع للأسئلة</button></div>'
+        );
+        wireQuestionForm();
+        $('#qBackBtn').addEventListener('click', () => openQuestionsModal(quizId));
+      } else if (btn.dataset.qAct === 'del') {
+        if (!confirm('حذف هذا السؤال؟')) return;
+        try {
+          await req('DELETE', `/api/admin/questions/${qid}`);
+          await loadQuizzesAdmin();
+          openQuestionsModal(quizId);
+        } catch (err) { alert(err.message); }
+      }
+    });
+  });
+
+  body.querySelector('[data-q-done]')?.addEventListener('click', async () => {
+    await loadQuizzesAdmin();
+    closeModal();
+  });
+  body.querySelectorAll('[data-qcancel]').forEach((b) => b.addEventListener('click', () => {
+    if (Number(body.querySelector('#questionForm')?.dataset.qid || 0)) openQuestionsModal(quizId);
+    else body.querySelector('#questionForm')?.reset();
+  }));
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-quiz-act]');
+  if (btn) {
+    const id = Number(btn.dataset.id);
+    if (btn.dataset.quizAct === 'questions') return openQuestionsModal(id);
+    if (btn.dataset.quizAct === 'edit') {
+      const q = quizzesAdmin.find((x) => x.id === id);
+      openModal('تعديل الاختبار', quizFormHtml(q));
+      bindQuizForm(id);
+      return;
+    }
+    if (btn.dataset.quizAct === 'del') {
+      if (!confirm('حذف هذا الاختبار مع كل أسئلته ومحاولاته؟')) return;
+      req('DELETE', `/api/admin/quizzes/${id}`).then(loadQuizzesAdmin).catch((err) => alert(err.message));
+      return;
+    }
+  }
+  if (e.target.closest('#addQuizBtn')) {
+    openModal('اختبار جديد', quizFormHtml());
+    bindQuizForm(null);
   }
 });

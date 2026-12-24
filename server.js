@@ -15,6 +15,8 @@ const contentRoutes = require('./src/routes/content');
 const adminContentRoutes = require('./src/routes/admin-content');
 const billingRoutes = require('./src/routes/billing');
 const catalog = require('./src/catalog');
+const quizRoutes = require('./src/routes/quizzes');
+const adminQuizRoutes = require('./src/routes/admin-quizzes');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -232,6 +234,8 @@ app.post('/api/auth/oauth/:provider/callback', oauthCallback);
 app.use('/api', contentRoutes);
 app.use('/api/admin', adminContentRoutes);
 app.use('/api', billingRoutes);
+app.use('/api', quizRoutes);
+app.use('/api/admin', adminQuizRoutes);
 
 /* ---------- إدارة (للمدير) ---------- */
 

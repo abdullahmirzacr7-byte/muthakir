@@ -10,7 +10,8 @@
     "migrate:pg": "node scripts/migrate-sqlite-to-pg.js",
     "db:admin": "node scripts/create-admin.js",
     "smoke": "node scripts/smoke.js",
-    "test:content": "node scripts/test-content.js"
+    "test:content": "node scripts/test-content.js",
+    "test:quiz": "node scripts/test-quiz.js"
   },
   "license": "MIT",
   "engines": {
