@@ -823,7 +823,76 @@ async function loadSettings() {
   } catch {
     $('#trialMsg').textContent = 'تعذّر التحميل';
   }
+  loadAssistant();
 }
+
+/* ---------- المساعد الذكي (إعدادات) ---------- */
+
+function asMsg(text, isErr) {
+  const el = $('#asMsg');
+  if (!el) return;
+  el.className = 'prov-msg' + (isErr ? ' err' : '');
+  el.textContent = text;
+}
+
+async function loadAssistant() {
+  try {
+    const a = await api('/api/admin/assistant');
+    $('#asModel').value = a.model || 'deepseek-chat';
+    $('#asEnabled').checked = !!a.enabled;
+    $('#asProOnly').checked = !!a.proOnly;
+    $('#asState').textContent = a.hasKey
+      ? `المفتاح محفوظ (${a.keySource === 'env' ? 'من متغيرات البيئة' : 'من الإعدادات'})`
+      : 'لا يوجد مفتاح بعد';
+  } catch {
+    $('#asState').textContent = 'تعذّر التحميل';
+  }
+}
+
+$('#asSave').addEventListener('click', async () => {
+  const key = $('#asKey').value.trim();
+  const body = {
+    model: $('#asModel').value.trim() || 'deepseek-chat',
+    enabled: $('#asEnabled').checked,
+    proOnly: $('#asProOnly').checked,
+  };
+  if (key) body.apiKey = key;
+  asMsg('جارٍ الحفظ…');
+  try {
+    const r = await req('POST', '/api/admin/assistant', body);
+    $('#asKey').value = '';
+    $('#asState').textContent = r.hasKey ? `المفتاح محفوظ (${r.keySource === 'env' ? 'من متغيرات البيئة' : 'من الإعدادات'})` : 'لا يوجد مفتاح بعد';
+    $('#asEnabled').checked = !!r.enabled;
+    asMsg('تم الحفظ ✓');
+  } catch (err) {
+    asMsg(err.message, true);
+  }
+});
+
+$('#asTest').addEventListener('click', async () => {
+  asMsg('جارٍ اختبار الاتصال…');
+  const btn = $('#asTest');
+  btn.disabled = true;
+  try {
+    const r = await req('POST', '/api/admin/assistant/test', {});
+    asMsg('ردّ المساعد: ' + (r.reply || '✓'), false);
+  } catch (err) {
+    asMsg(err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#asClear').addEventListener('click', async () => {
+  if (!confirm('حذف مفتاح DeepSeek المحفوظ؟')) return;
+  try {
+    await req('POST', '/api/admin/assistant', { clearKey: true });
+    await loadAssistant();
+    asMsg('تم حذف المفتاح.');
+  } catch (err) {
+    asMsg(err.message, true);
+  }
+});
 
 $('#saveTrial').addEventListener('click', async () => {
   const msg = $('#trialMsg');

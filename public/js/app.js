@@ -268,6 +268,7 @@ async function viewHome() {
       <span class="row" style="gap:8px">
         <a class="btn btn-ghost btn-sm" href="#/quizzes">📝 الاختبارات</a>
         <a class="btn btn-ghost btn-sm" href="#/results">📊 نتائجي</a>
+        <a class="btn btn-ghost btn-sm" href="#/assistant">🤖 المساعد</a>
         <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل</a>
       </span>
     </div>
@@ -410,9 +411,12 @@ async function viewLesson(id) {
     }
 
     <div class="lesson-foot">
-      <button class="btn ${l.done ? 'btn-ghost' : 'btn-primary'}" data-action="complete" data-id="${l.id}" data-done="${l.done ? '1' : ''}">
-        ${l.done ? 'إلغاء علامة الإكمال' : 'أتممت الدرس ✓'}
-      </button>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <button class="btn ${l.done ? 'btn-ghost' : 'btn-primary'}" data-action="complete" data-id="${l.id}" data-done="${l.done ? '1' : ''}">
+          ${l.done ? 'إلغاء علامة الإكمال' : 'أتممت الدرس ✓'}
+        </button>
+        <a class="btn btn-ghost" href="#/assistant/${l.id}">🤖 اسأل المساعد عن الدرس</a>
+      </div>
       <div class="row" style="gap:8px">
         ${data.prev ? `<a class="btn btn-ghost btn-sm" href="#/lesson/${data.prev.id}" title="${esc(data.prev.title)}">→ السابق</a>` : ''}
         ${data.next ? `<a class="btn btn-ghost btn-sm" href="#/lesson/${data.next.id}" title="${esc(data.next.title)}">التالي ←</a>` : ''}
@@ -691,6 +695,115 @@ async function viewResults() {
   window.scrollTo({ top: 0 });
 }
 
+
+/* ---------- المساعد الذكي ---------- */
+
+let chatHistory = [];
+let chatLessonId = null;
+let chatLessonTitle = '';
+let chatBusy = false;
+
+function chatBubble(m) {
+  const cls = m.role === 'user' ? 'me' : m.role === 'assistant' ? 'bot' : 'sys';
+  const who = m.role === 'user' ? 'أنت' : m.role === 'assistant' ? '🤖 المساعد' : '';
+  return `<div class="msg ${cls}">${who ? `<div class="who">${who}</div>` : ''}<div class="body">${esc(m.content).replace(/\n/g, '<br>')}</div></div>`;
+}
+
+function renderChat() {
+  const box = document.getElementById('chatMsgs');
+  if (!box) return;
+  box.innerHTML = chatHistory.length
+    ? chatHistory.map(chatBubble).join('')
+    : '<div class="empty">اكتب سؤالك في الأسفل، أو اختر أحد الاقتراحات.</div>';
+  box.scrollTop = box.scrollHeight;
+}
+
+async function viewAssistant(lessonId) {
+  const app = $('#app');
+  const st = await api('/api/assistant/status').catch(() => ({ enabled: false }));
+  me.status = me.status || null;
+
+  const newLesson = lessonId ? Number(lessonId) : null;
+  if (newLesson !== chatLessonId) {
+    chatLessonId = newLesson;
+    chatHistory = [];
+    chatLessonTitle = '';
+    if (chatLessonId) {
+      try {
+        const ld = await api('/api/lessons/' + chatLessonId);
+        chatLessonTitle = ld.lesson.title;
+        chatHistory.push({ role: 'assistant', content: `أهلًا! أنا هنا لمساعدتك في درس «${chatLessonTitle}». اسأل عن أي جزء أو اطلب شرحًا أو أسئلة تدريبية.` });
+      } catch {}
+    }
+  }
+
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>🤖 المساعد الذكي</h1>
+      <p>${chatLessonId && chatLessonTitle ? `شرح ومساعدة في درس: <b>${esc(chatLessonTitle)}</b>` : 'اسأل عن أي درس أو مفهوم — يشرح لك ويولّد أسئلة تدريبية.'}</p>
+    </section>
+    ${
+      !st.enabled
+        ? '<div class="card empty">المساعد الذكي غير مفعّل حاليًا — المدير يفعّله من إعدادات المنصة.</div>'
+        : `<div class="chat-box">
+            <div id="chatMsgs" class="chat-msgs"></div>
+            <div class="chat-input-row">
+              <input id="chatInput" type="text" placeholder="اكتب سؤالك…" autocomplete="off" />
+              <button id="chatSend" class="btn btn-primary btn-sm" type="button">إرسال</button>
+            </div>
+            <div class="chips" id="chatChips">
+              ${(chatLessonId
+                ? ['اشرح لي هذا الدرس بأسلوب مبسط', 'ولّد لي 5 أسئلة تدريبية على الدرس مع الإجابات', 'لخّص الدرس في نقاط قصيرة']
+                : ['كيف أذاكر بفعالية قبل الاختبار؟', 'أعطني طريقة لحل المعادلات التربيعية', 'ولّد لي 3 أسئلة عن قانون نيوتن الأول']
+              ).map((p) => `<button type="button" class="chip" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
+            </div>
+          </div>`
+    }`;
+
+  if (!st.enabled) return;
+  renderChat();
+
+  const input = document.getElementById('chatInput');
+  const send = () => sendChatMessage(input.value);
+  document.getElementById('chatSend').addEventListener('click', send);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); send(); }
+  });
+  document.getElementById('chatChips').addEventListener('click', (e) => {
+    const chip = e.target.closest('[data-prompt]');
+    if (chip) sendChatMessage(chip.dataset.prompt);
+  });
+  window.scrollTo({ top: 0 });
+}
+
+async function sendChatMessage(text) {
+  const content = String(text || '').trim();
+  if (!content || chatBusy) return;
+  const input = document.getElementById('chatInput');
+  if (input) input.value = '';
+  chatBusy = true;
+  chatHistory.push({ role: 'user', content });
+  chatHistory.push({ role: 'assistant', content: '…' });
+  renderChat();
+  try {
+    const history = chatHistory.filter((m) => m.content !== '…').slice(-16);
+    const body = { messages: history };
+    if (chatLessonId) body.lessonId = chatLessonId;
+    const r = await api('/api/assistant/chat', { method: 'POST', body });
+    chatHistory[chatHistory.length - 1] = { role: 'assistant', content: r.reply };
+  } catch (err) {
+    chatHistory[chatHistory.length - 1] = { role: 'sys', content: '⚠️ ' + (err.message || 'تعذّر الحصول على الرد.') };
+  } finally {
+    chatBusy = false;
+    renderChat();
+    const btn = document.getElementById('chatSend');
+    if (btn) btn.disabled = false;
+    const box = document.getElementById('chatMsgs');
+    if (box) box.scrollTop = box.scrollHeight;
+  }
+}
+
 /* ---------- التوجيه ---------- */
 
 async function route() {
@@ -704,6 +817,7 @@ async function route() {
     else if (view === 'materials') await viewMaterials(arg || '');
     else if (view === 'quizzes') await viewQuizzes();
     else if (view === 'results') await viewResults();
+    else if (view === 'assistant') await viewAssistant(arg || null);
     else if (view === 'quiz' && arg) await viewQuiz(arg);
     else await viewHome();
   } catch (err) {

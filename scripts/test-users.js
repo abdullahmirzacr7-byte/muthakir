@@ -70,6 +70,12 @@ function client() {
   const pHtml = await pricing.text();
   check('/pricing → 200', pricing.status === 200 && pHtml.includes('التجربة المجانية'));
 
+  // المساعد الذكي: الحالة متاحة للطالب؛ والمحادثة ترجع 503 بدون مفتاح
+  r = await st.call('GET', '/api/assistant/status');
+  check('/api/assistant/status → 200', r.status === 200 && typeof r.json.enabled === 'boolean', JSON.stringify(r.json));
+  r = await st.call('POST', '/api/assistant/chat', { messages: [{ role: 'user', content: 'مرحبا' }] });
+  check('assistant chat بدون مفتاح → 503 أو 200', r.status === 503 || r.status === 200, JSON.stringify(r.json));
+
   console.log(`\nالنتيجة: نجحت ${pass} — فشلت ${fail}`);
   process.exit(fail ? 1 : 0);
 })().catch((e) => { console.error('ERR', e); process.exit(1); });

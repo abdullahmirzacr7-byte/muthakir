@@ -17,6 +17,7 @@ const billingRoutes = require('./src/routes/billing');
 const catalog = require('./src/catalog');
 const quizRoutes = require('./src/routes/quizzes');
 const adminQuizRoutes = require('./src/routes/admin-quizzes');
+const assistantRoutes = require('./src/routes/assistant');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -236,6 +237,7 @@ app.use('/api/admin', adminContentRoutes);
 app.use('/api', billingRoutes);
 app.use('/api', quizRoutes);
 app.use('/api/admin', adminQuizRoutes);
+app.use('/api', assistantRoutes);
 
 /* ---------- إدارة (للمدير) ---------- */
 

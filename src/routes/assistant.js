@@ -1,0 +1,129 @@
+'use strict';
+
+/** مسارات المساعد الذكي: محادثة للطالب + إعدادات للمدير */
+const express = require('express');
+const db = require('../db');
+const access = require('../access');
+const settings = require('../settings');
+const assistant = require('../assistant');
+const { needAuth, needAdmin } = require('./helpers');
+
+const router = express.Router();
+
+/* ---------- حالة المساعد (لإظهار الزر) ---------- */
+
+router.get('/assistant/status', needAuth, async (req, res) => {
+  const cfg = await assistant.getConfig();
+  res.json({ enabled: !!cfg.key && cfg.enabled, model: cfg.model, proOnly: cfg.proOnly });
+});
+
+/* ---------- محادثة الطالب ---------- */
+
+// حد بسيط: 25 رسالة لكل 5 دقائق لكل مستخدم
+const hits = new Map();
+function rateOk(userId) {
+  const now = Date.now();
+  const rec = hits.get(userId);
+  if (!rec || now > rec.resetAt) {
+    hits.set(userId, { count: 1, resetAt: now + 5 * 60 * 1000 });
+    return true;
+  }
+  rec.count += 1;
+  return rec.count <= 25;
+}
+
+router.post('/assistant/chat', needAuth, async (req, res) => {
+  const cfg = await assistant.getConfig();
+  if (!cfg.key || !cfg.enabled) {
+    return res.status(503).json({ error: 'المساعد الذكي غير مهيأ بعد.' });
+  }
+
+  const trialDays = await access.getTrialDays();
+  const status = access.computeStatus(req.user, trialDays);
+  if (cfg.proOnly ? status.access !== 'full' && !status.isAdmin : !access.hasFullAccess(status)) {
+    return res.status(403).json({ error: 'المساعد الذكي متاح بعد تفعيل الاشتراك.', code: 'paywall', status });
+  }
+
+  const raw = Array.isArray(req.body?.messages) ? req.body.messages : [];
+  const history = raw
+    .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
+    .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 4000) }))
+    .slice(-16);
+  if (!history.length || history[history.length - 1].role !== 'user') {
+    return res.status(400).json({ error: 'اكتب سؤالك أولًا.' });
+  }
+  if (history[history.length - 1].content.length < 2) {
+    return res.status(400).json({ error: 'اكتب سؤالًا أوضح.' });
+  }
+
+  if (!rateOk(req.user.id)) {
+    return res.status(429).json({ error: 'أرسلت رسائل كثيرة خلال وقت قصير — انتظر قليلًا.' });
+  }
+
+  // سياق الدرس (اختياري): محتوى الدرس ليجيب المساعد عنه
+  let lessonContext = '';
+  const lessonId = req.body?.lessonId ? Number(req.body.lessonId) : null;
+  if (lessonId) {
+    const lesson = await db.get(
+      `SELECT l.title, l.content, u.title AS unit_title, s.name AS subject_name
+         FROM lessons l JOIN units u ON u.id = l.unit_id JOIN subjects s ON s.id = u.subject_id
+        WHERE l.id = ?`,
+      [lessonId]
+    );
+    if (lesson) {
+      lessonContext = `المادة: ${lesson.subject_name} — الوحدة: ${lesson.unit_title} — الدرس: ${lesson.title}\n${String(lesson.content || '').slice(0, 6000)}`;
+    }
+  }
+
+  try {
+    const r = await assistant.chat({ messages: history, lessonContext });
+    res.json({ ok: true, reply: r.reply, model: r.model });
+  } catch (err) {
+    res.status(err.status || 502).json({ error: err.message || 'تعذّر الحصول على الرد.' });
+  }
+});
+
+/* ---------- إعدادات المدير ---------- */
+
+router.get('/admin/assistant', needAdmin, async (req, res) => {
+  const cfg = await assistant.getConfig();
+  res.json({
+    enabled: !!cfg.key && cfg.enabled,
+    hasKey: !!cfg.key,
+    keySource: cfg.keySource,
+    model: cfg.model,
+    proOnly: cfg.proOnly,
+  });
+});
+
+router.post('/admin/assistant', needAdmin, async (req, res) => {
+  const b = req.body || {};
+  if (b.apiKey !== undefined) {
+    const key = String(b.apiKey || '').trim();
+    if (key && !/^sk-[A-Za-z0-9_-]{16,}$/.test(key)) {
+      return res.status(400).json({ error: 'صيغة مفتاح DeepSeek تبدو غير صحيحة (يبدأ بـ sk-).' });
+    }
+    if (key) await settings.setSetting('assistant.apiKey', key);
+  }
+  if (b.model !== undefined) {
+    const m = String(b.model || '').trim();
+    if (!/^[a-z0-9._-]{2,40}$/i.test(m)) return res.status(400).json({ error: 'اسم الموديل غير صحيح.' });
+    await settings.setSetting('assistant.model', m);
+  }
+  if (b.enabled !== undefined) await settings.setSetting('assistant.enabled', b.enabled ? '1' : '0');
+  if (b.proOnly !== undefined) await settings.setSetting('assistant.proOnly', b.proOnly ? '1' : '0');
+  if (b.clearKey === true) await settings.setSetting('assistant.apiKey', '');
+  const cfg = await assistant.getConfig();
+  res.json({ ok: true, enabled: !!cfg.key && cfg.enabled, hasKey: !!cfg.key, keySource: cfg.keySource, model: cfg.model, proOnly: cfg.proOnly });
+});
+
+router.post('/admin/assistant/test', needAdmin, async (req, res) => {
+  try {
+    const r = await assistant.chat({ messages: [{ role: 'user', content: 'قل: مرحبًا، أنا المساعد الذكي.' }] });
+    res.json({ ok: true, reply: String(r.reply).slice(0, 300) });
+  } catch (err) {
+    res.status(err.status || 502).json({ error: err.message });
+  }
+});
+
+module.exports = router;

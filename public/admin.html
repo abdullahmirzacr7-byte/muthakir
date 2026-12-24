@@ -175,6 +175,27 @@
         </div>
         <p class="muted" style="margin-bottom:0">بعد انتهاء التجربة يتوقف المحتوى المدفوع حتى يُدخل الطالب رمز تفعيل. الدروس المعلّمة «مجاني» تبقى متاحة دائمًا.</p>
       </div>
+
+      <div class="section-title" style="margin-top:26px">
+        <h2>المساعد الذكي (DeepSeek)</h2>
+        <span id="asState"></span>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div class="full"><label>مفتاح API (يبدأ بـ sk-) — لا يظهر بعد الحفظ</label>
+            <input id="asKey" type="password" dir="ltr" placeholder="اتركه فارغًا للإبقاء على المفتاح المحفوظ" autocomplete="off" /></div>
+          <div><label>الموديل</label><input id="asModel" type="text" dir="ltr" value="deepseek-chat" /></div>
+          <div class="check" style="align-self:flex-end"><input type="checkbox" id="asEnabled" /> <span>مفعّل</span></div>
+          <div class="check" style="align-self:flex-end"><input type="checkbox" id="asProOnly" /> <span>للمشتركين المميزين فقط</span></div>
+          <div class="full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-primary btn-sm" id="asSave" type="button">حفظ</button>
+            <button class="btn btn-ghost btn-sm" id="asTest" type="button">تجربة الاتصال</button>
+            <button class="btn btn-ghost btn-sm" id="asClear" type="button">حذف المفتاح</button>
+            <span class="prov-msg" id="asMsg"></span>
+          </div>
+        </div>
+        <p class="muted" style="margin-bottom:0">أو أضف <code>DEEPSEEK_API_KEY</code> في متغيرات البيئة (Render) — المفتاح المحفوظ هنا له الأولوية.</p>
+      </div>
     </section>
   </main>
 
