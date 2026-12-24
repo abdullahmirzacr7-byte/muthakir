@@ -25,6 +25,14 @@
   </header>
 
   <main class="page">
+    <nav class="atabs" id="atabs">
+      <button class="atab active" data-tab="overview">نظرة عامة</button>
+      <button class="atab" data-tab="content">المحتوى</button>
+      <button class="atab" data-tab="codes">الرموز والاشتراكات</button>
+      <button class="atab" data-tab="settings">الإعدادات</button>
+    </nav>
+
+    <section class="apane" id="pane-overview">
     <div class="section-title">
       <h2>نظرة عامة</h2>
       <span id="refreshedAt"></span>
@@ -100,7 +108,72 @@
         </tbody>
       </table>
     </div>
+    </section>
+
+    <section class="apane hidden" id="pane-content">
+      <div class="section-title">
+        <h2>المحتوى الدراسي</h2>
+        <button class="btn btn-primary btn-sm" id="addSubjectBtn">+ مادة جديدة</button>
+      </div>
+      <div id="contentTree"><div class="empty">جارٍ التحميل…</div></div>
+    </section>
+
+    <section class="apane hidden" id="pane-codes">
+      <div class="section-title">
+        <h2>رموز التفعيل</h2>
+        <span id="codesCount"></span>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
+        <h3 style="margin-top:0">توليد رموز جديدة</h3>
+        <div class="form-grid">
+          <div><label>عدد الرموز</label><input id="genCount" type="number" min="1" max="100" value="1" /></div>
+          <div><label>مدة الاشتراك (أيام)</label><input id="genDays" type="number" min="1" max="3650" value="30" /></div>
+          <div><label>أقصى عدد استخدامات لكل رمز</label><input id="genMax" type="number" min="1" max="1000" value="1" /></div>
+          <div style="align-self:flex-end"><button class="btn btn-primary" id="genBtn">توليد</button></div>
+        </div>
+        <div id="genResult"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>الكود</th><th>المدة</th><th>الاستخدام</th><th>الحالة</th><th>أُنشئ</th><th>إجراءات</th></tr>
+          </thead>
+          <tbody id="codesBody"><tr><td colspan="6"><div class="empty">جارٍ التحميل…</div></td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="apane hidden" id="pane-settings">
+      <div class="section-title">
+        <h2>إعدادات الاشتراك</h2>
+      </div>
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label>مدة التجربة المجانية (أيام) لكل حساب جديد</label>
+            <input id="trialDays" type="number" min="1" max="365" />
+          </div>
+          <div style="align-self:flex-end">
+            <button class="btn btn-primary" id="saveTrial">حفظ</button>
+            <span class="prov-msg" id="trialMsg"></span>
+          </div>
+        </div>
+        <p class="muted" style="margin-bottom:0">بعد انتهاء التجربة يتوقف المحتوى المدفوع حتى يُدخل الطالب رمز تفعيل. الدروس المعلّمة «مجاني» تبقى متاحة دائمًا.</p>
+      </div>
+    </section>
   </main>
+
+  <div class="modal-back hidden" id="modalBack">
+    <div class="modal" style="max-width:640px">
+      <div class="modal-head">
+        <h3 id="modalTitle"></h3>
+        <button class="btn btn-ghost btn-sm" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
 
   <script src="/js/admin.js"></script>
 </body>

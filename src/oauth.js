@@ -94,29 +94,8 @@ const URL_ENV = { authorize: 'AUTH', token: 'TOKEN', userinfo: 'USERINFO', email
    إعدادات (قاعدة البيانات + .env)
    ============================================================ */
 
-async function getSetting(key) {
-  const row = await db.get('SELECT value FROM settings WHERE key = ?', [key]);
-  return row ? row.value : '';
-}
-
-async function setSetting(key, value) {
-  if (value === '' || value == null) {
-    await db.run('DELETE FROM settings WHERE key = ?', [key]);
-  } else {
-    await db.run(
-      'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-      [key, String(value)]
-    );
-  }
-}
-
-/** قراءة كل الإعدادات مرة واحدة (لتقليل الاستعلامات) */
-async function readSettings() {
-  const rows = await db.all('SELECT key, value FROM settings');
-  const map = {};
-  for (const r of rows) map[r.key] = r.value;
-  return map;
-}
+/** إعدادات المنصة (مشتركة مع بقية الوحدات) */
+const { getSetting, setSetting, readSettings } = require('./settings');
 
 function getCredentials(id, settings = {}) {
   const p = PROVIDERS[id];

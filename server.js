@@ -10,6 +10,10 @@ const db = require('./src/db');
 const auth = require('./src/auth');
 const oauth = require('./src/oauth');
 const update = require('./src/update');
+const access = require('./src/access');
+const contentRoutes = require('./src/routes/content');
+const adminContentRoutes = require('./src/routes/admin-content');
+const billingRoutes = require('./src/routes/billing');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -37,6 +41,16 @@ const baseUrl = (req) => {
   if (!/^https?:\/\//i.test(b)) b = `https://${b}`;
   return b.replace(/\/+$/, '');
 };
+
+/** بيانات المستخدم للمسؤول: الحساب + حالة الاشتراك/التجربة */
+async function userPayload(user) {
+  const trialDays = await access.getTrialDays();
+  return {
+    ...auth.publicUser(user),
+    trialEndsAt: access.trialEndsAt(user, trialDays),
+    status: access.computeStatus(user, trialDays),
+  };
+}
 
 // حماية بسيطة من CSRF: أي طلب تعديل يجب أن يكون من نفس الأصل
 // (باستثناء callback المزوّدين — يأتي من نطاق المزوّد ومحمي بقيمة state)
@@ -115,16 +129,19 @@ app.post('/api/auth/signup', rateLimit(10 * 60 * 1000, 20), async (req, res) => 
   const exists = await db.get('SELECT id FROM users WHERE email = ?', [email]);
   if (exists) return res.status(409).json({ error: 'هذا البريد الإلكتروني مسجّل مسبقًا.' });
 
+  const trialDays = await access.getTrialDays();
+  const trialEnds = new Date(Date.now() + trialDays * access.DAY_MS).toISOString();
+
   const id = await db.insert(
-    `INSERT INTO users (name, email, password_hash, role, plan, created_at, last_login_at)
-     VALUES (?, ?, ?, 'student', 'free', ?, ?)`,
-    [name, email, auth.hashPassword(password), now(), now()]
+    `INSERT INTO users (name, email, password_hash, role, plan, created_at, last_login_at, trial_ends_at)
+     VALUES (?, ?, ?, 'student', 'free', ?, ?, ?)`,
+    [name, email, auth.hashPassword(password), now(), now(), trialEnds]
   );
 
   const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
   const session = await auth.createSession(user.id);
   auth.setSessionCookie(res, session.token, session.maxAgeSec, req.secure);
-  res.status(201).json({ user: auth.publicUser(user) });
+  res.status(201).json({ user: await userPayload(user) });
 });
 
 app.post('/api/auth/login', rateLimit(10 * 60 * 1000, 20), async (req, res) => {
@@ -144,7 +161,7 @@ app.post('/api/auth/login', rateLimit(10 * 60 * 1000, 20), async (req, res) => {
 
   const session = await auth.createSession(user.id);
   auth.setSessionCookie(res, session.token, session.maxAgeSec, req.secure);
-  res.json({ user: auth.publicUser(user) });
+  res.json({ user: await userPayload(user) });
 });
 
 app.post('/api/auth/logout', async (req, res) => {
@@ -153,9 +170,9 @@ app.post('/api/auth/logout', async (req, res) => {
   res.json({ ok: true });
 });
 
-app.get('/api/auth/me', (req, res) => {
+app.get('/api/auth/me', async (req, res) => {
   if (!req.user) return res.json({ user: null });
-  res.json({ user: auth.publicUser(req.user) });
+  res.json({ user: await userPayload(req.user) });
 });
 
 /* ---------- تسجيل الدخول الاجتماعي (Google · Apple · Microsoft · GitHub) ---------- */
@@ -203,6 +220,12 @@ const oauthCallback = async (req, res) => {
 
 app.get('/api/auth/oauth/:provider/callback', oauthCallback);
 app.post('/api/auth/oauth/:provider/callback', oauthCallback);
+
+/* ---------- المحتوى والاشتراكات (وحدات مستقلة) ---------- */
+
+app.use('/api', contentRoutes);
+app.use('/api/admin', adminContentRoutes);
+app.use('/api', billingRoutes);
 
 /* ---------- إدارة (للمدير) ---------- */
 

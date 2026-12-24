@@ -69,7 +69,9 @@ function sslOption() {
 }
 
 if (isPg) {
-  const { Pool } = require('pg');
+  const { Pool, types } = require('pg');
+  // BIGINT (ids، COUNT) يُرجع نصًا افتراضيًا في pg — نحوّله لأرقام لتوحيد السلوك مع SQLite
+  types.setTypeParser(20, (v) => Number(v));
   pool = new Pool({
     connectionString: process.env.DATABASE_URL,
     ssl: sslOption(),
@@ -90,12 +92,16 @@ if (isPg) {
    الدوال الأساسية
    ============================================================ */
 
+// SQLite لا يفهم boolean — نحوّله إلى 1/0 (PostgreSQL يستقبله كما هو)
+const norm = (params) =>
+  isPg ? params : params.map((v) => (typeof v === 'boolean' ? (v ? 1 : 0) : v));
+
 async function all(sql, params = []) {
   if (isPg) {
     const res = await pool.query(toPgSql(sql), params);
     return res.rows;
   }
-  return sqlite.prepare(sql).all(...params);
+  return sqlite.prepare(sql).all(...norm(params));
 }
 
 async function get(sql, params = []) {
@@ -103,7 +109,7 @@ async function get(sql, params = []) {
     const res = await pool.query(toPgSql(sql), params);
     return res.rows[0];
   }
-  return sqlite.prepare(sql).get(...params);
+  return sqlite.prepare(sql).get(...norm(params));
 }
 
 async function run(sql, params = []) {
@@ -111,7 +117,7 @@ async function run(sql, params = []) {
     const res = await pool.query(toPgSql(sql), params);
     return { changes: res.rowCount };
   }
-  const info = sqlite.prepare(sql).run(...params);
+  const info = sqlite.prepare(sql).run(...norm(params));
   return { changes: info.changes, lastInsertRowid: info.lastInsertRowid };
 }
 
@@ -130,7 +136,7 @@ async function insertIgnore(sql, params = [], conflictCols) {
     await pool.query(`${toPgSql(sql)} ON CONFLICT (${conflictCols}) DO NOTHING`, params);
     return;
   }
-  sqlite.prepare(sql.replace(/^INSERT\s+INTO/i, 'INSERT OR IGNORE INTO')).run(...params);
+  sqlite.prepare(sql.replace(/^INSERT\s+INTO/i, 'INSERT OR IGNORE INTO')).run(...norm(params));
 }
 
 /* ============================================================
@@ -194,6 +200,79 @@ const SQLITE_SCHEMA = `
     key   TEXT PRIMARY KEY,
     value TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS subjects (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    name         TEXT    NOT NULL,
+    stage        TEXT    NOT NULL DEFAULT '',
+    description  TEXT    NOT NULL DEFAULT '',
+    icon         TEXT    NOT NULL DEFAULT '📘',
+    color        TEXT    NOT NULL DEFAULT '#4f46e5',
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS units (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id   INTEGER NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+    title        TEXT    NOT NULL,
+    description  TEXT    NOT NULL DEFAULT '',
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_units_subject ON units(subject_id);
+
+  CREATE TABLE IF NOT EXISTS lessons (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    unit_id      INTEGER NOT NULL REFERENCES units(id) ON DELETE CASCADE,
+    title        TEXT    NOT NULL,
+    content      TEXT    NOT NULL DEFAULT '',
+    video_url    TEXT    NOT NULL DEFAULT '',
+    is_free      INTEGER NOT NULL DEFAULT 0,
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL,
+    updated_at   TEXT    NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_lessons_unit ON lessons(unit_id);
+
+  CREATE TABLE IF NOT EXISTS files (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    name        TEXT    NOT NULL,
+    mime        TEXT    NOT NULL DEFAULT 'application/octet-stream',
+    size        INTEGER NOT NULL DEFAULT 0,
+    data        BLOB,
+    uploaded_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at  TEXT    NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS materials (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id   INTEGER REFERENCES subjects(id) ON DELETE CASCADE,
+    lesson_id    INTEGER REFERENCES lessons(id) ON DELETE SET NULL,
+    title        TEXT    NOT NULL,
+    description  TEXT    NOT NULL DEFAULT '',
+    kind         TEXT    NOT NULL DEFAULT 'worksheet' CHECK (kind IN ('worksheet','file','link','project')),
+    url          TEXT    NOT NULL DEFAULT '',
+    file_id      INTEGER REFERENCES files(id) ON DELETE SET NULL,
+    is_pro       INTEGER NOT NULL DEFAULT 0,
+    steps        TEXT    NOT NULL DEFAULT '',
+    sort_order   INTEGER NOT NULL DEFAULT 0,
+    is_published INTEGER NOT NULL DEFAULT 1,
+    created_at   TEXT    NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_materials_subject ON materials(subject_id);
+  CREATE INDEX IF NOT EXISTS idx_materials_lesson ON materials(lesson_id);
+
+  CREATE TABLE IF NOT EXISTS lesson_progress (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    lesson_id    INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+    completed_at TEXT    NOT NULL,
+    UNIQUE (user_id, lesson_id)
+  );
 `;
 
 async function runPgMigrations() {
@@ -237,6 +316,16 @@ async function initDb() {
     return;
   }
   sqlite.exec(SQLITE_SCHEMA);
+  // ترقيات أعمدة لنسخ SQLite القديمة (ALTER TABLE لا يدعم IF NOT EXISTS في SQLite)
+  for (const stmt of [
+    'ALTER TABLE users ADD COLUMN trial_ends_at TEXT',
+  ]) {
+    try {
+      sqlite.exec(stmt);
+    } catch {
+      /* العمود موجود مسبقًا */
+    }
+  }
 }
 
 async function close() {

@@ -49,8 +49,8 @@ async function destroySession(token) {
 async function userFromToken(token) {
   if (!token) return null;
   const row = await db.get(
-    `SELECT u.id, u.name, u.email, u.role, u.plan, u.plan_expires_at, u.is_active, u.created_at, u.last_login_at,
-            s.expires_at AS session_expires
+    `SELECT u.id, u.name, u.email, u.role, u.plan, u.plan_expires_at, u.trial_ends_at, u.is_active, u.created_at,
+            u.last_login_at, s.expires_at AS session_expires
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ?`,
     [sha256(token)]

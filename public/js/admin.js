@@ -330,3 +330,414 @@ $('#updApplyBtn').addEventListener('click', async () => {
 (async () => {
   await Promise.all([loadStats().catch(() => {}), loadUsers(), loadOauth(), loadUpdate()]);
 })();
+
+
+/* ============================================================
+   التبويبات + إدارة المحتوى + الرموز + الإعدادات
+   ============================================================ */
+
+async function req(method, url, body) {
+  const res = await fetch(url, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || 'تعذّر تنفيذ الطلب.');
+  return data;
+}
+
+/* ---------- نافذة منبثقة ---------- */
+
+function openModal(title, html) {
+  $('#modalTitle').textContent = title;
+  $('#modalBody').innerHTML = html;
+  $('#modalBack').classList.remove('hidden');
+}
+function closeModal() {
+  $('#modalBack').classList.add('hidden');
+}
+$('#modalClose').addEventListener('click', closeModal);
+$('#modalBack').addEventListener('click', (e) => { if (e.target.id === 'modalBack') closeModal(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* ---------- التبويبات ---------- */
+
+const tabLoaded = { content: false, codes: false, settings: false };
+
+function showTab(name) {
+  document.querySelectorAll('.atab').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+  document.querySelectorAll('.apane').forEach((p) => p.classList.toggle('hidden', p.id !== 'pane-' + name));
+  if (name === 'content' && !tabLoaded.content) { tabLoaded.content = true; loadContent(); }
+  if (name === 'codes' && !tabLoaded.codes) { tabLoaded.codes = true; loadCodes(); }
+  if (name === 'settings' && !tabLoaded.settings) { tabLoaded.settings = true; loadSettings(); }
+}
+document.querySelectorAll('.atab').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+/* ---------- المحتوى: الشجرة ---------- */
+
+let tree = [];
+
+async function loadContent() {
+  try {
+    tree = (await api('/api/admin/content')).subjects || [];
+    renderTree();
+  } catch {
+    $('#contentTree').innerHTML = '<div class="empty">تعذّر تحميل المحتوى.</div>';
+  }
+}
+
+function renderTree() {
+  const box = $('#contentTree');
+  if (!tree.length) {
+    box.innerHTML = '<div class="card empty">لا توجد مواد بعد — اضغط «+ مادة جديدة» للبدء.</div>';
+    return;
+  }
+  box.innerHTML = tree.map(subjectBlock).join('');
+}
+
+function subjectBlock(s) {
+  const units = s.units || [];
+  return `
+    <div class="card tree-subject">
+      <div class="tree-head">
+        <h3>
+          <span>${esc(s.icon || '📘')}</span>
+          <span>${esc(s.name)}</span>
+          ${s.stage ? `<span class="badge free">${esc(s.stage)}</span>` : ''}
+          ${s.isPublished ? '' : '<span class="badge soon">غير منشور</span>'}
+        </h3>
+        <div class="tree-actions">
+          <button class="btn btn-ghost btn-sm" data-act="add-unit" data-id="${s.id}">+ وحدة</button>
+          <button class="btn btn-ghost btn-sm" data-act="edit-subject" data-id="${s.id}">تعديل</button>
+          <button class="btn btn-ghost btn-sm" data-act="del-subject" data-id="${s.id}">حذف</button>
+        </div>
+      </div>
+      ${units.length ? units.map(unitBlock).join('') : '<p class="muted" style="margin:10px 0 0">لا توجد وحدات بعد.</p>'}
+    </div>`;
+}
+
+function unitBlock(u) {
+  const lessons = u.lessons || [];
+  return `
+    <div class="tree-unit">
+      <div class="tree-unit-head">
+        <h4>${esc(u.title)} ${u.isPublished ? '' : '<span class="badge soon">غير منشورة</span>'}</h4>
+        <div class="tree-actions">
+          <button class="btn btn-ghost btn-sm" data-act="add-lesson" data-id="${u.id}" data-sid="${u.subject_id}">+ درس</button>
+          <button class="btn btn-ghost btn-sm" data-act="edit-unit" data-id="${u.id}" data-sid="${u.subject_id}">تعديل</button>
+          <button class="btn btn-ghost btn-sm" data-act="del-unit" data-id="${u.id}">حذف</button>
+        </div>
+      </div>
+      ${lessons.map(lessonRow).join('')}
+    </div>`;
+}
+
+function lessonRow(l) {
+  return `
+    <div class="tree-lesson">
+      <span class="tt">${esc(l.title)}</span>
+      <span class="row" style="gap:6px;flex-wrap:wrap">
+        ${l.isFree ? '<span class="badge free">مجاني</span>' : ''}
+        ${l.isPublished ? '' : '<span class="badge soon">غير منشور</span>'}
+        ${l.hasVideo ? '<span class="badge soon">فيديو</span>' : ''}
+        <span class="muted" style="font-size:.8rem">${l.contentChars} حرف</span>
+      </span>
+      <span class="tree-actions">
+        <button class="btn btn-ghost btn-sm" data-act="edit-lesson" data-id="${l.id}" data-sid="${l.unitId}">تعديل</button>
+        <button class="btn btn-ghost btn-sm" data-act="del-lesson" data-id="${l.id}">حذف</button>
+      </span>
+    </div>`;
+}
+
+const findSubject = (id) => tree.find((s) => s.id === Number(id));
+const findUnit = (id) => tree.flatMap((s) => s.units || []).find((u) => u.id === Number(id));
+
+/* ---------- المحتوى: النماذج ---------- */
+
+function subjectFormHtml(s = {}) {
+  return `
+    <form id="subjectForm" class="form-grid">
+      <div><label>اسم المادة *</label><input type="text" name="name" value="${esc(s.name || '')}" required /></div>
+      <div><label>المرحلة / الصف</label><input type="text" name="stage" value="${esc(s.stage || '')}" placeholder="مثال: أول ثانوي" /></div>
+      <div><label>الأيقونة (إيموجي)</label><input type="text" name="icon" value="${esc(s.icon || '📘')}" /></div>
+      <div><label>اللون</label><input type="text" name="color" value="${esc(s.color || '#4f46e5')}" placeholder="#4f46e5" /></div>
+      <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(s.description || '')}" /></div>
+      <div class="full check"><input type="checkbox" name="isPublished" ${s.isPublished === false ? '' : 'checked'} /> <span>منشورة (تظهر للطلاب)</span></div>
+      <div class="full alert error hidden" id="formErr"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </div>
+    </form>`;
+}
+
+function unitFormHtml(u = {}) {
+  return `
+    <form id="unitForm" class="form-grid">
+      <div class="full"><label>عنوان الوحدة *</label><input type="text" name="title" value="${esc(u.title || '')}" required /></div>
+      <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(u.description || '')}" /></div>
+      <div class="full check"><input type="checkbox" name="isPublished" ${u.isPublished === false ? '' : 'checked'} /> <span>منشورة</span></div>
+      <div class="full alert error hidden" id="formErr"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </div>
+    </form>`;
+}
+
+function lessonFormHtml(l = {}) {
+  return `
+    <form id="lessonForm" class="form-grid">
+      <div class="full"><label>عنوان الدرس *</label><input type="text" name="title" value="${esc(l.title || '')}" required /></div>
+      <div class="full">
+        <label>نص الدرس (يدعم # عنوان، ## عنوان فرعي، - قائمة، **عريض**)</label>
+        <textarea name="content" style="min-height:220px">${esc(l.content || '')}</textarea>
+      </div>
+      <div class="full"><label>رابط فيديو (يوتيوب أو غيره) — اختياري</label><input type="text" name="videoUrl" value="${esc(l.video_url || '')}" placeholder="https://youtu.be/..." /></div>
+      <div class="check"><input type="checkbox" name="isFree" ${l.is_free ? 'checked' : ''} /> <span>درس مجاني (متاح حتى بعد انتهاء التجربة)</span></div>
+      <div class="check"><input type="checkbox" name="isPublished" ${l.is_published === 0 || l.is_published === false ? '' : 'checked'} /> <span>منشور</span></div>
+      <div class="full alert error hidden" id="formErr"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </div>
+    </form>`;
+}
+
+function readForm(form) {
+  const out = {};
+  for (const el of form.querySelectorAll('input, textarea, select')) {
+    if (!el.name) continue;
+    if (el.type === 'checkbox') out[el.name] = el.checked;
+    else out[el.name] = el.value;
+  }
+  return out;
+}
+
+function formError(form, msg) {
+  const box = form.querySelector('#formErr');
+  if (box) { box.textContent = msg; box.classList.remove('hidden'); }
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-close]')) closeModal();
+});
+
+$('#addSubjectBtn').addEventListener('click', () => {
+  openModal('إضافة مادة جديدة', subjectFormHtml());
+  bindSubjectForm(null);
+});
+
+function bindSubjectForm(id) {
+  const form = $('#subjectForm');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const body = readForm(form);
+    try {
+      if (id) await req('PATCH', `/api/admin/subjects/${id}`, body);
+      else await req('POST', '/api/admin/subjects', body);
+      closeModal();
+      loadContent();
+    } catch (err) {
+      formError(form, err.message);
+    }
+  });
+}
+
+function bindUnitForm(subjectId, unitId) {
+  const form = $('#unitForm');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const body = readForm(form);
+    try {
+      if (unitId) await req('PATCH', `/api/admin/units/${unitId}`, body);
+      else await req('POST', '/api/admin/units', { ...body, subjectId });
+      closeModal();
+      loadContent();
+    } catch (err) {
+      formError(form, err.message);
+    }
+  });
+}
+
+function bindLessonForm(unitId, lessonId) {
+  const form = $('#lessonForm');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const body = readForm(form);
+    try {
+      if (lessonId) await req('PATCH', `/api/admin/lessons/${lessonId}`, body);
+      else await req('POST', '/api/admin/lessons', { ...body, unitId });
+      closeModal();
+      loadContent();
+    } catch (err) {
+      formError(form, err.message);
+    }
+  });
+}
+
+$('#contentTree').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act;
+  const id = btn.dataset.id;
+
+  if (act === 'add-subject') return;
+
+  if (act === 'edit-subject') {
+    const s = findSubject(id);
+    openModal('تعديل المادة', subjectFormHtml(s));
+    bindSubjectForm(s.id);
+    return;
+  }
+  if (act === 'del-subject') {
+    const s = findSubject(id);
+    if (!confirm(`حذف مادة «${s.name}» مع كل وحداتها ودروسها؟ لا يمكن التراجع.`)) return;
+    await req('DELETE', `/api/admin/subjects/${id}`);
+    return loadContent();
+  }
+  if (act === 'add-unit') {
+    openModal('إضافة وحدة', unitFormHtml());
+    bindUnitForm(Number(id), null);
+    return;
+  }
+  if (act === 'edit-unit') {
+    const u = findUnit(id);
+    openModal('تعديل الوحدة', unitFormHtml(u));
+    bindUnitForm(null, u.id);
+    return;
+  }
+  if (act === 'del-unit') {
+    if (!confirm('حذف هذه الوحدة مع كل دروسها؟')) return;
+    await req('DELETE', `/api/admin/units/${id}`);
+    return loadContent();
+  }
+  if (act === 'add-lesson') {
+    openModal('إضافة درس', lessonFormHtml());
+    bindLessonForm(Number(id), null);
+    return;
+  }
+  if (act === 'edit-lesson') {
+    try {
+      const { lesson } = await api('/api/admin/lessons/' + id);
+      openModal('تعديل الدرس', lessonFormHtml(lesson));
+      bindLessonForm(null, lesson.id);
+    } catch (err) {
+      alert(err.message);
+    }
+    return;
+  }
+  if (act === 'del-lesson') {
+    if (!confirm('حذف هذا الدرس؟')) return;
+    await req('DELETE', `/api/admin/lessons/${id}`);
+    return loadContent();
+  }
+});
+
+/* ---------- الرموز ---------- */
+
+let codesList = [];
+
+async function loadCodes() {
+  try {
+    const data = await api('/api/admin/codes');
+    codesList = data.codes || [];
+    renderCodes();
+  } catch {
+    $('#codesBody').innerHTML = '<tr><td colspan="6"><div class="empty">تعذّر تحميل الرموز.</div></td></tr>';
+  }
+}
+
+function codeRow(c) {
+  const used = Number(c.usedCount) >= Number(c.maxUses);
+  const reds = (c.redemptions || [])
+    .map((r) => `${esc(r.userName)} (${fmt(r.redeemedAt)})`)
+    .join('، ');
+  return `
+    <tr>
+      <td>
+        <span class="code-box">${esc(c.code)}</span>
+        <button class="btn btn-ghost btn-sm" data-copy="${esc(c.code)}">نسخ</button>
+        ${reds ? `<div class="muted" style="font-size:.78rem;margin-top:4px">استخدمه: ${reds}</div>` : ''}
+      </td>
+      <td>${c.durationDays} يوم</td>
+      <td>${c.usedCount} / ${c.maxUses}</td>
+      <td>${!c.active ? '<span class="badge soon">موقوف</span>' : used ? '<span class="badge admin">مستنفد</span>' : '<span class="badge free">فعّال</span>'}</td>
+      <td>${fmt(c.createdAt)}</td>
+      <td>
+        <button class="btn btn-ghost btn-sm" data-code-act="${c.active ? 'revoke' : 'activate'}" data-id="${c.id}">${c.active ? 'إيقاف' : 'تفعيل'}</button>
+        <button class="btn btn-ghost btn-sm" data-code-act="del" data-id="${c.id}">حذف</button>
+      </td>
+    </tr>`;
+}
+
+function renderCodes() {
+  $('#codesCount').textContent = `${codesList.length} رمز`;
+  $('#codesBody').innerHTML = codesList.length
+    ? codesList.map(codeRow).join('')
+    : '<tr><td colspan="6"><div class="empty">لا توجد رموز بعد — ولّد أول رمز من الأعلى.</div></td></tr>';
+}
+
+$('#genBtn').addEventListener('click', async () => {
+  const btn = $('#genBtn');
+  btn.disabled = true;
+  $('#genResult').innerHTML = '';
+  try {
+    const r = await req('POST', '/api/admin/codes', {
+      count: Number($('#genCount').value),
+      durationDays: Number($('#genDays').value),
+      maxUses: Number($('#genMax').value),
+    });
+    $('#genResult').innerHTML =
+      `<p class="muted" style="margin:12px 0 4px">تم توليد ${r.created.length} رمز — انسخها الآن وسلّمها للمشتركين:</p>
+       <div class="code-new">${r.created.map((c) => `<span class="code-box">${esc(c)}</span>`).join('')}</div>`;
+    await loadCodes();
+  } catch (err) {
+    $('#genResult').innerHTML = `<div class="alert error" style="margin-top:10px">${esc(err.message)}</div>`;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('#codesBody').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-code-act]');
+  if (!btn) return;
+  const act = btn.dataset.codeAct;
+  const id = btn.dataset.id;
+  try {
+    if (act === 'revoke') await req('POST', `/api/admin/codes/${id}/revoke`);
+    else if (act === 'activate') await req('POST', `/api/admin/codes/${id}/activate`);
+    else if (act === 'del') {
+      if (!confirm('حذف هذا الرمز نهائيًا؟')) return;
+      await req('DELETE', `/api/admin/codes/${id}`);
+    }
+    await loadCodes();
+  } catch (err) {
+    alert(err.message);
+  }
+});
+
+/* ---------- الإعدادات ---------- */
+
+async function loadSettings() {
+  try {
+    const s = await api('/api/admin/settings');
+    $('#trialDays').value = s.trialDays;
+  } catch {
+    $('#trialMsg').textContent = 'تعذّر التحميل';
+  }
+}
+
+$('#saveTrial').addEventListener('click', async () => {
+  const msg = $('#trialMsg');
+  msg.classList.remove('err');
+  try {
+    const r = await req('POST', '/api/admin/settings', { trialDays: Number($('#trialDays').value) });
+    $('#trialDays').value = r.trialDays;
+    msg.textContent = 'تم الحفظ ✓';
+  } catch (err) {
+    msg.classList.add('err');
+    msg.textContent = err.message;
+  }
+});
