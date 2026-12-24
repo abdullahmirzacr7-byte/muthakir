@@ -185,31 +185,58 @@ function saveIndex(idx) {
 }
 
 async function downloadFile(url, dest) {
-  if (fs.existsSync(dest) && fs.statSync(dest).size > 1000) return { skipped: true, size: fs.statSync(dest).size };
+  if (fs.existsSync(dest) && fs.statSync(dest).size > 1000) return { skipped: true, size: 0 };
   const tmp = dest + '.part';
-  const res = await fetch(url, { headers: { 'User-Agent': UA } });
-  if (!res.ok || !res.body) throw new Error('HTTP ' + res.status);
-  const ws = fs.createWriteStream(tmp);
+  let start = fs.existsSync(tmp) ? fs.statSync(tmp).size : 0;
+
+  const headers = { 'User-Agent': UA };
+  if (start > 0) headers.Range = `bytes=${start}-`;
+  const res = await fetch(url, { headers });
+
+  // 416 = الـ .part مكتمل بالفعل (أو أكبر من الملف) → نعتبره منتهيًا
+  if (res.status === 416 && start > 0) {
+    fs.renameSync(tmp, dest);
+    return { size: 0 };
+  }
+  if (!res.ok && res.status !== 206) throw new Error('HTTP ' + res.status);
+  if (!res.body) throw new Error('no body');
+  if (res.status === 200) start = 0; // الخادم أرسل الملف كاملًا (لم يدعم Range) → نكتب من البداية
+
+  const ws = fs.createWriteStream(tmp, { flags: start > 0 ? 'a' : 'w' });
   const reader = res.body.getReader();
-  let size = 0;
+  let size = start;
+  let lastLog = Date.now();
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
     size += value.length;
     ws.write(Buffer.from(value));
+    // خفض ذاكرة الكتابة عند التحميلات الكبيرة
+    if (Date.now() - lastLog > 4000) {
+      lastLog = Date.now();
+      await new Promise((r) => ws.write('', r));
+    }
   }
   await new Promise((r) => ws.end(r));
   fs.renameSync(tmp, dest);
-  return { size };
+  return { size: 0 };
 }
 
 async function downloadAll(idx) {
   let total = 0, done = 0, bytes = 0, failed = 0;
   const jobs = [];
+
+  // نستبعد نسخ "-v2" المكررة (نفس الكتاب بنفس الحجم) إن كان الأصل موجودًا
+  const allUrls = new Set();
+  for (const st of idx.stages) for (const sub of st.subjects) for (const book of sub.books) for (const pdf of book.pdfs || []) allUrls.add(pdf.url);
+  const isDuplicateV2 = (u) => /-v2\.pdf$/i.test(u) && allUrls.has(u.replace(/-v2\.pdf$/i, '.pdf'));
+
+  // الملفات المُنزَّلة سابقًا تُتخطّى تلقائيًا، والجزئية (.part) تُكمَل من حيث توقفت (Range)
   for (const st of idx.stages) {
     for (const sub of st.subjects) {
       for (const book of sub.books) {
         for (const pdf of book.pdfs || []) {
+          if (isDuplicateV2(pdf.url)) { pdf.file = ''; continue; }
           const base = decodeURIComponent(pdf.url.split('/').pop().split('?')[0]).replace(/[^\w.\-]+/g, '_');
           const dir = path.join(OUT_DIR, st.code, `${sub.semester}__${sub.slug}`);
           const dest = path.join(dir, base);
@@ -221,7 +248,7 @@ async function downloadAll(idx) {
   }
   total = jobs.length;
   console.log(`\nتحميل ${total} ملف PDF...\n`);
-  const CONC = 5;
+  const CONC = Number(process.env.DL_CONC) || 12;
   let i = 0;
   async function worker() {
     while (i < total) {
@@ -231,8 +258,8 @@ async function downloadAll(idx) {
         const r = await downloadFile(j.url, j.dest);
         done++;
         bytes += r.size || 0;
-        if (done % 10 === 0 || done === total) {
-          console.log(`[${done}/${total}] ${j.label} (${(bytes / 1048576).toFixed(0)} MB)`);
+        if (done % 5 === 0 || done === total) {
+          console.log(`[${done}/${total}] ${j.label}${r.skipped ? ' (موجود)' : ''}`);
         }
       } catch (err) {
         failed++;
@@ -242,7 +269,7 @@ async function downloadAll(idx) {
   }
   await Promise.all(Array.from({ length: CONC }, worker));
   saveIndex(idx);
-  console.log(`\nانتهى التحميل: نجح ${done} — فشل ${failed} — الحجم ${(bytes / 1048576).toFixed(0)} MB`);
+  console.log(`\nانتهى التحميل: نجح ${done} — فشل ${failed}`);
 }
 
 (async () => {
