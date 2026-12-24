@@ -51,8 +51,9 @@ function client() {
 
     // student
     const st = client();
-    r = await st.call('POST', '/api/auth/login', { email: 'student@demo.local', password: 'StudentPass123' });
-    check('student login', r.status === 200);
+    const sEmail = `qz+${Date.now()}@test.local`;
+    r = await st.call('POST', '/api/auth/signup', { name: 'Quiz Tester', email: sEmail, password: 'QuizPass1234' });
+    check('student signup → 201', r.status === 201, JSON.stringify(r.json));
     r = await st.call('GET', '/api/quizzes');
     check('student quizzes list', r.status === 200 && r.json.quizzes.some(x => x.id === qz && x.questionsCount === 3), JSON.stringify(r.json).slice(0,300));
     r = await st.call('GET', `/api/quizzes/${qz}`);
