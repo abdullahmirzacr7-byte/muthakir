@@ -14,6 +14,7 @@ const access = require('./src/access');
 const contentRoutes = require('./src/routes/content');
 const adminContentRoutes = require('./src/routes/admin-content');
 const billingRoutes = require('./src/routes/billing');
+const catalog = require('./src/catalog');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -179,6 +180,11 @@ app.get('/api/auth/me', async (req, res) => {
 
 app.get('/api/auth/providers', async (req, res) => {
   res.json({ providers: await oauth.publicProviders() });
+});
+
+// كتالوج المناهج (المراحل والمواد) — لاختيارات نموذج المادة في لوحة المدير
+app.get('/api/catalog', (req, res) => {
+  res.json(catalog.getCatalog());
 });
 
 app.get('/api/auth/oauth/:provider', async (req, res) => {

@@ -239,9 +239,12 @@ function bannerHtml(st) {
     </div>`;
 }
 
+let stageFilter = '';
+
 async function viewHome() {
   const app = $('#app');
-  const [overview, subj] = await Promise.all([api('/api/overview'), api('/api/subjects')]);
+  const qs = stageFilter ? `?stage=${encodeURIComponent(stageFilter)}` : '';
+  const [overview, subj] = await Promise.all([api('/api/overview'), api('/api/subjects' + qs)]);
   me.status = overview.status;
   renderChrome();
 
@@ -264,6 +267,14 @@ async function viewHome() {
       <h2>المواد الدراسية</h2>
       <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل والمشاريع</a>
     </div>
+
+    ${
+      (subj.stages || []).length > 1
+        ? `<div class="chips">${['', ...subj.stages]
+            .map((st) => `<button type="button" class="chip ${st === stageFilter ? 'active' : ''}" data-stage="${esc(st)}">${st ? esc(st) : 'كل المراحل'}</button>`)
+            .join('')}</div>`
+        : ''
+    }
 
     ${
       subj.subjects.length
@@ -451,6 +462,14 @@ async function route() {
 
 document.addEventListener('click', async (e) => {
   const t = e.target;
+
+  const stageChip = t.closest('.chip[data-stage]');
+  if (stageChip) {
+    e.preventDefault();
+    stageFilter = stageChip.dataset.stage || '';
+    viewHome();
+    return;
+  }
 
   const locked = t.closest('[data-locked]');
   if (locked) {

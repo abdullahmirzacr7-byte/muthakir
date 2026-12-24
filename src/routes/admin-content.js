@@ -2,11 +2,77 @@
 
 /** إدارة المحتوى (للمدير): المواد · الوحدات · الدروس · أوراق العمل/الملفات/المشاريع */
 const express = require('express');
+const path = require('node:path');
+const multer = require('multer');
 const db = require('../db');
 const { needAdmin } = require('./helpers');
 
 const router = express.Router();
 router.use(needAdmin);
+
+/* ---------- رفع الملفات (في الذاكرة — تُحفظ في قاعدة البيانات) ---------- */
+
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 25 * 1024 * 1024 } });
+
+function uploadOne(req, res, next) {
+  upload.single('file')(req, res, (err) => {
+    if (err) {
+      if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: 'الملف أكبر من 25 ميجابايت.' });
+      return res.status(400).json({ error: 'تعذّر قراءة الملف المرفوع.' });
+    }
+    next();
+  });
+}
+
+/** اسم الملف من multer يأتي بترميز latin1 — نعيد فكّه كـ UTF-8 ليدعم العربية */
+function fileNameOf(f) {
+  try {
+    return Buffer.from(f.originalname, 'latin1').toString('utf8');
+  } catch {
+    return f.originalname;
+  }
+}
+
+/** تنظيف النص المُستخرج من PDF/Word: توحيد الفراغات وحذف أسطر أرقام الصفحات */
+function cleanText(raw) {
+  const lines = String(raw || '')
+    .replace(/\r/g, '')
+    .split('\n')
+    .map((l) => l.replace(/[ \t\u00a0]+/g, ' ').trim());
+  const out = [];
+  for (const l of lines) {
+    if (!l) {
+      if (out.length && out[out.length - 1] !== '') out.push('');
+      continue;
+    }
+    if (/^[\d\u0660-\u0669\s\-–—]+$/.test(l) && l.length <= 6) continue; // أرقام صفحات
+    out.push(l);
+  }
+  return out.join('\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, 200000);
+}
+
+/** استخراج النص من PDF / DOCX / TXT */
+async function extractText(buf, filename) {
+  const ext = path.extname(filename || '').toLowerCase();
+  const isPdf = ext === '.pdf' || buf.subarray(0, 5).toString('latin1') === '%PDF-';
+
+  if (isPdf) {
+    const pdfParse = require('pdf-parse');
+    const data = await pdfParse(buf);
+    return { text: cleanText(data.text), pages: data.numpages, kind: 'pdf' };
+  }
+  if (ext === '.docx') {
+    const mammoth = require('mammoth');
+    const r = await mammoth.extractRawText({ buffer: buf });
+    return { text: cleanText(r.value), pages: null, kind: 'docx' };
+  }
+  if (ext === '.txt' || ext === '.md') {
+    return { text: cleanText(buf.toString('utf8')), pages: null, kind: 'text' };
+  }
+  const err = new Error('صيغة غير مدعومة — استخدم PDF أو Word (docx) أو TXT.');
+  err.status = 400;
+  throw err;
+}
 
 const nowIso = () => new Date().toISOString();
 const str = (v, max = 5000) => String(v ?? '').trim().slice(0, max);
@@ -78,6 +144,29 @@ router.get('/subjects/:id', async (req, res) => {
     [subject.id]
   );
   res.json({ subject, units: units.map((u) => ({ ...u, lessons: lessons.filter((l) => l.unit_id === u.id) })) });
+});
+
+/* ---------- استيراد درس من ملف (PDF / Word) ---------- */
+
+router.post('/import/extract', uploadOne, async (req, res) => {
+  if (!req.file || !req.file.size) return res.status(400).json({ error: 'اختر ملفًا أولًا.' });
+  const name = fileNameOf(req.file);
+  try {
+    const r = await extractText(req.file.buffer, name);
+    const title = path.basename(name, path.extname(name)).replace(/[_]+/g, ' ').trim();
+    res.json({
+      ok: true,
+      filename: name,
+      size: req.file.size,
+      pages: r.pages,
+      kind: r.kind,
+      chars: r.text.length,
+      title,
+      text: r.text,
+    });
+  } catch (err) {
+    res.status(err.status || 422).json({ error: err.message || 'تعذّر قراءة الملف.' });
+  }
 });
 
 /* ---------- المواد ---------- */
@@ -266,19 +355,30 @@ router.get('/materials', async (req, res) => {
   res.json({ materials: rows });
 });
 
-router.post('/materials', async (req, res) => {
-  const { fields, error } = materialFields(req.body || {}, true);
+router.post('/materials', uploadOne, async (req, res) => {
+  const body = req.body || {};
+  const { fields, error } = materialFields(body, true);
   if (error) return res.status(400).json({ error });
+
   const now = nowIso();
+  let fileId = null;
+  if (req.file && req.file.size > 0) {
+    const name = fileNameOf(req.file);
+    fileId = await db.insert(
+      'INSERT INTO files (name, mime, size, data, uploaded_by, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+      [name, req.file.mimetype || 'application/octet-stream', req.file.size, req.file.buffer, req.user.id, now]
+    );
+  }
+
   const id = await db.insert(
-    `INSERT INTO materials (subject_id, lesson_id, title, description, kind, url, is_pro, steps, sort_order, is_published, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO materials (subject_id, lesson_id, title, description, kind, url, file_id, is_pro, steps, sort_order, is_published, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       fields.subject_id ?? null, fields.lesson_id ?? null, fields.title, fields.description || '',
-      fields.kind, fields.url || '', fields.is_pro, fields.steps || '', fields.sort_order, fields.is_published, now,
+      fields.kind, fields.url || '', fileId, fields.is_pro, fields.steps || '', fields.sort_order, fields.is_published, now,
     ]
   );
-  res.status(201).json({ material: await findRow('materials', id) });
+  res.status(201).json({ material: await findRow('materials', id), fileId });
 });
 
 router.patch('/materials/:id', async (req, res) => {

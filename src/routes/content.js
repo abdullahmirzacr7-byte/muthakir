@@ -46,17 +46,28 @@ router.get('/overview', needAuth, async (req, res) => {
 
 router.get('/subjects', needAuth, async (req, res) => {
   const status = await statusFor(req);
-  const rows = await db.all(
-    `SELECT s.id, s.name, s.stage, s.description, s.icon, s.color, s.sort_order,
+  const stage = String(req.query.stage || '').trim();
+
+  let sql = `SELECT s.id, s.name, s.stage, s.description, s.icon, s.color, s.sort_order,
             (SELECT COUNT(*) FROM units u WHERE u.subject_id = s.id AND u.is_published = TRUE) AS units_count,
             (SELECT COUNT(*) FROM lessons l JOIN units u2 ON u2.id = l.unit_id
               WHERE u2.subject_id = s.id AND u2.is_published = TRUE AND l.is_published = TRUE) AS lessons_count
        FROM subjects s
-      WHERE s.is_published = TRUE
-      ORDER BY s.sort_order ASC, s.id ASC`
+      WHERE s.is_published = TRUE`;
+  const params = [];
+  if (stage) {
+    sql += ' AND s.stage = ?';
+    params.push(stage);
+  }
+  sql += ' ORDER BY s.sort_order ASC, s.id ASC';
+
+  const rows = await db.all(sql, params);
+  const stageRows = await db.all(
+    "SELECT DISTINCT stage FROM subjects WHERE is_published = TRUE AND stage <> '' ORDER BY stage ASC"
   );
   res.json({
     status,
+    stages: stageRows.map((r) => r.stage),
     subjects: rows.map((r) => ({
       id: r.id, name: r.name, stage: r.stage, description: r.description,
       icon: r.icon, color: r.color,

@@ -377,6 +377,7 @@ document.querySelectorAll('.atab').forEach((b) => b.addEventListener('click', ()
 /* ---------- المحتوى: الشجرة ---------- */
 
 let tree = [];
+let materials = [];
 
 async function loadContent() {
   try {
@@ -384,6 +385,12 @@ async function loadContent() {
     renderTree();
   } catch {
     $('#contentTree').innerHTML = '<div class="empty">تعذّر تحميل المحتوى.</div>';
+  }
+  try {
+    materials = (await api('/api/admin/materials')).materials || [];
+    renderMaterials();
+  } catch {
+    $('#materialsList').innerHTML = '<div class="empty">تعذّر تحميل المواد الإضافية.</div>';
   }
 }
 
@@ -455,11 +462,24 @@ const findUnit = (id) => tree.flatMap((s) => s.units || []).find((u) => u.id ===
 
 /* ---------- المحتوى: النماذج ---------- */
 
+let catalogCache = null;
+async function loadCatalog() {
+  if (!catalogCache) catalogCache = await api('/api/catalog');
+  return catalogCache;
+}
+
 function subjectFormHtml(s = {}) {
   return `
     <form id="subjectForm" class="form-grid">
-      <div><label>اسم المادة *</label><input type="text" name="name" value="${esc(s.name || '')}" required /></div>
-      <div><label>المرحلة / الصف</label><input type="text" name="stage" value="${esc(s.stage || '')}" placeholder="مثال: أول ثانوي" /></div>
+      <div><label>المرحلة الدراسية</label>
+        <select name="stage" id="sfStage" data-current="${esc(s.stage || '')}"><option value="">— اختر المرحلة —</option></select>
+      </div>
+      <div><label>المادة</label>
+        <select name="subjectPick" id="sfPick"><option value="">— اختر المرحلة أولًا —</option></select>
+      </div>
+      <div class="full"><label>اسم المادة (يُملأ تلقائيًا ويمكن تعديله) *</label>
+        <input type="text" name="name" id="sfName" value="${esc(s.name || '')}" required placeholder="مثال: لغتي" />
+      </div>
       <div><label>الأيقونة (إيموجي)</label><input type="text" name="icon" value="${esc(s.icon || '📘')}" /></div>
       <div><label>اللون</label><input type="text" name="color" value="${esc(s.color || '#4f46e5')}" placeholder="#4f46e5" /></div>
       <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(s.description || '')}" /></div>
@@ -470,6 +490,40 @@ function subjectFormHtml(s = {}) {
         <button type="submit" class="btn btn-primary">حفظ</button>
       </div>
     </form>`;
+}
+
+/** تعبئة اختيارات المرحلة والمواد من كتالوج المناهج (المواد تتغيّر حسب المرحلة) */
+async function initSubjectFormModal() {
+  const stageSel = $('#sfStage');
+  const pickSel = $('#sfPick');
+  const nameInput = $('#sfName');
+  if (!stageSel) return;
+  let cat;
+  try { cat = await loadCatalog(); } catch { return; }
+  if (!$('#sfStage')) return; // أُغلقت النافذة
+
+  stageSel.innerHTML = '<option value="">— اختر المرحلة —</option>' +
+    cat.stages.map((st) => `<option value="${esc(st.name)}">${esc(st.name)}</option>`).join('');
+
+  const cur = stageSel.dataset.current || '';
+  if (cur && cat.stages.some((st) => st.name === cur)) stageSel.value = cur;
+  else if (cur) {
+    // مرحلة قديمة غير موجودة في القائمة (نص حر سابق) — نضيفها كخيار
+    stageSel.insertAdjacentHTML('beforeend', `<option value="${esc(cur)}">${esc(cur)}</option>`);
+    stageSel.value = cur;
+  }
+
+  const fillPick = () => {
+    const st = cat.stages.find((x) => x.name === stageSel.value);
+    const subs = st ? st.subjects : [];
+    pickSel.innerHTML = subs.length
+      ? '<option value="">— اختر المادة —</option>' + subs.map((n) => `<option value="${esc(n)}">${esc(n)}</option>`).join('')
+      : '<option value="">— لا توجد مواد لهذه المرحلة —</option>';
+    if (subs.includes(nameInput.value)) pickSel.value = nameInput.value;
+  };
+  fillPick();
+  stageSel.addEventListener('change', fillPick);
+  pickSel.addEventListener('change', () => { if (pickSel.value) nameInput.value = pickSel.value; });
 }
 
 function unitFormHtml(u = {}) {
@@ -489,6 +543,11 @@ function unitFormHtml(u = {}) {
 function lessonFormHtml(l = {}) {
   return `
     <form id="lessonForm" class="form-grid">
+      <div class="full" style="background:#f8fafc;border:1px dashed var(--line);border-radius:12px;padding:12px">
+        <label>📥 استيراد نص الدرس من ملف (PDF / Word docx / TXT)</label>
+        <input type="file" id="lessonFile" accept=".pdf,.docx,.txt,.md" />
+        <span class="prov-msg" id="lessonFileMsg"></span>
+      </div>
       <div class="full"><label>عنوان الدرس *</label><input type="text" name="title" value="${esc(l.title || '')}" required /></div>
       <div class="full">
         <label>نص الدرس (يدعم # عنوان، ## عنوان فرعي، - قائمة، **عريض**)</label>
@@ -527,6 +586,7 @@ document.addEventListener('click', (e) => {
 $('#addSubjectBtn').addEventListener('click', () => {
   openModal('إضافة مادة جديدة', subjectFormHtml());
   bindSubjectForm(null);
+  initSubjectFormModal();
 });
 
 function bindSubjectForm(id) {
@@ -563,6 +623,32 @@ function bindUnitForm(subjectId, unitId) {
 
 function bindLessonForm(unitId, lessonId) {
   const form = $('#lessonForm');
+
+  const fileInput = form.querySelector('#lessonFile');
+  if (fileInput) {
+    fileInput.addEventListener('change', async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const msg = form.querySelector('#lessonFileMsg');
+      msg.classList.remove('err');
+      msg.textContent = 'جارٍ قراءة الملف واستخراج النص…';
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        const res = await fetch('/api/admin/import/extract', { method: 'POST', body: fd });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'تعذّر قراءة الملف.');
+        form.querySelector('textarea[name=content]').value = data.text || '';
+        const ti = form.querySelector('input[name=title]');
+        if (ti && !ti.value.trim()) ti.value = data.title || '';
+        msg.textContent = `تم استخراج ${data.chars} حرفًا${data.pages ? ` من ${data.pages} صفحة` : ''} ✓ راجع النص ثم احفظ`;
+      } catch (err) {
+        msg.classList.add('err');
+        msg.textContent = err.message;
+      }
+    });
+  }
+
   form.addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const body = readForm(form);
@@ -589,6 +675,7 @@ $('#contentTree').addEventListener('click', async (e) => {
     const s = findSubject(id);
     openModal('تعديل المادة', subjectFormHtml(s));
     bindSubjectForm(s.id);
+    initSubjectFormModal();
     return;
   }
   if (act === 'del-subject') {
@@ -739,5 +826,130 @@ $('#saveTrial').addEventListener('click', async () => {
   } catch (err) {
     msg.classList.add('err');
     msg.textContent = err.message;
+  }
+});
+
+
+/* ---------- أوراق العمل والملفات والمشاريع (إدارة) ---------- */
+
+const MAT_KINDS = [
+  { k: 'worksheet', label: '📄 ورقة عمل' },
+  { k: 'file', label: '📎 ملف' },
+  { k: 'link', label: '🔗 رابط' },
+  { k: 'project', label: '🚀 مشروع' },
+];
+const matKindLabel = (k) => (MAT_KINDS.find((x) => x.k === k) || { label: k }).label;
+
+function renderMaterials() {
+  const box = $('#materialsList');
+  if (!box) return;
+  if (!materials.length) {
+    box.innerHTML = '<div class="card empty">لا توجد عناصر بعد — أضف أول ورقة عمل أو مشروع.</div>';
+    return;
+  }
+  box.innerHTML = materials.map((m) => `
+    <div class="tree-lesson" style="margin-top:8px">
+      <span class="tt">${matKindLabel(m.kind)} — ${esc(m.title)}</span>
+      <span class="row" style="gap:6px;flex-wrap:wrap">
+        ${m.is_pro ? '<span class="badge pro">مميز</span>' : ''}
+        ${m.is_published ? '' : '<span class="badge soon">غير منشور</span>'}
+        ${m.file_id ? `<span class="badge free">📎 ${esc(m.file_name || 'ملف')}</span>` : ''}
+        ${m.subject_name ? `<span class="muted" style="font-size:.8rem">${esc(m.subject_name)}</span>` : ''}
+      </span>
+      <span class="tree-actions">
+        <button class="btn btn-ghost btn-sm" data-mat-act="edit" data-id="${m.id}">تعديل</button>
+        <button class="btn btn-ghost btn-sm" data-mat-act="del" data-id="${m.id}">حذف</button>
+      </span>
+    </div>`).join('');
+}
+
+function materialFormHtml(m = {}) {
+  const subjOpts = ['<option value="">— بدون —</option>']
+    .concat(tree.map((s) => `<option value="${s.id}" ${Number(m.subject_id) === s.id ? 'selected' : ''}>${esc(s.icon || '📘')} ${esc(s.name)}${s.stage ? ' — ' + esc(s.stage) : ''}</option>`))
+    .join('');
+  const lessonOpts = ['<option value="">— بدون —</option>'];
+  for (const s of tree) {
+    for (const u of s.units || []) {
+      for (const l of u.lessons || []) {
+        lessonOpts.push(`<option value="${l.id}" ${Number(m.lesson_id) === l.id ? 'selected' : ''}>${esc(s.name)} / ${esc(u.title)} / ${esc(l.title)}</option>`);
+      }
+    }
+  }
+  const isEdit = !!m.id;
+  return `
+    <form id="materialForm" class="form-grid">
+      <div class="full"><label>العنوان *</label><input type="text" name="title" value="${esc(m.title || '')}" required /></div>
+      <div><label>النوع</label>
+        <select name="kind">${MAT_KINDS.map((k) => `<option value="${k.k}" ${m.kind === k.k ? 'selected' : ''}>${k.label}</option>`).join('')}</select>
+      </div>
+      <div><label>المادة</label><select name="subjectId">${subjOpts}</select></div>
+      <div class="full"><label>الدرس (اختياري)</label><select name="lessonId">${lessonOpts.join('')}</select></div>
+      <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(m.description || '')}" /></div>
+      <div class="full"><label>رابط خارجي (للنوع «رابط» أو مصدر إضافي)</label><input type="text" name="url" value="${esc(m.url || '')}" placeholder="https://..." /></div>
+      <div class="full"><label>خطوات المشروع / محتوى إضافي (يدعم # و - و **عريض**)</label><textarea name="steps" style="min-height:110px">${esc(m.steps || '')}</textarea></div>
+      ${isEdit ? '' : `<div class="full" style="background:#f8fafc;border:1px dashed var(--line);border-radius:12px;padding:12px">
+        <label>📎 ملف مرفق (PDF / صورة / Word … حتى 25MB)</label>
+        <input type="file" name="file" />
+      </div>`}
+      <div class="check"><input type="checkbox" name="isPro" ${m.is_pro ? 'checked' : ''} /> <span>للمشتركين المميزين فقط</span></div>
+      <div class="check"><input type="checkbox" name="isPublished" ${m.is_published === 0 || m.is_published === false ? '' : 'checked'} /> <span>منشور</span></div>
+      <div class="full alert error hidden" id="formErr"></div>
+      <div class="full" style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">حفظ</button>
+      </div>
+    </form>`;
+}
+
+function bindMaterialForm(id) {
+  const form = $('#materialForm');
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const fileInput = form.querySelector('input[type=file]');
+    const file = fileInput && fileInput.files && fileInput.files[0];
+
+    try {
+      let data;
+      if (id) {
+        // تعديل: JSON بدون ملف
+        data = await req('PATCH', `/api/admin/materials/${id}`, readForm(form));
+      } else {
+        const fd = new FormData();
+        for (const el of form.querySelectorAll('input, select, textarea')) {
+          if (!el.name || el.type === 'file') continue;
+          if (el.type === 'checkbox') fd.append(el.name, el.checked ? 'true' : 'false');
+          else fd.append(el.name, el.value);
+        }
+        if (file) fd.append('file', file);
+        const res = await fetch('/api/admin/materials', { method: 'POST', body: fd });
+        data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'تعذّر الحفظ.');
+      }
+      closeModal();
+      loadContent();
+    } catch (err) {
+      formError(form, err.message);
+    }
+  });
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-mat-act]');
+  if (btn) {
+    const id = Number(btn.dataset.id);
+    const m = materials.find((x) => x.id === id);
+    if (!m) return;
+    if (btn.dataset.matAct === 'edit') {
+      openModal('تعديل العنصر', materialFormHtml(m));
+      bindMaterialForm(m.id);
+    } else if (btn.dataset.matAct === 'del') {
+      if (!confirm('حذف هذا العنصر؟')) return;
+      req('DELETE', `/api/admin/materials/${id}`).then(loadContent).catch((err) => alert(err.message));
+    }
+    return;
+  }
+  if (e.target.closest('#addMaterialBtn')) {
+    openModal('عنصر جديد', materialFormHtml());
+    bindMaterialForm(null);
   }
 });
