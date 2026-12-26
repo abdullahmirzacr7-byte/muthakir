@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>مُذاكِر — خارطة المستقبل والمتبقي</title>
+<style>
+  :root { --bg:#f5f7fb; --card:#fff; --ink:#0f172a; --soft:#475569; --muted:#7c8aa0; --line:#e5e9f2; --brand:#4f46e5; --ok:#047857; --okbg:#ecfdf5; --warn:#b45309; --warnbg:#fff7ed; --soon:#991b1b; --soonbg:#fef2f2; --partial:#1d4ed8; --partialbg:#eff6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Tajawal","Segoe UI",Tahoma,system-ui,sans-serif; line-height:1.8; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 34px 20px 70px; }
+  header.top { display:flex; align-items:center; gap:14px; margin-bottom: 8px; }
+  .mark { width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#4f46e5,#7c3aed); color:#fff; display:grid; place-items:center; font-weight:800; font-size:1.3rem; }
+  h1 { font-size: 1.7rem; margin: 0; }
+  .sub { color: var(--muted); font-size: .92rem; }
+  h2 { font-size: 1.25rem; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 20px 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 14px; overflow: hidden; font-size: .93rem; }
+  th, td { text-align: right; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #eef1f8; font-weight: 800; }
+  tr:last-child td { border-bottom: 0; }
+  .tag { display:inline-block; padding: 2px 10px; border-radius: 999px; font-size: .76rem; font-weight: 800; white-space: nowrap; }
+  .t-done { background: var(--okbg); color: var(--ok); }
+  .t-do { background: var(--soonbg); color: var(--soon); }
+  .t-part { background: var(--partialbg); color: var(--partial); }
+  .t-opt { background: var(--warnbg); color: var(--warn); }
+  ul { padding-inline-start: 22px; margin: 6px 0 10px; }
+  li { margin-bottom: 5px; }
+  .small { font-size: .86rem; color: var(--muted); }
+  .pri { font-weight: 800; color: var(--brand); }
+  .callout { border-inline-start: 4px solid var(--brand); background: #eef2ff; border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+  .callout.warn { border-color: var(--warn); background: var(--warnbg); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 720px) { .grid2 { grid-template-columns: 1fr; } }
+  code { background: #f1f5f9; padding: 1px 6px; border-radius: 6px; font-size: .9em; direction: ltr; display: inline-block; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .85rem; text-align: center; }
+  @media print { body { background: #fff; } .wrap { max-width: none; } .card, table { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">م</div>
+    <div>
+      <h1>مُذاكِر — خارطة المستقبل وما تبقّى</h1>
+      <div class="sub">منصة مراجعة للمناهج السعودية · محدّث 26 ديسمبر 2026</div>
+    </div>
+  </header>
+
+  <div class="callout">
+    الهدف: منصة يراجع فيها الطالب كل مواد المنهج السعودي (ملخصات + بنوك أسئلة + اختبارات شهرية ونهائية + نماذج مراجعة + أوراق عمل ومشاريع + مساعد ذكي)، بتجربة مجانية 7 أيام ثم اشتراك برمز تفعيل.
+  </div>
+
+  <h2>1) الوضع الحالي — ما تم إنجازه</h2>
+  <table>
+    <tr><th>الجانب</th><th>الحالة</th><th>التفاصيل</th></tr>
+    <tr><td>الأساس التقني</td><td><span class="tag t-done">تم</span></td><td>Node + Express 5 · PostgreSQL (Render) + SQLite محليًا · 4 Migrations · CI (SQLite + PostgreSQL + Migration)</td></tr>
+    <tr><td>الحسابات</td><td><span class="tag t-done">تم</span></td><td>تسجيل/دخول (scrypt + جلسات) · تسجيل Google · لوحة مدير · تجربة 7 أيام + paywall</td></tr>
+    <tr><td>الاشتراكات</td><td><span class="tag t-done">تم</span></td><td>رموز MZK- (توليد/إيقاف/استخدامات) · تفعيل وتمديد · إدارة مستخدمين (إيقاف/منح مميز)</td></tr>
+    <tr><td>المحتوى</td><td><span class="tag t-part">جزئي</span></td><td>الهيكل كامل (مواد/وحدات/دروس/ملفات/مشاريع + رفع PDF/Word→درس + كتالوج 12 مرحلة و71 مادة). المحتوى المنشور حاليًا: <b>الرياضيات 1-1 — الفصل الأول فقط</b> (8 دروس + 122 سؤالًا)</td></tr>
+    <tr><td>الاختبارات</td><td><span class="tag t-done">تم</span></td><td>3 أنواع أسئلة · تصحيح تلقائي + شرح · تصنيفات (تدريب/شهري/نهائي/نماذج مراجعة) · مؤقّت · محاولات ونتائجي</td></tr>
+    <tr><td>المساعد الذكي</td><td><span class="tag t-done">تم ✓</span></td><td>DeepSeek — <b>مفعّل ويعمل الآن على الموقع</b> (اختُبر: ردّ «مرحبًا، أنا المساعد الذكي…») · للمميزين · محادثة قصيرة · ملتزم بالمناهج وبنك الأسئلة</td></tr>
+    <tr><td>الكتب</td><td><span class="tag t-part">جزئي</span></td><td>فهرس 12 مرحلة/302 كتاب · 148 PDF · نزّلنا 27 كتابًا (3.4GB) منها كل كتب أول ثانوي ف1 · الباقي قيد التحميل بالخلفية</td></tr>
+    <tr><td>البيع</td><td><span class="tag t-part">جزئي</span></td><td>صفحة <code>/pricing</code> + واتساب 0565985516 · الأسعار «عند التواصل» · لا يوجد متجر إلكتروني بعد</td></tr>
+  </table>
+
+  <h2>2) المتبقّي — مرتّبًا بالأولوية</h2>
+
+  <h3>أ) المحتوى <span class="tag t-do">الأولوية الأولى</span></h3>
+  <table>
+    <tr><th>#</th><th>البند</th><th>التفاصيل</th><th>الحالة</th></tr>
+    <tr><td>أ1</td><td>بقية فصول الرياضيات 1-1</td><td>الفصل 2: التوازي والتعامد · الفصل 3: المثلثات المتطابقة · الفصل 4: العلاقات في المثلث — بنفس الأسلوب (ملخص وسط + اختبار درس + بنك أسئلة) ثم تحديث النهائي ليشمل كل الفصول</td><td><span class="tag t-do">متبقٍ</span></td></tr>
+    <tr><td>أ2</td><td>بقية مواد أول ثانوي (ف1)</td><td>الكيمياء 1 (5 فصول) · الأحياء 1 · الكفايات اللغوية 1-1 · القرآن الكريم وتفسيره · اللغة الإنجليزية · التقنية الرقمية · التفكير الناقد</td><td><span class="tag t-do">متبقٍ</span></td></tr>
+    <tr><td>أ3</td><td>مستبعد نهائيًا</td><td>التربية البدنية · الفنية · الحياتية · المهنية · الصحية (حسب طلبك)</td><td><span class="tag t-done">قرار</span></td></tr>
+    <tr><td>أ4</td><td>الفصل الدراسي الثاني</td><td>كتب ف2 في كتبي بلا PDF مباشر → نحتاج مصدرًا بديلاً أو نولّد المحتوى من المنهج المعتمد</td><td><span class="tag t-opt">يحتاج قرار</span></td></tr>
+    <tr><td>أ5</td><td>المراحل التالية</td><td>ثاني ثانوي → ثالث ثانوي → المتوسط → الابتدائي (كتب كتبي جاهزة/تُحمَّل)</td><td><span class="tag t-do">متبقٍ</span></td></tr>
+    <tr><td>أ6</td><td>أوراق عمل PDF + مشاريع</td><td>ورقة عمل قابلة للتحميل لكل درس/فصل + مشاريع بخطواتها (الميزة جاهزة في الموقع — ينقص المحتوى)</td><td><span class="tag t-do">متبقٍ</span></td></tr>
+    <tr><td>أ7</td><td>نماذج مراجعة أكثر</td><td>حاليًا 3 نماذج للفصل الأول — نزيدها (5–10 لكل مادة)</td><td><span class="tag t-do">متبقٍ</span></td></tr>
+  </table>
+
+  <h3>ب) المساعد الذكي <span class="tag t-done">مفعّل ✓</span></h3>
+  <div class="card">
+    <ul>
+      <li><span class="tag t-done">تم</span> ربط مفتاح DeepSeek وتشغيله على الموقع (للمميزين فقط + خلال التجربة؟ <b>لا — للمميز فقط افتراضيًا</b>، والمدير يقدر يفتحه للجميع من الإعدادات).</li>
+      <li><span class="tag t-do">متبقٍ</span> ربطه بكل بنك الأسئلة عبر بحث/استرجاع (حاليًا: أسئلة الدرس + قائمة المواد).</li>
+      <li><span class="tag t-do">متبقٍ</span> مراجعة جودة الردود على عيّنة أسئلة وضبط الطول/الأسلوب.</li>
+      <li><span class="tag t-do">متبقٍ</span> إحصاءات استخدام + حد يومي/شهري لتوفير التكلفة.</li>
+    </ul>
+  </div>
+
+  <h3>ج) الاشتراكات والبيع <span class="tag t-part">جزئي</span></h3>
+  <div class="card">
+    <ul>
+      <li><span class="tag t-done">تم</span> صفحة الأسعار + واتساب 0565985516 + «الأسعار عند التواصل».</li>
+      <li><span class="tag t-do">متبقٍ</span> تحديد الأسعار والمدد (شهر/فصل/سنة) إذا أردت عرضها.</li>
+      <li><span class="tag t-do">متبقٍ</span> تنبيه قبل انتهاء الاشتراك (في لوحة الطالب) + تذكير تجديد.</li>
+      <li><span class="tag t-opt">مستقبلًا</span> متجر إلكتروني ببوابة دفع (مدى / Apple Pay / تاب) يُصدر الرموز تلقائيًا.</li>
+      <li><span class="tag t-opt">مستقبلًا</span> تقارير اشتراكات (نشط/منتهٍ) وتصدير CSV.</li>
+    </ul>
+  </div>
+
+  <h3>د) تجربة الطالب <span class="tag t-do">متبقٍ</span></h3>
+  <div class="card">
+    <ul>
+      <li>نسبة إكمال لكل مادة وكل درس (تقدّم بصري).</li>
+      <li>تحليل نقاط الضعف: الدروس/الأسئلة الأقل درجة.</li>
+      <li>المفضلة + بطاقات مراجعة (Flashcards).</li>
+      <li>الوضع الليلي + تحسين الجوال + PWA (تثبيت كتطبيق).</li>
+      <li>بحث داخل المنصة (مواد/دروس/أسئلة).</li>
+    </ul>
+  </div>
+
+  <h3>هـ) لوحة المدير <span class="tag t-do">متبقٍ</span></h3>
+  <div class="card">
+    <ul>
+      <li>زر رفع ملف JSON لاستيراد المحتوى من الواجهة (الـ API موجود: <code>POST /api/admin/content/import</code>).</li>
+      <li>إحصائيات أعمق (تسجيلات، محاولات، أكثر المواد).</li>
+      <li>نسخ/تصدير بنك الأسئلة JSON لكل مادة.</li>
+      <li>سجل نشاط (من فعل ماذا).</li>
+    </ul>
+  </div>
+
+  <h3>و) الجودة والأمان <span class="tag t-do">متبقٍ</span></h3>
+  <div class="card">
+    <ul>
+      <li>نسخة احتياطية دورية لقاعدة Render (<code>pg_dump</code>) + خطة استعادة.</li>
+      <li>مراجعة أمنية أخيرة (rate-limit، صلاحيات، XSS) + مراقبة أخطاء.</li>
+      <li>مراجعة لغوية وعلمية للمحتوى قبل النشر.</li>
+    </ul>
+  </div>
+
+  <h3>ز) الهوية والنشر <span class="tag t-opt">اختياري</span></h3>
+  <div class="card">
+    <ul>
+      <li>دومين مخصص (مثلاً <code>muthakir.com</code>) + شهادة HTTPS تلقائية على Render.</li>
+      <li>شعار وهوية بصرية + صفحة هبوط تسويقية.</li>
+      <li>شروط الاستخدام وسياسة الخصوصية (مطلوبة لأي منصة تعليمية).</li>
+      <li>SEO (title/description/robots/sitemap).</li>
+    </ul>
+  </div>
+
+  <h3>ح) أفكار مستقبلية</h3>
+  <div class="card">
+    <ul>
+      <li>تطبيق أندرويد / iOS (أو PWA كافٍ للبداية).</li>
+      <li>لوحات لوكلاء المعلمين/المدارس.</li>
+      <li>نظام نقاط وشهادات إنجاز ومسابقات.</li>
+      <li>بطاقات مطبوعة وتقارير PDF للطالب.</li>
+    </ul>
+  </div>
+
+  <h2>3) المطلوب منك (قرارات/بيانات)</h2>
+  <table>
+    <tr><th>#</th><th>السؤال / المطلوب</th><th>اقتراحي</th></tr>
+    <tr><td>1</td><td>أي مادة نبدأ بها بعد الرياضيات 1-1؟</td><td>الكيمياء 1 ثم الأحياء 1 (كتبهم نزلت)</td></tr>
+    <tr><td>2</td><td>هل نعرض أسعارًا؟ وما هي؟ (شهر / فصل / سنة)</td><td>مبدئيًا «تواصل معنا» — أو حدّد أرقامًا</td></tr>
+    <tr><td>3</td><td>عدد نماذج المراجعة لكل مادة</td><td>5 نماذج × 10–15 سؤالًا</td></tr>
+    <tr><td>4</td><td>دومين خاص؟</td><td>مفيد للاحتراف — يُربط من Render → Settings → Custom Domains</td></tr>
+    <tr><td>5</td><td>هل تريد متجرًا ببوابة دفع لاحقًا أم واتساب كافٍ؟</td><td>واتساب الآن، والدفع لاحقًا عند ازدياد الطلب</td></tr>
+    <tr><td>6</td><td>هل نُبقي الدروس الأولى «مجانية» للزوار/المنتهين؟</td><td>نعم — معاينة مجانية تسوّق للاشتراك</td></tr>
+  </table>
+
+  <h2>4) جدول زمني مقترح</h2>
+  <table>
+    <tr><th>المرحلة</th><th>المحتوى</th><th>تقدير الوقت</th></tr>
+    <tr><td>1</td><td>بقية فصول الرياضيات 1-1 (2-4) + تحديث النهائي</td><td>جلسة واحدة</td></tr>
+    <tr><td>2</td><td>الكيمياء 1 + الأحياء 1 (ملخصات + أسئلة + اختبارات)</td><td>جلستان</td></tr>
+    <tr><td>3</td><td>بقية مواد أول ثانوي ف1 (كفايات، قرآن، إنجليزي، تقنية، تفكير ناقد)</td><td>3–4 جلسات</td></tr>
+    <tr><td>4</td><td>أوراق عمل/مشاريع + زيادة نماذج المراجعة</td><td>جلسة</td></tr>
+    <tr><td>5</td><td>تحسينات تجربة الطالب (تقدّم، نقاط ضعف، وضع ليلي، PWA)</td><td>جلستان</td></tr>
+    <tr><td>6</td><td>تحسينات لوحة المدير + النسخ الاحتياطي + المراجعة الأمنية</td><td>جلستان</td></tr>
+    <tr><td>7</td><td>المراحل التالية (ثاني ثانوي ← ثالث ثانوي ← متوسط ← ابتدائي)</td><td>بالتتابع حسب الأسبقية</td></tr>
+  </table>
+
+  <h2>5) ملفات المشروع المهمة</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">الكود</h3>
+      <ul class="small">
+        <li><code>C:\Users\abdullah\study-hub</code> — المستودع (GitHub: muthakir)</li>
+        <li><code>server.js</code> + <code>src/routes/*</code> — الخادم والمسارات</li>
+        <li><code>migrations/*.sql</code> — 4 ترقيات قاعدة البيانات</li>
+        <li><code>public/</code> — الواجهات (index · app · admin · pricing)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">المحتوى والكتب</h3>
+      <ul class="small">
+        <li><code>scripts/content/t1-math-1-1.json</code> — محتوى الرياضيات 1-1 ف1</li>
+        <li><code>scripts/seed-content.js</code> — استيراد محتوى JSON</li>
+        <li><code>C:\Users\abdullah\kottby-books\</code> — كتب المناهج (27 PDF حتى الآن)</li>
+        <li><code>docs/ROADMAP.md</code> — هذه الخارطة (نسخة Markdown)</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>مُذاكِر · تم إنشاء هذه الخارطة تلقائيًا بعد التحقق من حالة المشروع · 26 ديسمبر 2026</footer>
+</div>
+</body>
+</html>
