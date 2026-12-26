@@ -74,7 +74,9 @@ function client() {
   r = await st.call('GET', '/api/assistant/status');
   check('/api/assistant/status → 200', r.status === 200 && typeof r.json.enabled === 'boolean', JSON.stringify(r.json));
   r = await st.call('POST', '/api/assistant/chat', { messages: [{ role: 'user', content: 'مرحبا' }] });
-  check('assistant chat بدون مفتاح → 503 أو 200', r.status === 503 || r.status === 200, JSON.stringify(r.json));
+  // المساعد للمشتركين المميزين افتراضيًا (proOnly) → paywall مقبول للمستخدم المجاني
+  const chatOk = r.status === 503 || r.status === 200 || (r.status === 403 && r.json && r.json.code === 'paywall');
+  check('assistant chat → 503 بلا مفتاح / paywall للمجاني / 200', chatOk, JSON.stringify(r.json));
 
   console.log(`\nالنتيجة: نجحت ${pass} — فشلت ${fail}`);
   process.exit(fail ? 1 : 0);
