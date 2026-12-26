@@ -464,35 +464,48 @@ async function viewMaterials(kind) {
 let quizState = null;
 let quizTimer = null;
 
+const QUIZ_CATS = [
+  { k: '', label: 'الكل' },
+  { k: 'monthly', label: '🗓️ شهري' },
+  { k: 'final', label: '🎓 نهائي' },
+  { k: 'review', label: '📝 نماذج مراجعة' },
+  { k: 'practice', label: '📚 تدريب' },
+];
+const QUIZ_CAT_LABEL = { practice: 'تدريب', monthly: 'شهري', final: 'نهائي', review: 'نموذج مراجعة' };
+
 function quizCard(q) {
   return `
   <a class="card subj-card ${q.locked ? 'locked' : ''}" href="#/quiz/${q.id}" ${q.locked ? 'data-locked="1"' : ''} style="--c:#0d9488">
-    <div class="subj-icon">📝</div>
+    <div class="subj-icon">${q.category === 'final' ? '🎓' : q.category === 'monthly' ? '🗓️' : q.category === 'review' ? '📝' : '📚'}</div>
     <div class="subj-body">
       <h3>${esc(q.title)}</h3>
-      ${q.subjectName ? `<span class="subj-stage">${esc(q.subjectIcon || '')} ${esc(q.subjectName)}</span>` : ''}
+      <span class="subj-stage">${esc(QUIZ_CAT_LABEL[q.category] || 'تدريب')}${q.subjectName ? ` · ${esc(q.subjectIcon || '')} ${esc(q.subjectName)}` : ''}</span>
       ${q.description ? `<p>${esc(q.description)}</p>` : ''}
       <span class="subj-meta">${q.questionsCount} سؤال${q.timeLimitMin ? ` · ⏱ ${q.timeLimitMin} د` : ''}${q.myAttempts ? ` · أفضل نتيجة ${Math.round(q.bestPercent)}%` : ''}${q.isPro ? ' · ⭐ مميز' : ''}</span>
     </div>
   </a>`;
 }
 
-async function viewQuizzes() {
+async function viewQuizzes(cat) {
   const app = $('#app');
-  const data = await api('/api/quizzes');
+  const active = cat || '';
+  const data = await api('/api/quizzes' + (active ? `?category=${encodeURIComponent(active)}` : ''));
   me.status = data.status;
   renderChrome();
   app.innerHTML = `
     <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
     <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>📝 الاختبارات التدريبية</h1>
-      <p>اختبر نفسك، وشوف النتيجة والشرح فورًا بعد التسليم.</p>
+      <h1>📝 الاختبارات</h1>
+      <p>اختبارات شهرية ونهائية ونماذج مراجعة — وشوف النتيجة والشرح فورًا بعد التسليم.</p>
     </section>
     ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
+    <div class="chips">
+      ${QUIZ_CATS.map((c) => `<a class="chip ${c.k === active ? 'active' : ''}" href="#/quizzes${c.k ? '/' + c.k : ''}">${c.label}</a>`).join('')}
+    </div>
     ${
       data.quizzes.length
         ? `<div class="subjects-grid">${data.quizzes.map(quizCard).join('')}</div>`
-        : '<div class="card empty">لا توجد اختبارات منشورة بعد.</div>'
+        : '<div class="card empty">لا توجد اختبارات في هذا التصنيف بعد.</div>'
     }`;
   window.scrollTo({ top: 0 });
 }
@@ -815,7 +828,7 @@ async function route() {
     else if (view === 'subject' && arg) await viewSubject(arg);
     else if (view === 'lesson' && arg) await viewLesson(arg);
     else if (view === 'materials') await viewMaterials(arg || '');
-    else if (view === 'quizzes') await viewQuizzes();
+    else if (view === 'quizzes') await viewQuizzes(arg || '');
     else if (view === 'results') await viewResults();
     else if (view === 'assistant') await viewAssistant(arg || null);
     else if (view === 'quiz' && arg) await viewQuiz(arg);

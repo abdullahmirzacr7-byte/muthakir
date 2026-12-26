@@ -5,6 +5,7 @@ const express = require('express');
 const path = require('node:path');
 const multer = require('multer');
 const db = require('../db');
+const { importContent } = require('../content-import');
 const { needAdmin } = require('./helpers');
 
 const router = express.Router();
@@ -144,6 +145,20 @@ router.get('/subjects/:id', async (req, res) => {
     [subject.id]
   );
   res.json({ subject, units: units.map((u) => ({ ...u, lessons: lessons.filter((l) => l.unit_id === u.id) })) });
+});
+
+/* ---------- استيراد محتوى كامل (JSON): مادة → وحدات → دروس + اختبارات ---------- */
+
+router.post('/content/import', async (req, res) => {
+  try {
+    const body = req.body || {};
+    const content = body.content || body;
+    const keep = body.keep === true || body.keep === 'true';
+    const r = await importContent(content, { keep });
+    res.json({ ok: true, ...r });
+  } catch (err) {
+    res.status(400).json({ error: err.message || 'تعذّر استيراد المحتوى.' });
+  }
 });
 
 /* ---------- استيراد درس من ملف (PDF / Word) ---------- */

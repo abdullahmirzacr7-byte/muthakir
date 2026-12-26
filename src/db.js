@@ -274,6 +274,7 @@ const SQLITE_SCHEMA = `
     description    TEXT    NOT NULL DEFAULT '',
     time_limit_min INTEGER NOT NULL DEFAULT 0,
     pass_score     INTEGER NOT NULL DEFAULT 50,
+    category       TEXT    NOT NULL DEFAULT 'practice',
     is_pro         INTEGER NOT NULL DEFAULT 0,
     is_published   INTEGER NOT NULL DEFAULT 1,
     created_at     TEXT    NOT NULL,
@@ -362,6 +363,7 @@ async function initDb() {
   // ترقيات أعمدة لنسخ SQLite القديمة (ALTER TABLE لا يدعم IF NOT EXISTS في SQLite)
   for (const stmt of [
     'ALTER TABLE users ADD COLUMN trial_ends_at TEXT',
+    "ALTER TABLE quizzes ADD COLUMN category TEXT NOT NULL DEFAULT 'practice'",
   ]) {
     try {
       sqlite.exec(stmt);

@@ -1050,6 +1050,7 @@ async function loadQuizzesAdmin() {
       <div class="tree-lesson" style="margin-top:8px">
         <span class="tt">📝 ${esc(q.title)}</span>
         <span class="row" style="gap:6px;flex-wrap:wrap">
+          <span class="badge admin">${{ practice: 'تدريب', monthly: 'شهري', final: 'نهائي', review: 'نموذج مراجعة' }[q.category] || 'تدريب'}</span>
           <span class="badge free">${q.questions_count} سؤال</span>
           <span class="badge admin">${q.attempts_count} محاولة</span>
           ${q.isPro ? '<span class="badge pro">مميز</span>' : ''}
@@ -1079,8 +1080,16 @@ function quizFormHtml(q = {}) {
   return `
     <form id="quizForm" class="form-grid">
       <div class="full"><label>عنوان الاختبار *</label><input type="text" name="title" value="${esc(q.title || '')}" required /></div>
-      <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(q.description || '')}" /></div>
+      <div><label>التصنيف</label>
+        <select name="category">
+          <option value="practice" ${(q.category || 'practice') === 'practice' ? 'selected' : ''}>تدريب / اختبار درس</option>
+          <option value="monthly" ${q.category === 'monthly' ? 'selected' : ''}>شهري</option>
+          <option value="final" ${q.category === 'final' ? 'selected' : ''}>نهائي</option>
+          <option value="review" ${q.category === 'review' ? 'selected' : ''}>نموذج مراجعة</option>
+        </select>
+      </div>
       <div><label>المادة</label><select name="subjectId">${subjOpts}</select></div>
+      <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(q.description || '')}" /></div>
       <div><label>الدرس (اختياري)</label><select name="lessonId">${lessonOpts.join('')}</select></div>
       <div><label>حد الزمن (دقائق، 0 = بلا حد)</label><input type="number" name="timeLimitMin" min="0" max="600" value="${q.time_limit_min ?? 0}" /></div>
       <div><label>نسبة النجاح %</label><input type="number" name="passScore" min="0" max="100" value="${q.pass_score ?? 50}" /></div>

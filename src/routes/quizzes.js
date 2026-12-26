@@ -24,7 +24,7 @@ router.get('/quizzes', needAuth, async (req, res) => {
   const status = await statusFor(req);
   const full = access.hasFullAccess(status);
 
-  let sql = `SELECT q.id, q.subject_id, q.lesson_id, q.title, q.description, q.time_limit_min, q.pass_score, q.is_pro,
+  let sql = `SELECT q.id, q.subject_id, q.lesson_id, q.title, q.description, q.time_limit_min, q.pass_score, q.category, q.is_pro,
                     s.name AS subject_name, s.icon AS subject_icon, l.title AS lesson_title,
                     (SELECT COUNT(*) FROM questions qq WHERE qq.quiz_id = q.id) AS questions_count,
                     (SELECT COUNT(*) FROM quiz_attempts a WHERE a.quiz_id = q.id AND a.user_id = ?) AS my_attempts,
@@ -42,6 +42,10 @@ router.get('/quizzes', needAuth, async (req, res) => {
     sql += ' AND q.lesson_id = ?';
     params.push(Number(req.query.lesson_id));
   }
+  if (req.query.category) {
+    sql += ' AND q.category = ?';
+    params.push(String(req.query.category));
+  }
   sql += ' ORDER BY q.id DESC';
 
   const rows = await db.all(sql, params);
@@ -58,6 +62,7 @@ router.get('/quizzes', needAuth, async (req, res) => {
       lessonTitle: q.lesson_title || null,
       timeLimitMin: q.time_limit_min,
       passScore: q.pass_score,
+      category: q.category || 'practice',
       isPro: !!q.is_pro,
       locked: !full && !!q.is_pro,
       questionsCount: q.questions_count,
@@ -106,6 +111,7 @@ router.get('/quizzes/:id', needAuth, async (req, res) => {
       lessonTitle: q.lesson_title || null,
       timeLimitMin: q.time_limit_min,
       passScore: q.pass_score,
+      category: q.category || 'practice',
       isPro: !!q.is_pro,
     },
     questions: questions.map(quiz.publicQuestion),

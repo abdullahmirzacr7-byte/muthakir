@@ -189,41 +189,76 @@ async function downloadFile(url, dest) {
   const tmp = dest + '.part';
   let start = fs.existsSync(tmp) ? fs.statSync(tmp).size : 0;
 
+  // مؤقّت خمول: إذا توقّف تدفّق البيانات 90 ثانية نُلغي الاتصال (ونُكمل لاحقًا من .part)
+  const ctrl = new AbortController();
+  let stallTimer = setTimeout(() => ctrl.abort(), 90000);
+  const touch = () => {
+    clearTimeout(stallTimer);
+    stallTimer = setTimeout(() => ctrl.abort(), 90000);
+  };
+
   const headers = { 'User-Agent': UA };
   if (start > 0) headers.Range = `bytes=${start}-`;
-  const res = await fetch(url, { headers });
+  let res;
+  try {
+    res = await fetch(url, { headers, signal: ctrl.signal });
+  } catch (err) {
+    clearTimeout(stallTimer);
+    throw new Error(err.name === 'AbortError' ? 'توقّف التدفّق (خمول)' : 'تعذّر الاتصال: ' + err.message);
+  }
 
   // 416 = الـ .part مكتمل بالفعل (أو أكبر من الملف) → نعتبره منتهيًا
   if (res.status === 416 && start > 0) {
+    clearTimeout(stallTimer);
     fs.renameSync(tmp, dest);
     return { size: 0 };
   }
-  if (!res.ok && res.status !== 206) throw new Error('HTTP ' + res.status);
-  if (!res.body) throw new Error('no body');
+  if (!res.ok && res.status !== 206) {
+    clearTimeout(stallTimer);
+    throw new Error('HTTP ' + res.status);
+  }
+  if (!res.body) {
+    clearTimeout(stallTimer);
+    throw new Error('no body');
+  }
   if (res.status === 200) start = 0; // الخادم أرسل الملف كاملًا (لم يدعم Range) → نكتب من البداية
 
   const ws = fs.createWriteStream(tmp, { flags: start > 0 ? 'a' : 'w' });
   const reader = res.body.getReader();
   let size = start;
-  let lastLog = Date.now();
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    size += value.length;
-    ws.write(Buffer.from(value));
-    // خفض ذاكرة الكتابة عند التحميلات الكبيرة
-    if (Date.now() - lastLog > 4000) {
-      lastLog = Date.now();
-      await new Promise((r) => ws.write('', r));
+  let lastFlush = Date.now();
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      touch();
+      size += value.length;
+      ws.write(Buffer.from(value));
+      // خفض ذاكرة الكتابة عند التحميلات الكبيرة
+      if (Date.now() - lastFlush > 4000) {
+        lastFlush = Date.now();
+        await new Promise((r) => ws.write('', r));
+      }
     }
+  } catch (err) {
+    await new Promise((r) => ws.end(r));
+    clearTimeout(stallTimer);
+    throw new Error(err.name === 'AbortError' ? 'توقّف التدفّق (خمول)' : 'انقطع التدفّق: ' + err.message);
   }
+  clearTimeout(stallTimer);
   await new Promise((r) => ws.end(r));
+
+  // تحقق أن الحجم مطابق Content-Length (إن توفّر) قبل اعتماد الملف مكتملًا
+  // ملاحظة: في ردود 206 يكون Content-Length للجزء المتبقي فقط، لذا نجمع مع موضع البداية
+  const expect = Number(res.headers.get('content-length') || 0);
+  if (expect > 0 && fs.statSync(tmp).size !== start + expect) {
+    throw new Error('ملف غير مكتمل');
+  }
   fs.renameSync(tmp, dest);
   return { size: 0 };
 }
 
 async function downloadAll(idx) {
-  let total = 0, done = 0, bytes = 0, failed = 0;
   const jobs = [];
 
   // نستبعد نسخ "-v2" المكررة (نفس الكتاب بنفس الحجم) إن كان الأصل موجودًا
@@ -246,30 +281,77 @@ async function downloadAll(idx) {
       }
     }
   }
-  total = jobs.length;
+  const only = (process.env.DL_ONLY || '').split(',').map((x) => x.trim()).filter(Boolean);
+  let total = jobs.length;
+  if (only.length) {
+    // DL_ONLY=t1,t2 → تحميل مراحل محددة فقط
+    const filtered = jobs.filter((j) => only.includes(j.label.split('/')[0]));
+    jobs.length = 0;
+    jobs.push(...filtered);
+    total = jobs.length;
+    console.log(`\nوضع DL_ONLY=${only.join(',')} → ${total} ملف`);
+  }
   console.log(`\nتحميل ${total} ملف PDF...\n`);
-  const CONC = Number(process.env.DL_CONC) || 12;
-  let i = 0;
-  async function worker() {
-    while (i < total) {
-      const j = jobs[i++];
-      try {
-        fs.mkdirSync(j.dir, { recursive: true });
-        const r = await downloadFile(j.url, j.dest);
-        done++;
-        bytes += r.size || 0;
-        if (done % 5 === 0 || done === total) {
-          console.log(`[${done}/${total}] ${j.label}${r.skipped ? ' (موجود)' : ''}`);
-        }
-      } catch (err) {
-        failed++;
-        console.log(`  ✗ فشل: ${j.label} — ${err.message}`);
-      }
+
+  // تنظيف ملفات .part الميتة للنسخ المكررة
+  for (const st of idx.stages) for (const sub of st.subjects) for (const book of sub.books) for (const pdf of book.pdfs || []) {
+    if (isDuplicateV2(pdf.url)) {
+      const base = decodeURIComponent(pdf.url.split('/').pop().split('?')[0]).replace(/[^\w.\-]+/g, '_');
+      const p = path.join(OUT_DIR, st.code, `${sub.semester}__${sub.slug}`, base + '.part');
+      try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch {}
     }
   }
-  await Promise.all(Array.from({ length: CONC }, worker));
+
+  const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+  const hasFile = (j) => fs.existsSync(j.dest) && fs.statSync(j.dest).size > 1000;
+  let pending = jobs.filter((j) => !hasFile(j));
+  console.log(`متبقٍ ${pending.length} (منها ${pending.filter((j) => fs.existsSync(j.dest + '.part')).length} جزئية)\n`);
+
+  const baseConc = Number(process.env.DL_CONC) || 4;
+  const MAX_PASSES = Number(process.env.DL_PASSES) || 8;
+
+  for (let pass = 1; pass <= MAX_PASSES && pending.length; pass++) {
+    const conc = Math.max(2, baseConc - (pass - 1) * 2);
+    console.log(`— الجولة ${pass} · ${pending.length} ملف · تزامن ${conc}`);
+    const failedThisPass = [];
+    let i = 0;
+    const worker = async () => {
+      while (i < pending.length) {
+        const j = pending[i++];
+        if (hasFile(j)) continue;
+        let ok = false;
+        let lastErr = null;
+        for (let attempt = 1; attempt <= 2 && !ok; attempt++) {
+          try {
+            fs.mkdirSync(j.dir, { recursive: true });
+            await downloadFile(j.url, j.dest);
+            ok = hasFile(j);
+            if (!ok) lastErr = new Error('ملف غير مكتمل');
+          } catch (err) {
+            lastErr = err;
+            await sleepMs(attempt * 4000);
+          }
+        }
+        if (ok) {
+          console.log(`  ✓ ${j.label}`);
+        } else {
+          failedThisPass.push(j);
+          console.log(`  ✗ ${j.label} — ${lastErr ? lastErr.message : 'فشل'}`);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: conc }, worker));
+    pending = failedThisPass;
+    if (pending.length) await sleepMs(8000 + pass * 4000);
+  }
+
+  // ملخّص نهائي
+  const doneCount = jobs.filter(hasFile).length;
+  const left = jobs.filter((j) => !hasFile(j));
   saveIndex(idx);
-  console.log(`\nانتهى التحميل: نجح ${done} — فشل ${failed}`);
+  console.log(`\nانتهى التحميل: مكتمل ${doneCount}/${total} — متبقٍ ${left.length}`);
+  if (left.length) console.log('الملفات الناقصة:\n' + left.map((j) => '  - ' + j.label).join('\n'));
+  if (left.length) process.exitCode = 2;
 }
 
 (async () => {

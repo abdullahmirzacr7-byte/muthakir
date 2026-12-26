@@ -48,7 +48,7 @@ router.post('/assistant/chat', needAuth, async (req, res) => {
   const history = raw
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim())
     .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 4000) }))
-    .slice(-16);
+    .slice(-6); // محادثة قصيرة: آخر ٣ أسئلة/أجوبة فقط
   if (!history.length || history[history.length - 1].role !== 'user') {
     return res.status(400).json({ error: 'اكتب سؤالك أولًا.' });
   }
@@ -71,12 +71,29 @@ router.post('/assistant/chat', needAuth, async (req, res) => {
       [lessonId]
     );
     if (lesson) {
-      lessonContext = `المادة: ${lesson.subject_name} — الوحدة: ${lesson.unit_title} — الدرس: ${lesson.title}\n${String(lesson.content || '').slice(0, 6000)}`;
+      lessonContext = `المادة: ${lesson.subject_name} — الوحدة: ${lesson.unit_title} — الدرس: ${lesson.title}\n${String(lesson.content || '').slice(0, 5000)}`;
     }
   }
 
+  // بنك الأسئلة المرتبط بالدرس (إن وُجد) + قائمة مواد المنصة
+  let extraContext = '';
+  if (lessonId) {
+    const qs = await db.all(
+      `SELECT qq.text, qq.type, qq.options
+         FROM questions qq JOIN quizzes z ON z.id = qq.quiz_id
+        WHERE z.lesson_id = ? AND z.is_published = TRUE
+        ORDER BY qq.id ASC LIMIT 12`,
+      [lessonId]
+    );
+    if (qs.length) {
+      extraContext += 'أسئلة موجودة في بنك أسئلة هذا الدرس (استخدمها مرجعًا عند طلب أسئلة):\n' +
+        qs.map((q, i) => `${i + 1}. ${String(q.text).slice(0, 200)}`).join('\n') + '\n';
+    }
+  }
+  extraContext += await assistant.platformContext(db);
+
   try {
-    const r = await assistant.chat({ messages: history, lessonContext });
+    const r = await assistant.chat({ messages: history, lessonContext, extraContext });
     res.json({ ok: true, reply: r.reply, model: r.model });
   } catch (err) {
     res.status(err.status || 502).json({ error: err.message || 'تعذّر الحصول على الرد.' });

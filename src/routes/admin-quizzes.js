@@ -11,6 +11,7 @@ router.use(needAdmin);
 
 const nowIso = () => new Date().toISOString();
 const str = (v, max = 5000) => String(v ?? '').trim().slice(0, max);
+const CATEGORIES = ['practice', 'monthly', 'final', 'review'];
 const bool = (v) => v === true || v === 1 || v === '1' || v === 'true' || v === 'on';
 const int = (v, d = 0) => {
   const n = parseInt(v, 10);
@@ -42,9 +43,10 @@ router.post('/quizzes', async (req, res) => {
   const title = str(req.body?.title, 200);
   if (title.length < 2) return res.status(400).json({ error: 'عنوان الاختبار مطلوب.' });
   const now = nowIso();
+  const category = CATEGORIES.includes(req.body?.category) ? req.body.category : 'practice';
   const id = await db.insert(
-    `INSERT INTO quizzes (subject_id, lesson_id, title, description, time_limit_min, pass_score, is_pro, is_published, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO quizzes (subject_id, lesson_id, title, description, time_limit_min, pass_score, category, is_pro, is_published, created_at, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       req.body?.subjectId ? int(req.body.subjectId) : null,
       req.body?.lessonId ? int(req.body.lessonId) : null,
@@ -52,6 +54,7 @@ router.post('/quizzes', async (req, res) => {
       str(req.body?.description, 1000),
       Math.min(Math.max(int(req.body?.timeLimitMin, 0), 0), 600),
       Math.min(Math.max(int(req.body?.passScore, 50), 0), 100),
+      category,
       req.body?.isPro === undefined ? false : bool(req.body.isPro),
       req.body?.isPublished === undefined ? true : bool(req.body.isPublished),
       now, now,
@@ -91,6 +94,10 @@ router.patch('/quizzes/:id', async (req, res) => {
   if (req.body?.lessonId !== undefined) f.lesson_id = req.body.lessonId ? int(req.body.lessonId) : null;
   if (req.body?.timeLimitMin !== undefined) f.time_limit_min = Math.min(Math.max(int(req.body.timeLimitMin, 0), 0), 600);
   if (req.body?.passScore !== undefined) f.pass_score = Math.min(Math.max(int(req.body.passScore, 50), 0), 100);
+  if (req.body?.category !== undefined) {
+    if (!CATEGORIES.includes(req.body.category)) return res.status(400).json({ error: 'تصنيف غير صحيح.' });
+    f.category = req.body.category;
+  }
   if (req.body?.isPro !== undefined) f.is_pro = bool(req.body.isPro);
   if (req.body?.isPublished !== undefined) f.is_published = bool(req.body.isPublished);
   f.updated_at = nowIso();

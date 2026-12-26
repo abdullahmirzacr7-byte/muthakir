@@ -31,7 +31,7 @@ app.disable('x-powered-by');
 // من X-Forwarded-Proto، فتُبنى روابط إعادة التوجيه https://domain تلقائيًا بدون BASE_URL.
 app.set('trust proxy', true);
 
-app.use(express.json({ limit: '20kb' }));
+app.use(express.json({ limit: '1mb' })); // 1MB: يسمح باستيراد محتوى JSON من لوحة المدير
 app.use(express.urlencoded({ extended: false, limit: '20kb' })); // callback آبل (form_post)
 
 /* ---------- helpers ---------- */
