@@ -28,6 +28,15 @@ const PUBLIC_DIR = path.join(__dirname, 'public');
 const ON_RENDER = !!(process.env.RENDER || process.env.RENDER_GIT_COMMIT);
 
 app.disable('x-powered-by');
+
+// ترويسات أمان أساسية لكل الاستجابات
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
 // الثقة بالبروكسي الأمامي (Render/Railway/Fly/VPS + nginx) حتى يُقرأ البروتوكول الصحيح
 // من X-Forwarded-Proto، فتُبنى روابط إعادة التوجيه https://domain تلقائيًا بدون BASE_URL.
 app.set('trust proxy', true);
@@ -76,6 +85,9 @@ function rateLimit(windowMs, max) {
   return (req, res, next) => {
     const key = req.ip;
     const t = Date.now();
+    if (attempts.size > 5000) {
+      for (const [k, v] of attempts) if (t > v.resetAt) attempts.delete(k);
+    }
     const rec = attempts.get(key);
     if (!rec || t > rec.resetAt) {
       attempts.set(key, { count: 1, resetAt: t + windowMs });
@@ -418,6 +430,14 @@ app.get('/', (req, res) => {
 
 app.get('/pricing', (req, res) => {
   res.sendFile(page('pricing.html'));
+});
+
+app.get('/terms', (req, res) => {
+  res.sendFile(page('terms.html'));
+});
+
+app.get('/privacy', (req, res) => {
+  res.sendFile(page('privacy.html'));
 });
 
 app.get('/app', (req, res) => {

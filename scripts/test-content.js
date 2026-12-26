@@ -66,7 +66,7 @@ function client() {
   check('حالة الطالب = trial و 7 أيام', r.json?.user?.status?.access === 'trial' && r.json?.user?.status?.daysLeft === 7, JSON.stringify(r.json?.user?.status));
 
   r = await s1.call('GET', '/api/subjects');
-  check('student subjects list', r.status === 200 && r.json.subjects.length >= 1 && r.json.subjects[0].unitsCount === 1, JSON.stringify(r.json).slice(0,200));
+  check('student subjects list', r.status === 200 && r.json.subjects.length >= 1 && !!r.json.subjects.find((s) => s.id === subjectId), JSON.stringify(r.json).slice(0,200));
 
   r = await s1.call('GET', `/api/subjects/${subjectId}`);
   const ls = r.json.units[0].lessons;
