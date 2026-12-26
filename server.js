@@ -18,6 +18,7 @@ const catalog = require('./src/catalog');
 const quizRoutes = require('./src/routes/quizzes');
 const adminQuizRoutes = require('./src/routes/admin-quizzes');
 const assistantRoutes = require('./src/routes/assistant');
+const insightsRoutes = require('./src/routes/insights');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -238,6 +239,7 @@ app.use('/api', billingRoutes);
 app.use('/api', quizRoutes);
 app.use('/api/admin', adminQuizRoutes);
 app.use('/api', assistantRoutes);
+app.use('/api', insightsRoutes);
 
 /* ---------- إدارة (للمدير) ---------- */
 
@@ -250,6 +252,13 @@ app.get('/api/admin/stats', requireAdminApi, async (req, res) => {
     admins: await one("SELECT COUNT(*) AS n FROM users WHERE role = 'admin'"),
     pro: await one("SELECT COUNT(*) AS n FROM users WHERE plan = 'pro'"),
     newThisWeek: await one('SELECT COUNT(*) AS n FROM users WHERE created_at >= ?', [weekAgo]),
+    attempts: await one('SELECT COUNT(*) AS n FROM quiz_attempts'),
+    avgPercent: Math.round(Number((await db.get('SELECT AVG(percent) AS a FROM quiz_attempts')).a) || 0),
+    subjects: await one('SELECT COUNT(*) AS n FROM subjects WHERE is_published = TRUE'),
+    lessons: await one('SELECT COUNT(*) AS n FROM lessons WHERE is_published = TRUE'),
+    quizzes: await one('SELECT COUNT(*) AS n FROM quizzes WHERE is_published = TRUE'),
+    questions: await one('SELECT COUNT(*) AS n FROM questions'),
+    activeThisWeek: await one('SELECT COUNT(DISTINCT user_id) AS n FROM quiz_attempts WHERE finished_at >= ?', [weekAgo]),
   });
 });
 

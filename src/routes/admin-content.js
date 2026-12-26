@@ -161,6 +161,93 @@ router.post('/content/import', async (req, res) => {
   }
 });
 
+/* ---------- تصدير المحتوى (JSON بنفس صيغة الاستيراد) — للنسخ الاحتياطي أو النقل ---------- */
+
+function questionOut(row) {
+  const options = JSON.parse(row.options || '[]');
+  const answer = JSON.parse(row.answer || '[]');
+  const q = { type: row.type, text: row.text };
+  if (row.type === 'mcq') {
+    q.options = options;
+    q.answer = Number(answer[0]) || 0;
+  } else if (row.type === 'truefalse') {
+    q.answer = Number(answer[0]) === 0;
+  } else {
+    q.answer = (Array.isArray(answer) ? answer : [answer]).join('|');
+  }
+  if (row.explanation) q.explanation = row.explanation;
+  q.points = row.points;
+  return q;
+}
+
+async function exportSubject(subject) {
+  const units = await db.all('SELECT * FROM units WHERE subject_id = ? ORDER BY sort_order ASC, id ASC', [subject.id]);
+  const lessons = await db.all(
+    `SELECT l.* FROM lessons l JOIN units u ON u.id = l.unit_id
+      WHERE u.subject_id = ? ORDER BY l.sort_order ASC, l.id ASC`,
+    [subject.id]
+  );
+  const quizzes = await db.all('SELECT * FROM quizzes WHERE subject_id = ? ORDER BY id ASC', [subject.id]);
+  const questions = await db.all(
+    `SELECT q.* FROM questions q JOIN quizzes z ON z.id = q.quiz_id
+      WHERE z.subject_id = ? ORDER BY q.sort_order ASC, q.id ASC`,
+    [subject.id]
+  );
+  const qsOf = (quizId) => questions.filter((q) => q.quiz_id === quizId).map(questionOut);
+
+  const out = {
+    subject: {
+      name: subject.name,
+      stage: subject.stage || '',
+      icon: subject.icon || '📘',
+      color: subject.color || '#4f46e5',
+      description: subject.description || '',
+    },
+    units: units.map((u) => ({
+      title: u.title,
+      description: u.description || '',
+      lessons: lessons
+        .filter((l) => l.unit_id === u.id)
+        .map((l) => {
+          const lessonQuiz = quizzes.find((z) => z.lesson_id === l.id && z.category === 'practice');
+          const item = { title: l.title, isFree: !!l.is_free, content: l.content || '' };
+          if (lessonQuiz) item.quiz = { title: lessonQuiz.title, questions: qsOf(lessonQuiz.id) };
+          return item;
+        }),
+    })),
+    exams: quizzes
+      .filter((z) => !z.lesson_id && z.category !== 'practice')
+      .map((z) => ({
+        title: z.title,
+        category: z.category,
+        description: z.description || '',
+        passScore: z.pass_score,
+        timeLimitMin: z.time_limit_min,
+        questions: qsOf(z.id),
+      })),
+  };
+  return out;
+}
+
+router.get('/content/export', async (req, res) => {
+  const sid = Number(req.query.subject_id) || null;
+  const subjects = sid
+    ? await db.all('SELECT * FROM subjects WHERE id = ?', [sid])
+    : await db.all('SELECT * FROM subjects ORDER BY sort_order ASC, id ASC');
+  if (sid && !subjects.length) return res.status(404).json({ error: 'المادة غير موجودة.' });
+  const list = [];
+  for (const s of subjects) list.push(await exportSubject(s));
+  if (sid) {
+    const data = list[0];
+    if (req.query.download === '1') {
+      res.setHeader('Content-Disposition', `attachment; filename="subject-${sid}.json"`);
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    }
+    return res.json(data);
+  }
+  res.json({ subjects: list, exportedAt: nowIso(), count: list.length });
+});
+
 /* ---------- استيراد درس من ملف (PDF / Word) ---------- */
 
 router.post('/import/extract', uploadOne, async (req, res) => {

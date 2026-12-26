@@ -36,6 +36,11 @@
     .faq p { color: var(--ink-soft); margin: 8px 0 0; }
     .pr-cta { text-align: center; margin-top: 28px; }
   </style>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
+  <script src="/js/theme.js"></script>
 </head>
 <body>
   <div class="pr-wrap">
@@ -44,7 +49,10 @@
         <span class="mark">م</span>
         <span>مُذاكِر</span>
       </a>
-      <a class="btn btn-primary btn-sm" href="/">تسجيل الدخول / إنشاء حساب</a>
+      <div class="row" style="gap:8px">
+        <button class="btn btn-ghost btn-sm" data-theme-toggle type="button" title="الوضع الليلي">🌙</button>
+        <a class="btn btn-primary btn-sm" href="/">تسجيل الدخول / إنشاء حساب</a>
+      </div>
     </div>
 
     <section class="pr-hero">

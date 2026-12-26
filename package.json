@@ -12,7 +12,9 @@
     "smoke": "node scripts/smoke.js",
     "test:content": "node scripts/test-content.js",
     "test:quiz": "node scripts/test-quiz.js",
-    "test:users": "node scripts/test-users.js"
+    "test:users": "node scripts/test-users.js",
+    "test:insights": "node scripts/test-insights.js",
+    "backup": "node scripts/backup.js"
   },
   "license": "MIT",
   "engines": {

@@ -219,20 +219,22 @@ function bannerHtml(st) {
       </div>`;
   }
   if (st.access === 'trial') {
+    const soon = st.daysLeft !== null && st.daysLeft !== undefined && st.daysLeft <= 2;
     return `
-      <div class="banner info">
+      <div class="banner ${soon ? 'warn' : 'info'}">
         <div>
-          <strong>🎁 فترتك المجانية فعّالة</strong>
+          <strong>${soon ? '⏰ تجربتك المجانية تنتهي قريبًا' : '🎁 فترتك المجانية فعّالة'}</strong>
           <span>متبقٍ لك <b>${st.daysLeft}</b> يومًا من الوصول الكامل لكل المحتوى${st.trialEndsAt ? ` (تنتهي في ${fmtDate(st.trialEndsAt)})` : ''}.</span>
         </div>
         <button class="btn btn-ghost btn-sm" data-action="redeem">لدي رمز تفعيل</button>
       </div>`;
   }
   if (st.isAdmin) return '';
+  const soon = st.daysLeft !== null && st.daysLeft !== undefined && st.daysLeft <= 2;
   return `
-    <div class="banner ok">
+    <div class="banner ${soon ? 'warn' : 'ok'}">
       <div>
-        <strong>⭐ اشتراكك المميّز فعّال</strong>
+        <strong>${soon ? '⏰ اشتراكك ينتهي قريبًا' : '⭐ اشتراكك المميّز فعّال'}</strong>
         <span>${st.daysLeft ? `متبقٍ <b>${st.daysLeft}</b> يومًا${st.expiresAt ? ` — حتى ${fmtDate(st.expiresAt)}` : ''}` : 'وصول كامل دائم'}.</span>
       </div>
       <button class="btn btn-ghost btn-sm" data-action="redeem">تمديد برمز</button>
@@ -265,9 +267,11 @@ async function viewHome() {
 
     <div class="section-title">
       <h2>المواد الدراسية</h2>
-      <span class="row" style="gap:8px">
+      <span class="row" style="gap:8px;flex-wrap:wrap">
+        <a class="btn btn-ghost btn-sm" href="#/progress">📈 تقدمي</a>
         <a class="btn btn-ghost btn-sm" href="#/quizzes">📝 الاختبارات</a>
         <a class="btn btn-ghost btn-sm" href="#/results">📊 نتائجي</a>
+        <a class="btn btn-ghost btn-sm" href="#/search">🔍 بحث</a>
         <a class="btn btn-ghost btn-sm" href="#/assistant">🤖 المساعد</a>
         <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل</a>
       </span>
@@ -817,6 +821,153 @@ async function sendChatMessage(text) {
   }
 }
 
+/* ---------- تقدمي وتحليل نقاط الضعف ---------- */
+
+async function viewProgress() {
+  const app = $('#app');
+  const d = await api('/api/me/insights');
+  me.status = d.status;
+  renderChrome();
+
+  const prog = d.progress || [];
+  const qz = d.quizzes || {};
+  const weak = d.weak || [];
+
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>📈 تقدمي</h1>
+      <p>نسبة إكمالك لكل مادة، وأقوى وأضعف النقاط في الاختبارات.</p>
+    </section>
+
+    <div class="stats" style="margin-bottom:22px">
+      <div class="stat"><div class="n">${qz.attempts || 0}</div><div class="l">محاولة اختبار</div></div>
+      <div class="stat"><div class="n">${qz.avgPercent === null || qz.avgPercent === undefined ? '—' : qz.avgPercent + '%'}</div><div class="l">متوسط النتائج</div></div>
+      <div class="stat"><div class="n">${qz.bestPercent === null || qz.bestPercent === undefined ? '—' : qz.bestPercent + '%'}</div><div class="l">أفضل نتيجة</div></div>
+    </div>
+
+    <div class="section-title"><h2>نسبة الإكمال حسب المادة</h2></div>
+    ${
+      prog.length
+        ? `<div class="card">${prog
+            .map(
+              (p) => `
+        <a class="prog-row" href="#/subject/${p.id}" style="text-decoration:none;color:inherit">
+          <span class="prog-icon">${esc(p.icon || '📘')}</span>
+          <span class="prog-main">
+            <span class="prog-top"><b>${esc(p.name)}</b><span class="muted">${p.done} / ${p.total} درس</span></span>
+            <span class="progress"><span class="progress-fill" style="width:${p.percent}%;--c:${esc(p.color || '#4f46e5')}"></span></span>
+          </span>
+          <span class="prog-pct">${p.percent}%</span>
+        </a>`
+            )
+            .join('')}</div>`
+        : '<div class="card empty">لا توجد مواد منشورة بعد.</div>'
+    }
+
+    <div class="section-title"><h2>🔎 نقاط تحتاج مراجعة</h2><span class="muted">أكثر الأسئلة التي أخطأت فيها</span></div>
+    ${
+      weak.length
+        ? `<div class="grid">${weak
+            .map(
+              (w) => `
+        <article class="card weak-card">
+          <div class="weak-head">
+            <span class="badge soon">أخطأت ${w.wrongs} من ${w.seen}</span>
+            <span class="muted">${esc(w.quizTitle || '')}</span>
+          </div>
+          <p class="weak-q">${esc(w.text)}</p>
+          ${w.explanation ? `<p class="q-expl">💡 ${esc(w.explanation)}</p>` : ''}
+          <a class="btn btn-ghost btn-sm" href="#/quiz/${w.quizId}">إعادة الاختبار</a>
+        </article>`
+            )
+            .join('')}</div>`
+        : '<div class="card empty">ما عندك أخطاء مسجّلة — حلّ اختبارًا وسنحدّد لك نقاط الضعف تلقائيًا.</div>'
+    }
+
+    ${
+      (d.recent || []).length
+        ? `<div class="section-title"><h2>آخر المحاولات</h2></div>
+           <div class="table-wrap"><table>
+             <thead><tr><th>الاختبار</th><th>النتيجة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+             <tbody>${d.recent
+               .map(
+                 (a) => `<tr><td>${esc(a.quizTitle)}</td><td><b>${a.percent}%</b></td>
+                   <td>${a.passed ? '<span class="badge ok">ناجح</span>' : '<span class="badge soon">لم تنجح</span>'}</td>
+                   <td>${fmtDate(a.finishedAt)}</td></tr>`
+               )
+               .join('')}</tbody>
+           </table></div>`
+        : ''
+    }
+  `;
+  window.scrollTo({ top: 0 });
+}
+
+/* ---------- البحث الداخلي ---------- */
+
+async function viewSearch(q) {
+  const app = $('#app');
+  const query = String(q || '').trim();
+  const d = query.length >= 2 ? await api('/api/search?q=' + encodeURIComponent(query)) : { lessons: [], quizzes: [], subjects: [], q: query };
+  me.status = d.status || me.status;
+  renderChrome();
+
+  const CAT_LABEL = QUIZ_CAT_LABEL;
+  app.innerHTML = `
+    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
+    <section class="hero" style="text-align:right;margin-top:14px">
+      <h1>🔍 بحث</h1>
+      <p>ابحث في عناوين الدروس ومحتواها والاختبارات.</p>
+    </section>
+    <form id="searchForm" class="search-row" style="margin-bottom:20px">
+      <input id="searchInput" type="search" placeholder="اكتب كلمة… مثل: التبرير، المول، المعادلات" value="${esc(query)}" autocomplete="off" />
+      <button class="btn btn-primary" type="submit">بحث</button>
+    </form>
+    ${
+      query.length < 2
+        ? '<div class="card empty">اكتب حرفين على الأقل لبدء البحث.</div>'
+        : `${
+            d.subjects.length
+              ? `<div class="section-title"><h2>المواد</h2></div><div class="chips">${d.subjects
+                  .map((s) => `<a class="chip" href="#/subject/${s.id}">${esc(s.icon || '📘')} ${esc(s.name)}</a>`)
+                  .join('')}</div>`
+              : ''
+          }
+          <div class="section-title"><h2>الدروس</h2><span class="muted">${d.lessons.length} نتيجة</span></div>
+          ${
+            d.lessons.length
+              ? `<div class="lessons-list">${d.lessons
+                  .map(
+                    (l) => `<a class="lesson-row ${l.locked ? 'locked' : ''}" href="${l.locked ? '#/' : '#/lesson/' + l.id}" ${l.locked ? 'data-locked="1"' : ''}>
+                      <span class="lesson-state">${l.locked ? '🔒' : '📖'}</span>
+                      <span class="lesson-title">${esc(l.title)}</span>
+                      <span class="lesson-tags"><span class="badge free">${esc(l.subject_icon || '')} ${esc(l.subject_name)}</span></span>
+                    </a>`
+                  )
+                  .join('')}</div>`
+              : '<div class="card empty">لا توجد دروس مطابقة.</div>'
+          }
+          <div class="section-title"><h2>الاختبارات</h2><span class="muted">${d.quizzes.length} نتيجة</span></div>
+          ${
+            d.quizzes.length
+              ? `<div class="subjects-grid">${d.quizzes.map(quizCard).join('')}</div>`
+              : '<div class="card empty">لا توجد اختبارات مطابقة.</div>'
+          }`
+    }`;
+
+  const form = $('#searchForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = $('#searchInput').value.trim();
+      if (v.length < 2) return toast('اكتب حرفين على الأقل.');
+      location.hash = '#/search/' + encodeURIComponent(v);
+    });
+  }
+  window.scrollTo({ top: 0 });
+}
+
 /* ---------- التوجيه ---------- */
 
 async function route() {
@@ -831,6 +982,8 @@ async function route() {
     else if (view === 'quizzes') await viewQuizzes(arg || '');
     else if (view === 'results') await viewResults();
     else if (view === 'assistant') await viewAssistant(arg || null);
+    else if (view === 'progress') await viewProgress();
+    else if (view === 'search') await viewSearch(arg ? decodeURIComponent(arg) : '');
     else if (view === 'quiz' && arg) await viewQuiz(arg);
     else await viewHome();
   } catch (err) {

@@ -844,3 +844,111 @@ td .mini-avatar {
   flex: 1; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; font: inherit; background: #fff; color: var(--ink);
 }
 .chat-box .chips { margin: 10px 0 0; }
+
+
+/* ============================================================
+   تقدّم الطالب · تحليل نقاط الضعف · البحث
+   ============================================================ */
+.prog-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 6px; border-bottom: 1px solid var(--line);
+}
+.prog-row:last-child { border-bottom: 0; }
+.prog-icon { font-size: 1.5rem; flex: 0 0 36px; text-align: center; }
+.prog-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.prog-top { display: flex; justify-content: space-between; gap: 10px; font-size: .95rem; flex-wrap: wrap; }
+.prog-pct { font-weight: 800; color: var(--brand); min-width: 44px; text-align: left; }
+.progress { display: block; height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.progress-fill { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--c, var(--brand)), var(--teal)); transition: width .4s ease; }
+
+.weak-card { display: flex; flex-direction: column; gap: 8px; }
+.weak-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .82rem; }
+.weak-q { margin: 0; font-weight: 700; line-height: 1.8; }
+.weak-card .q-expl { margin: 0; }
+.weak-card .btn { align-self: flex-start; }
+
+/* ============================================================
+   الوضع الليلي
+   ============================================================ */
+html[data-theme="dark"] {
+  --bg: #0a101e;
+  --card: #111a2e;
+  --ink: #e8eefc;
+  --ink-soft: #b9c5dc;
+  --muted: #8fa1c0;
+  --line: #243149;
+  --brand: #7c78ff;
+  --brand-dark: #b3b0ff;
+  --teal: #2dd4bf;
+  --amber: #fbbf24;
+  --danger: #f87171;
+  --danger-bg: #2b1115;
+  --danger-line: #5b1a1f;
+  --ok: #34d399;
+  --ok-bg: #06261e;
+  --ok-line: #14532d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -12px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] a { color: var(--brand-dark); }
+html[data-theme="dark"] .topbar { background: rgba(10, 16, 30, .88); border-bottom-color: var(--line); }
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .table-wrap,
+html[data-theme="dark"] .modal,
+html[data-theme="dark"] .stat,
+html[data-theme="dark"] .user-chip,
+html[data-theme="dark"] .btn-ghost,
+html[data-theme="dark"] .oauth-btn,
+html[data-theme="dark"] .tabs .thumb,
+html[data-theme="dark"] .chip { background: var(--card); color: var(--ink); }
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .form-grid input[type="text"],
+html[data-theme="dark"] .form-grid input[type="number"],
+html[data-theme="dark"] .form-grid input[type="url"],
+html[data-theme="dark"] .form-grid select,
+html[data-theme="dark"] .form-grid textarea,
+html[data-theme="dark"] .search-row input,
+html[data-theme="dark"] .q-short-input,
+html[data-theme="dark"] .chat-input-row input,
+html[data-theme="dark"] .prov-form textarea { background: #0d1628; color: var(--ink); border-color: var(--line); }
+html[data-theme="dark"] input::placeholder { color: #6f7f9c; }
+html[data-theme="dark"] .field input:focus,
+html[data-theme="dark"] .search-row input:focus { background: #0d1628; }
+html[data-theme="dark"] .hero { background: linear-gradient(135deg, #1c1b4b 0%, #15304a 100%); }
+html[data-theme="dark"] .subj-icon,
+html[data-theme="dark"] .lesson-content code { background: #1a2438; }
+html[data-theme="dark"] .subj-stage,
+html[data-theme="dark"] .pill.free,
+html[data-theme="dark"] .banner.info,
+html[data-theme="dark"] .q-opt:has(input:checked) { background: #1c2450; border-color: #2d3a75; color: var(--brand-dark); }
+html[data-theme="dark"] .pill { background: #1a2438; color: var(--ink-soft); }
+html[data-theme="dark"] .pill.pro { background: #3a2c08; color: #fcd34d; }
+html[data-theme="dark"] .pill.admin { background: #2a1f4d; color: #c4b5fd; }
+html[data-theme="dark"] .pill.soon { background: var(--danger-bg); color: #fca5a5; }
+html[data-theme="dark"] .banner.warn,
+html[data-theme="dark"] .lockline { background: #2f1e0b; border-color: #6b3d10; color: #fcd34d; }
+html[data-theme="dark"] .lesson-row.done,
+html[data-theme="dark"] .q-right { background: #07251c; border-color: var(--ok-line); }
+html[data-theme="dark"] .msg.bot { background: #1a2438; color: var(--ink); }
+html[data-theme="dark"] .msg.sys { color: #fca5a5; }
+html[data-theme="dark"] .toast { background: #e8eefc; color: #0a101e; }
+html[data-theme="dark"] .badge.admin { background: #c4b5fd; color: #1e1b4b; }
+html[data-theme="dark"] .badge.ok { background: var(--ok-bg); color: #6ee7b7; border-color: var(--ok-line); }
+html[data-theme="dark"] .badge.free { background: #1c2450; color: #c7d2fe; }
+html[data-theme="dark"] .badge.soon { background: var(--danger-bg); color: #fca5a5; }
+html[data-theme="dark"] .badge.pro { background: #3a2c08; color: #fcd34d; }
+html[data-theme="dark"] .alert.error { background: var(--danger-bg); border-color: var(--danger-line); color: #fca5a5; }
+html[data-theme="dark"] .alert.ok { background: var(--ok-bg); border-color: var(--ok-line); color: #6ee7b7; }
+html[data-theme="dark"] .q-expl { background: #0f1a2e; border-color: var(--line); color: var(--ink-soft); }
+html[data-theme="dark"] th { background: #0d1628; }
+html[data-theme="dark"] .auth-card { background: var(--card); }
+html[data-theme="dark"] .brand-panel { background: linear-gradient(160deg, #12102e 0%, #1b1a52 55%, #262466 100%); }
+html[data-theme="dark"] .plan,
+html[data-theme="dark"] .pr-top { background: transparent; }
+html[data-theme="dark"] .pricing-page, html[data-theme="dark"] .pr-wrap { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .field input::placeholder { color: #6f7f9c; }

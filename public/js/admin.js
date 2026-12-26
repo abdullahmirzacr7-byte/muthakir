@@ -61,6 +61,14 @@ async function loadStats() {
   $('#stStudents').textContent = s.students;
   $('#stPro').textContent = s.pro;
   $('#stWeek').textContent = s.newThisWeek;
+  if ($('#stSubjects')) {
+    $('#stSubjects').textContent = s.subjects ?? '—';
+    $('#stLessons').textContent = s.lessons ?? '—';
+    $('#stQuestions').textContent = s.questions ?? '—';
+    $('#stAttempts').textContent = s.attempts ?? '—';
+    $('#stAvg').textContent = (s.avgPercent ?? 0) + '%';
+    $('#stActive').textContent = s.activeThisWeek ?? '—';
+  }
   $('#refreshedAt').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA');
 }
 
@@ -403,13 +411,28 @@ async function loadContent() {
   loadQuizzesAdmin();
 }
 
+function renderExportList() {
+  const box = $('#exportList');
+  if (!box) return;
+  box.innerHTML = tree.length
+    ? tree
+        .map(
+          (s) =>
+            `<a class="chip" href="/api/admin/content/export?subject_id=${s.id}&download=1" title="تنزيل نسخة JSON من هذه المادة">⬇️ ${esc(s.icon || '📘')} ${esc(s.name)}</a>`
+        )
+        .join('')
+    : '';
+}
+
 function renderTree() {
   const box = $('#contentTree');
   if (!tree.length) {
     box.innerHTML = '<div class="card empty">لا توجد مواد بعد — اضغط «+ مادة جديدة» للبدء.</div>';
+    renderExportList();
     return;
   }
   box.innerHTML = tree.map(subjectBlock).join('');
+  renderExportList();
 }
 
 function subjectBlock(s) {
@@ -1320,3 +1343,35 @@ document.addEventListener('click', async (e) => {
     btn.disabled = false;
   }
 });
+
+/* ---------- استيراد محتوى JSON من الواجهة ---------- */
+
+(function bindImport() {
+  const btn = document.getElementById('importBtn');
+  if (!btn) return;
+  const msg = document.getElementById('importMsg');
+  btn.addEventListener('click', async () => {
+    const fileInput = document.getElementById('importFile');
+    const file = fileInput && fileInput.files && fileInput.files[0];
+    msg.textContent = '';
+    if (!file) { msg.textContent = 'اختر ملف JSON أولًا.'; return; }
+    if (file.size > 900 * 1024) { msg.textContent = 'الملف أكبر من 900 كيلوبايت — استخدم سكربت seed-content من الطرفية.'; return; }
+    btn.disabled = true;
+    msg.textContent = 'جارٍ الاستيراد…';
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const content = parsed.content || parsed;
+      const keep = !!document.getElementById('importKeep').checked;
+      const r = await req('POST', '/api/admin/content/import', { content, keep });
+      msg.textContent = `تم ✓ ${r.subject}: ${r.units} وحدة · ${r.lessons} درس · ${r.quizzes} اختبار · ${r.questions} سؤال` + ((r.errors || []).length ? ` — تحذيرات: ${r.errors.length}` : '');
+      fileInput.value = '';
+      loadContent();
+      loadStats().catch(() => {});
+    } catch (err) {
+      msg.textContent = 'خطأ: ' + err.message;
+    } finally {
+      btn.disabled = false;
+    }
+  });
+})();
