@@ -98,7 +98,7 @@
         "type": "truefalse",
         "text": "We use the past progressive with \"when\" for a longer action that is interrupted by a shorter one.",
         "answer": true,
-        "explanation": "الماضي المستمر للفعل الأطول وwhen يربطه بالفعل الأقصر في الماضي البسيط: was walking ... when he saw.",
+        "explanation": "الماضي المستمر للفعل الأطول و when يربطه بالفعل الأقصر في الماضي البسيط: was walking ... when he saw.",
         "points": 1
        },
        {
@@ -160,7 +160,7 @@
        {
         "type": "short",
         "text": "Which document do you attach to a cover letter to list your education, experience, and skills?",
-        "answer": "résumé|resume|a resume|a résumé|a résumé",
+        "answer": "résumé|resume|a resume|a résumé",
         "explanation": "السيرة الذاتية (résumé) هي التي تُرفق مع خطاب التقديم وتذكر التعليم والخبرة والمهارات.",
         "points": 1
        }
@@ -204,7 +204,7 @@
         "type": "truefalse",
         "text": "We use \"which\" for people and \"who\" for things.",
         "answer": false,
-        "explanation": "who/that للعاقل، وthat/which لغير العاقل؛ العبارة معكوسة.",
+        "explanation": "who/that للعاقل، و that/which لغير العاقل؛ العبارة معكوسة.",
         "points": 1
        },
        {
@@ -433,7 +433,7 @@
   },
   {
    "title": "الوحدة الخامسة: Did You Hurt Yourself?",
-   "description": "ملخصات الوحدة الخامسة (Did You Hurt Yourself?) مع اختبار لكل درس: مفردات الحوادث والإصابات وأسباب حوادث السيارات، والضمائر الانعكاسية وbecause/so وso/neither وأفعال must/should وظروف الحال.",
+   "description": "ملخصات الوحدة الخامسة (Did You Hurt Yourself?) مع اختبار لكل درس: مفردات الحوادث والإصابات وأسباب حوادث السيارات، والضمائر الانعكاسية و because/so و so/neither وأفعال must/should وظروف الحال.",
    "lessons": [
     {
      "title": "Did You Hurt Yourself? — Vocabulary & Reading",
@@ -539,7 +539,7 @@
   },
   {
    "title": "الوحدة السادسة: Take My Advice",
-   "description": "ملخصات الوحدة السادسة (Take My Advice) مع اختبار لكل درس: مفردات النصيحة والغذاء والصحة، وأفعال should/ought to/might/could وhad better والأفعال الثنائية والثلاثية وHow many/How much.",
+   "description": "ملخصات الوحدة السادسة (Take My Advice) مع اختبار لكل درس: مفردات النصيحة والغذاء والصحة، وأفعال should/ought to/might/could و had better والأفعال الثنائية والثلاثية و How many/How much.",
    "lessons": [
     {
      "title": "Take My Advice — Vocabulary & Reading",
@@ -608,7 +608,7 @@
          "You can take it"
         ],
         "answer": 2,
-        "explanation": "had better أقوى من should وought to، وmight وcould أضعف منهما.",
+        "explanation": "had better أقوى من should و ought to، و might و could أضعف منهما.",
         "points": 1
        },
        {
@@ -628,7 +628,7 @@
         "type": "truefalse",
         "text": "\"How much\" is used with plural count nouns.",
         "answer": false,
-        "explanation": "How much تُستخدم مع الأسماء غير المعدودة، وHow many مع الجمع المعدود.",
+        "explanation": "How much تُستخدم مع الأسماء غير المعدودة، و How many مع الجمع المعدود.",
         "points": 1
        },
        {
@@ -902,7 +902,7 @@
        {
         "type": "short",
         "text": "What adjective in the unit describes clothes whose colors have lost their brightness?",
-        "answer": "faded|Faded",
+        "answer": "faded",
         "explanation": "faded = باهت الألوان، ومنه: \"faded clothes are in style this season\".",
         "points": 1
        }
@@ -952,7 +952,7 @@
        {
         "type": "short",
         "text": "Complete with the past participle: The shirt was ___ , so the tailor sewed the sleeve. (tear)",
-        "answer": "torn|Torn",
+        "answer": "torn",
         "explanation": "تصريف الفعل: tear - tore - torn، و torn تستخدم صفة: \"the torn sleeve\".",
         "points": 1
        }
@@ -1058,7 +1058,7 @@
        {
         "type": "short",
         "text": "Complete with the past perfect: The children ___ (cook) dinner before Mr. and Mrs. Jones got home.",
-        "answer": "had cooked|Had cooked",
+        "answer": "had cooked",
         "explanation": "had + past participle: \"The children had cooked dinner.\" أي أن العشاء طُبخ قبل عودتهما.",
         "points": 1
        }
@@ -1072,7 +1072,7 @@
    "description": "ملخصات واختبارات الوحدة الحادية عشرة: الاختراعات والاكتشافات، والندم والصيغ الشرطية الماضية.",
    "lessons": [
     {
-     "title": "الوحدة الحادية عشرة: If It Hadn't Happened — Vocabulary & Reading",
+     "title": "If It Hadn't Happened — Vocabulary & Reading",
      "isFree": false,
      "content": "# If It Hadn't Happened — Vocabulary & Reading\n## الاختراعات والاكتشافات\n**Invention** شيء جديد يخترعه شخص، أما **discovery** فشيء موجود يُكتشف. من مفردات النص:\n- **wheel**: العجلة؛ اخترعها السومريون (Sumerians) نحو 5000 b.c.e. لنقل **heavy loads**.\n- **incandescent light bulb**: المصباح المتوهج؛ طوّره توماس إديسون عام 1879.\n- **penicillin**: البنسلين؛ اكتشفه ألكسندر فلمنغ عام 1928 واستُخدم **antibiotic** في الأربعينيات.\n- **commercial oil well**: أول بئر نفط تجارية في كندا عام 1858.\n- **engine-propelled airplane**: أول طائرة ناجحة للأخوين رايت عام 1903، وأول **PC** من IBM عام 1981.\n## الندم ونصائح الحياة\nفي **Life's Regrets** نعبّر عن الندم بـ **should have + past participle**، وعن الماضي الافتراضي بـ **If + past perfect, would have + past participle**: **If I'd studied harder, I would have passed that test.**\nوفي **advice column** نقرأ رسالتين: صديق أقرض صاحبه المال ثم طالبه به علنًا في الـ **mall**، و**limo driver** وجد **pocket watch** ثمينًا (heirloom) وأعاده بأمانة.",
      "quiz": {
@@ -1122,7 +1122,7 @@
      }
     },
     {
-     "title": "الوحدة الحادية عشرة: If It Hadn't Happened — Grammar & Language Use",
+     "title": "If It Hadn't Happened — Grammar & Language Use",
      "isFree": false,
      "content": "# If It Hadn't Happened — Grammar & Language Use\n## Should Have + Past Participle\nنستخدم **should have + past participle** للتعبير عن الندم على ما لم نفعله أو ما فعلناه:\n- **I should have said I was sorry.** (لكنني لم أعتذر)\n## الشرطية غير الحقيقية في الماضي\n- نتيجة في الماضي: **If + past perfect, would have + past participle**: **If I had studied harder, I would have passed the exam.**\n- نتيجة في الحاضر: **If + past perfect, would (not) be + -ing**: **If we had won, we would be celebrating.**\n- **I'd** = **I had** أو **I would**: **If I'd been more careful, I'd have avoided the accident.**\n## If with Could and Might\nللتعبير عن الاحتمال والفرص الفائتة: **If she had left work earlier, she might have avoided traffic.**\n## Present Perfect أم Simple Past؟\n- **Simple Past** مع زمن محدد: **yesterday, ago, last week, in 1981**: **IBM introduced the first PC in 1981.**\n- **Present Perfect** مع **for** للمدة و**since** لبداية الفعل: **We have lived in Muscat since May.**\n## Ability, Permission, Requests\n**can/could** للقدرة، **may/can** للإذن، و**can/could** للطلبات المهذبة. وللقدرة في الشرطية: **If + past perfect + would be able to / would have been able to**.",
      "quiz": {
@@ -1178,7 +1178,7 @@
    "description": "ملخصات واختبارات الوحدة الثانية عشرة: الكلام المنقول والتقرير عن الأقوال، ومفردات البيئة والكوارث الطبيعية.",
    "lessons": [
     {
-     "title": "الوحدة الثانية عشرة: What They Said — Vocabulary & Reading",
+     "title": "What They Said — Vocabulary & Reading",
      "isFree": false,
      "content": "# What They Said — Vocabulary & Reading\n## الكلام المنقول (Reported Speech)\nننقل كلام الآخرين دون علامات تنصيص، فنغيّر الزمن والضمائر: **He said he would build a sports complex, and he would not raise taxes.**\n## مفردات الوحدة\n- **proof**: دليل (**evidence**).\n- **candidate**: مرشح للانتخاب.\n- **scan**: يفحص بالتصوير الحاسوبي.\n- **bother**: يتكلف العناء / يزعج.\n- **assure**: يؤكد لشخص (**The Japanese Fishing Industry assured the media...**).\n- **hoax**: خدعة.\n## القراءة: Quotes, Quotes\nنقرأ اقتباسات مشهورة وننقلها:\n- **Mark Twain**: **Never let formal education get in the way of your learning.**\n- **Helen Keller**: **It is a terrible thing to see and have no vision.** وكانت أول صماء كفيفة تتخرج من الجامعة.\n- **Jane Austen**: **Those who do not complain are never pitied.**\n- **Robert Frost**: نصف الناس لديهم ما يقولونه ولا يستطيعون، والنصف الآخر لا شيء لديه ويكرر الكلام.\n- **Bill Gates** عام 1981 عن ذاكرة الحاسوب: **640K ought to be enough for anybody.**",
      "quiz": {
@@ -1228,7 +1228,7 @@
      }
     },
     {
-     "title": "الوحدة الثانية عشرة: What They Said — Grammar & Language Use",
+     "title": "What They Said — Grammar & Language Use",
      "isFree": false,
      "content": "# What They Said — Grammar & Language Use\n## Reported Speech: تحوّل الأزمنة\n| Direct Speech | Reported Speech |\n|---|---|\n| Simple Present | Simple Past |\n| Present Progressive | Past Progressive |\n| Simple Past | Past Perfect |\n| Present Perfect | Past Perfect |\n| will / can / must / may | would / couldn't / had to / might |\nمثال: **I haven't seen the film yet.** ← **She said she hadn't seen the film yet.**\n## Reported Questions\n- الأسئلة بأداة استفهام: **He asked how old I was.**\n- الأسئلة بنعم/لا نستخدم **if**: **He asked if Tom was a student.**\n## Word Changes\n**now → at that time**، **today → that day**، **tomorrow → the next day**، **yesterday → the day before**.\n## Reporting Verbs\n**say, tell, ask, agree, assure, reply, report**. بعد **tell** نذكر الشخص: **He told me that he had studied English in the States.**\n## قواعد إضافية\n- **Negative questions** للتأكد أو التعجب: **Isn't there something we can do?**\n- **Relative adverb where**: **That's the school where I attended as a child.**\n- **Indirect questions** بلا قلب: **Do you know where the nearest bank is?**\n- **Agreement**: **So did I / I did too** مع المثبت، و**Neither do I / I don't either** مع المنفي.",
      "quiz": {
@@ -1264,7 +1264,7 @@
         "type": "truefalse",
         "text": "In reported speech, 'yesterday' changes to 'the day before'.",
         "answer": true,
-        "explanation": "من تغييرات الكلمات في الكلام المنقول: yesterday ← the day before، وtoday ← that day، وtomorrow ← the next day.",
+        "explanation": "من تغييرات الكلمات في الكلام المنقول: yesterday ← the day before، و today ← that day، و tomorrow ← the next day.",
         "points": 1
        },
        {
@@ -1678,7 +1678,7 @@
     {
      "type": "short",
      "text": "What do we call a person who imagines ideas and inventions for the future? (One word from Unit 3)",
-     "answer": "visionary|a visionary|Visionary",
+     "answer": "visionary|a visionary",
      "explanation": "المفردة هي visionary، وقد وُصف بها جول فيرن في نص Unit 3.",
      "points": 1
     },
@@ -1733,7 +1733,7 @@
     },
     {
      "type": "mcq",
-     "text": "A: I've never had an accident.  B: ________",
+     "text": "A: I've never had an accident. B: ________",
      "options": [
       "So have I.",
       "Neither have I.",
@@ -1950,7 +1950,7 @@
       "know"
      ],
      "answer": 3,
-     "explanation": "بعد as soon as وwhen نستخدم المضارع البسيط للدلالة على المستقبل، ولا نستخدم will.",
+     "explanation": "بعد as soon as و when نستخدم المضارع البسيط للدلالة على المستقبل، ولا نستخدم will.",
      "points": 1
     },
     {
@@ -2028,7 +2028,7 @@
       "wish"
      ],
      "answer": 0,
-     "explanation": "information اسم غير معدود فلا يأخذ a/an ولا يُجمع؛ أما coin وprize وwish فأسماء معدودة.",
+     "explanation": "information اسم غير معدود فلا يأخذ a/an ولا يُجمع؛ أما coin و prize و wish فأسماء معدودة.",
      "points": 1
     },
     {
@@ -2048,7 +2048,7 @@
      "type": "truefalse",
      "text": "In spite of is followed by a noun or a gerund, not by a clause.",
      "answer": true,
-     "explanation": "صحيح: in spite of يأتي بعده اسم أو gerund (in spite of the rain / in spite of being sick)، أما although وeven though فيأتي بعدهما جملة فيها فاعل وفعل.",
+     "explanation": "صحيح: in spite of يأتي بعده اسم أو gerund (in spite of the rain / in spite of being sick)، أما although و even though فيأتي بعدهما جملة فيها فاعل وفعل.",
      "points": 1
     },
     {
@@ -2062,7 +2062,7 @@
      "type": "truefalse",
      "text": "Noncount nouns such as money and advice do not take a/an and have no plural form.",
      "answer": true,
-     "explanation": "صحيح: الأسماء غير المعدودة مثل money وadvice وinformation لا تأخذ a/an ولا تُجمع.",
+     "explanation": "صحيح: الأسماء غير المعدودة مثل money و advice و information لا تأخذ a/an ولا تُجمع.",
      "points": 1
     },
     {
@@ -2089,7 +2089,7 @@
     {
      "type": "short",
      "text": "Complete with the gerund of meet: I'm looking forward to ___ you next week.",
-     "answer": "meeting|Meeting",
+     "answer": "meeting",
      "explanation": "بعد to في التركيب look forward to يأتي الفعل بصيغة gerund: meeting.",
      "points": 1
     },
@@ -2103,14 +2103,14 @@
     {
      "type": "short",
      "text": "Complete with the correct form of have: If I ___ more time, I would learn to surf.",
-     "answer": "had|Had|had.",
+     "answer": "had|had.",
      "explanation": "في الجمل الشرطية الخيالية الحاضرة نستخدم الماضي البسيط في جملة if: If I had more time.",
      "points": 1
     },
     {
      "type": "short",
      "text": "Complete with some, any, or no: There is ___ crime in our town. (= There isn't any crime.)",
-     "answer": "no|No|no.",
+     "answer": "no|no.",
      "explanation": "نستخدم no مع الأسماء غير المعدودة والجمع في الجمل المثبتة لإعطاء معنى النفي: There is no crime = There isn't any crime.",
      "points": 1
     }
@@ -2278,7 +2278,7 @@
      "type": "truefalse",
      "text": "We use must to say that we are sure about something, and can't to say that we think something is impossible.",
      "answer": true,
-     "explanation": "صحيح: must تفيد اليقين (It must be a helicopter)، وcan't تفيد الاستحالة (It can't be a balloon).",
+     "explanation": "صحيح: must تفيد اليقين (It must be a helicopter)، و can't تفيد الاستحالة (It can't be a balloon).",
      "points": 1
     },
     {
@@ -2291,7 +2291,7 @@
     {
      "type": "short",
      "text": "Complete with the correct form of tear: The shirt was ___ at the collar, so I asked for a replacement.",
-     "answer": "torn|Torn|torn.",
+     "answer": "torn|torn.",
      "explanation": "اسم المفعول من tear هو torn، ويُستخدم صفةً أو في المبني للمجهول: The shirt was torn.",
      "points": 1
     },
@@ -2319,7 +2319,7 @@
     {
      "type": "short",
      "text": "Which adjective from the unit 10 reading means \"far away from cities and towns\": dynamic, remote, or sustainable?",
-     "answer": "remote|Remote|remote.",
+     "answer": "remote|remote.",
      "explanation": "remote تعني بعيدًا/نائيًا، وقد وردت عن المناطق البعيدة التي ستصلها خدمات الاتصالات: citizens who live in remote areas.",
      "points": 1
     }
@@ -2528,7 +2528,7 @@
     {
      "type": "short",
      "text": "Which word from unit 12 means \"cutting down large areas of trees\" — erosion, deforestation, or air pollution?",
-     "answer": "deforestation|Deforestation|deforestation.",
+     "answer": "deforestation|deforestation.",
      "explanation": "deforestation تعني إزالة الغابات، وهي من مفردات البيئة والكوارث الطبيعية في وحدة 12، أما erosion فالتحات والـ air pollution فتلوث الهواء.",
      "points": 1
     }
@@ -2623,7 +2623,7 @@
      "type": "truefalse",
      "text": "We do not usually use the progressive with verbs like like, love, and want.",
      "answer": true,
-     "explanation": "أفعال الحالة مثل like وlove وwant وsee لا تُستخدم عادة في صيغة المستمر.",
+     "explanation": "أفعال الحالة مثل like و love و want و see لا تُستخدم عادة في صيغة المستمر.",
      "points": 1
     },
     {
@@ -2724,14 +2724,14 @@
      "type": "truefalse",
      "text": "We use \"who\" or \"that\" for people in relative clauses.",
      "answer": true,
-     "explanation": "who وthat تستخدمان للعاقل، وthat/which لغير العاقل.",
+     "explanation": "who و that تستخدمان للعاقل، و that/which لغير العاقل.",
      "points": 1
     },
     {
      "type": "truefalse",
      "text": "The present perfect progressive often uses \"since\" and \"for\" to show a length of time.",
      "answer": true,
-     "explanation": "المضارع التام المستمر يستخدم since وfor بكثرة للدلالة على مدة زمنية.",
+     "explanation": "المضارع التام المستمر يستخدم since و for بكثرة للدلالة على مدة زمنية.",
      "points": 1
     },
     {
@@ -2744,7 +2744,7 @@
     {
      "type": "short",
      "text": "What document lists your education, experience, and skills when you apply for a job?",
-     "answer": "résumé|resume|a resume|a résumé|a résumé",
+     "answer": "résumé|resume|a resume|a résumé",
      "explanation": "السيرة الذاتية (résumé) تجمع التعليم والخبرة والمهارات وتُقدَّم مع خطاب التقديم.",
      "points": 1
     }
@@ -2955,7 +2955,7 @@
     {
      "type": "short",
      "text": "Who wrote the novel 20,000 Leagues Under the Sea?",
-     "answer": "Jules Verne|Verne|jules verne",
+     "answer": "Jules Verne|Verne",
      "explanation": "الكاتب الفرنسي Jules Verne هو صاحب الرواية ولُقّب بـ a visionary.",
      "points": 1
     }
@@ -3253,14 +3253,14 @@
      "type": "truefalse",
      "text": "So... shows agreement with a negative statement.",
      "answer": false,
-     "explanation": "So توافق على المثبت، وNeither توافق على المنفي.",
+     "explanation": "So توافق على المثبت، و Neither توافق على المنفي.",
      "points": 1
     },
     {
      "type": "truefalse",
      "text": "You should turn left at the corner, and you must not park on the sidewalk.",
      "answer": true,
-     "explanation": "should للنصيحة وmust not للنهي عن مخالفة قاعدة مرورية.",
+     "explanation": "should للنصيحة و must not للنهي عن مخالفة قاعدة مرورية.",
      "points": 1
     },
     {
@@ -3273,7 +3273,7 @@
     {
      "type": "short",
      "text": "Complete with the correct form: I didn't want to wake up late, ________ I used two alarm clocks.",
-     "answer": "so|So",
+     "answer": "so",
      "explanation": "الجملة الثانية نتيجة، فنستخدم so التي تدلّ على النتيجة.",
      "points": 1
     },
@@ -3315,7 +3315,7 @@
       "should"
      ],
      "answer": 2,
-     "explanation": "had better أقوى من should وought to، وmight وcould أضعف.",
+     "explanation": "had better أقوى من should و ought to، و might و could أضعف.",
      "points": 1
     },
     {
@@ -3354,7 +3354,7 @@
       "few"
      ],
      "answer": 1,
-     "explanation": "a lot of تصحّ مع غير المعدود، أما a few وmany فللجمع المعدود.",
+     "explanation": "a lot of تصحّ مع غير المعدود، أما a few و many فللجمع المعدود.",
      "points": 1
     },
     {
@@ -3449,7 +3449,7 @@
     {
      "type": "short",
      "text": "What was the text of the first email message sent by Ray Tomlinson?",
-     "answer": "QWERTYUIOP|qwertyuiop|the top row of keys",
+     "answer": "QWERTYUIOP|the top row of keys",
      "explanation": "كانت رسالة تجريبية بلا معنى: QWERTYUIOP، وهي أول صف مفاتيح في لوحة المفاتيح الإنجليزية.",
      "points": 1
     },
@@ -3684,7 +3684,7 @@
       "never"
      ],
      "answer": 1,
-     "explanation": "already توضع في الإثبات بين have وpast participle: \"I've already done them\".",
+     "explanation": "already توضع في الإثبات بين have و past participle: \"I've already done them\".",
      "points": 1
     },
     {
@@ -3710,7 +3710,7 @@
     {
      "type": "short",
      "text": "What do we call the official promise that a company will repair a product for free for a period?",
-     "answer": "warranty|a warranty|Warranty",
+     "answer": "warranty|a warranty",
      "explanation": "warranty = الضمان: \"Do you have a warranty? Yes, I have a three-year warranty.\"",
      "points": 1
     },
@@ -3730,7 +3730,7 @@
     {
      "type": "short",
      "text": "Rewrite using an object pronoun: \"Clean up the mess.\"",
-     "answer": "Clean it up.|Clean it up|clean it up",
+     "answer": "Clean it up.|Clean it up",
      "explanation": "مع two-word verb يقع الضمير بين الفعل والجزء: \"Clean it up.\"",
      "points": 1
     }
@@ -3844,7 +3844,7 @@
     {
      "type": "short",
      "text": "Which word from the unit means a rock from space that lands on Earth?",
-     "answer": "meteorite|a meteorite|Meteorite",
+     "answer": "meteorite|a meteorite",
      "explanation": "meteorite = النيزك، ومنها: \"A meteorite had crashed through their house.\"",
      "points": 1
     }
@@ -3945,7 +3945,7 @@
     {
      "type": "short",
      "text": "What did Dr. Alexander Fleming discover in 1928?",
-     "answer": "penicillin|Penicillin",
+     "answer": "penicillin",
      "explanation": "اكتشف ألكسندر فلمنغ البنسلين عام 1928، وأنقذ به ملايين المصابين بالالتهابات.",
      "points": 1
     },
@@ -4000,7 +4000,7 @@
       "that day"
      ],
      "answer": 0,
-     "explanation": "now ← at that time، أما that day فتعادل today، وthe next day تعادل tomorrow، وthe day before تعادل yesterday.",
+     "explanation": "now ← at that time، أما that day فتعادل today، و the next day تعادل tomorrow، و the day before تعادل yesterday.",
      "points": 1
     },
     {
@@ -4047,7 +4047,7 @@
      "type": "truefalse",
      "text": "The reporter said that the powerful storm the night before had knocked down many trees.",
      "answer": true,
-     "explanation": "النص الأصلي: The powerful storm last night knocked down many trees؛ وفي النقل صار last night ← the night before، وknocked ← had knocked.",
+     "explanation": "النص الأصلي: The powerful storm last night knocked down many trees؛ وفي النقل صار last night ← the night before، و knocked ← had knocked.",
      "points": 1
     },
     {
@@ -4208,7 +4208,7 @@
     {
      "type": "short",
      "text": "Which personal quality means \"the ability to change to suit new conditions\": adaptability or honesty?",
-     "answer": "adaptability|Adaptability",
+     "answer": "adaptability",
      "explanation": "adaptability تعني القدرة على التكيّف مع الظروف الجديدة، أما honesty فهي الصدق.",
      "points": 1
     },
@@ -4354,7 +4354,7 @@
     },
     {
      "type": "mcq",
-     "text": "A: I'm not an aggressive driver.  B: ______.",
+     "text": "A: I'm not an aggressive driver. B: ______.",
      "options": [
       "So am I",
       "Neither do I",
