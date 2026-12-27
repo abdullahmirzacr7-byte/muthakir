@@ -1,0 +1,4478 @@
+{
+ "subject": {
+  "name": "اللغة الإنجليزية 1-1",
+  "stage": "الأول الثانوي",
+  "icon": "🗣️",
+  "color": "#2563eb",
+  "description": "اللغة الإنجليزية 1-1 — أول ثانوي مسارات، الفصل الدراسي الأول (12 وحدة): مفردات وقواعد واختبارات."
+ },
+ "units": [
+  {
+   "title": "الوحدة الأولى: Big Changes",
+   "description": "ملخصات الوحدة الأولى (Big Changes) مع اختبار لكل درس: مفردات القراءة، والأزمنة (المضارع البسيط والمستمر، الماضي البسيط والمضارع التام، الماضي المستمر مع when).",
+   "lessons": [
+    {
+     "title": "Big Changes — Vocabulary & Reading",
+     "isFree": true,
+     "content": "# Big Changes — Vocabulary & Reading\n## فكرة النصوص\nأربعة نصوص عن أحداث غيّرت العالم الحديث: **توحيد المملكة** (استعادة الرياض 1902، والإعلان الرسمي في 23 سبتمبر 1932)، و**تأسيس الإمارات** (1971 بعد اكتشاف النفط 1958، وإطلاق الدرهم 1973)، و**سباق الفضاء** (سبوتنك 1957، وأبولو 11 في 1969، والأمير سلطان بن سلمان 1985)، و**ثورة الاتصالات** (القمر تايلستار 1962).\n\n## مفردات أساسية\n| Word | المعنى |\n|---|---|\n| affect | يؤثّر في |\n| launch | يُطلق إلى الفضاء |\n| establish | يؤسّس |\n| host | يستضيف / يوفّر مكانًا |\n| take for granted | يعتبره أمرًا مسلّمًا به |\n| satellite | قمر صناعي |\n| infrastructure | بنية تحتية |\n| revenue | إيراد |\n\n## تعابير مهمة\n- **mark the beginning of** = يؤذن ببداية.\n- **on the road to modernization** = على طريق التحديث.\n- **set up** = يؤسّس (مرادف establish).\n\n## تنبيه\nلا تخلط بين **affect** (فعل: يؤثّر) و **effect** (اسم: أثر)، ولا بين **launch** (يُطلق) و **host** (يستضيف).",
+     "quiz": {
+      "title": "اختبار درس: Big Changes — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Which of these events happened first?",
+        "options": [
+         "The unification of Saudi Arabia",
+         "The launch of Sputnik 1",
+         "The establishment of the UAE",
+         "The launch of Telstar"
+        ],
+        "answer": 0,
+        "explanation": "الإعلان الرسمي عن توحيد المملكة كان في 1932، أما سبوتنك فـ1957 والإمارات 1971 وتايلستار 1962.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "What does the expression \"take for granted\" mean?",
+        "options": [
+         "to send into space",
+         "to accept as part of life",
+         "to set up or start",
+         "to provide a place for"
+        ],
+        "answer": 1,
+        "explanation": "take for granted أي يقبل الشيء ويعتبره جزءًا طبيعيًا من الحياة دون تقدير كبير.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "The UAE dirham was launched in 1973.",
+        "answer": true,
+        "explanation": "ورد في النص أن الدرهم الإماراتي أُطلق عملةً وطنية موحّدة سنة 1973.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Which word from the unit means \"to provide a place for\" an event or a team?",
+        "answer": "host|to host|hosts",
+        "explanation": "الفعل host يعني يستضيف أو يوفّر مكانًا لشيء ما.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "Big Changes — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Big Changes — Grammar & Language Use\n## 1. المضارع البسيط والمستمر\n- **Simple Present**: حقائق وعادات ودائم: *The moon goes around Earth.*\n- **Present Progressive**: يحدث الآن أو مؤقت: *John lives in Quebec, but he is studying in France this year.*\n\n## 2. الماضي البسيط والمضارع التام\n- **Simple Past**: حدث بدأ وانتهى: *The Russians launched Sputnik 1 in 1957.*\n- **Present Perfect**: بدأ في الماضي واستمر: *The United States has launched many astronauts since 1969.*\n\n| الزمن | الاستخدام | مثال |\n|---|---|---|\n| Simple Past | انتهى | *We visited the Roman baths.* |\n| Present Perfect | مستمر حتى الآن | *He has lived here since 2010.* |\n\n## 3. Past Progressive + when + Simple Past\nفعل أطول يقطعه فعل أقصر: *Hans was walking to college when he saw Saud.*\n\n## تنبيه\n- لا نستخدم Progressive مع أفعال الحالة: like, love, want, see, hear.\n- بعد **since** نقطة زمن، وبعد **for** مدة: *for two years / since 2019*.\n- السؤال في الماضي البسيط يبدأ بـ **Did** والفعل مجرّد: *Did you go?* لا *Did you went?*",
+     "quiz": {
+      "title": "اختبار درس: Big Changes — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "John lives in Quebec, but he ______ in France this year.",
+        "options": [
+         "studies",
+         "studied",
+         "is studying",
+         "has studied"
+        ],
+        "answer": 2,
+        "explanation": "الموقف مؤقت وحدث جارٍ هذا العام، فنستخدم المضارع المستمر is studying.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Which sentence uses the present perfect correctly?",
+        "options": [
+         "The Russians launched Sputnik 1 in 1957.",
+         "The United States has launched many astronauts since 1969.",
+         "The moon goes around Earth.",
+         "Hans was walking when he saw Saud."
+        ],
+        "answer": 1,
+        "explanation": "المضارع التام has launched يدل على بداية في الماضي واستمرار حتى الحاضر مع since.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "We use the past progressive with \"when\" for a longer action that is interrupted by a shorter one.",
+        "answer": true,
+        "explanation": "الماضي المستمر للفعل الأطول وwhen يربطه بالفعل الأقصر في الماضي البسيط: was walking ... when he saw.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with the correct form: Hans ______ (walk) to college when he saw Saud.",
+        "answer": "was walking|was walking.",
+        "explanation": "المشي فعل مستمر في الماضي (was walking)، ورؤية سعود فعل قصير قطعه.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثانية: Careers",
+   "description": "ملخصات الوحدة الثانية (Careers) مع اختبار لكل درس: مفردات الوظائف والسيرة الذاتية وخطاب التقديم، والمضارع التام المستمر والبسيط والضمائر الموصولة وصيغ good at / interested in.",
+   "lessons": [
+    {
+     "title": "Careers — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# Careers — Vocabulary & Reading\n## فكرة النصوص\nثلاثة نصوص عن «وظائف الأحلام»: **نحّات سيارات** يصنع نماذج من الطين، و**عالم أغذية** يبتكر نكهات الآيس كريم ويجري بحث السوق، و**مصمّم رسوم متحركة** يحتاج إلى خيال ومهارة تقنية وعمل فريق. ثم إعلانات وظائف في **JobPool**، وسيرة ذاتية (résumé)، وخطاب تقديم (cover letter).\n\n## مفردات أساسية\n| Word | المعنى |\n|---|---|\n| sculptor | نحّات |\n| clay | طين |\n| showroom | صالة عرض |\n| flavor | نكهة |\n| market research | بحث السوق |\n| demand | طلب |\n| portray | يجسّد / يصوّر |\n| crucial | حاسم / بالغ الأهمية |\n| internship | تدريب عملي |\n| résumé | سيرة ذاتية |\n\n## تعابير مهمة\n- **be good at + -ing** = بارع في: *good at solving problems*.\n- **be interested in + -ing** = مهتم بـ: *interested in working outdoors*.\n- **get input from** = يحصل على رأي أو ملاحظات.\n\n## تنبيه\n**Internship** تدريب عملي قد يكون بلا أجر (unpaid) وليس وظيفة دائمة، و**qualifications** شهادات، أما **qualities** فصفات شخصية.",
+     "quiz": {
+      "title": "اختبار درس: Careers — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "What does a food scientist do according to the text?",
+        "options": [
+         "designs car models",
+         "develops new ice cream flavors",
+         "animates video games",
+         "writes cover letters"
+        ],
+        "answer": 1,
+        "explanation": "ماثيو دوڤال يعمل عالم أغذية ويبتكر نكهات جديدة للآيس كريم ويختبرها.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Which quality is most important for an archaeological intern?",
+        "options": [
+         "working quickly and carelessly",
+         "creativity with clay models",
+         "patience and careful digging",
+         "fluency in several languages"
+        ],
+        "answer": 2,
+        "explanation": "ورد في النص أن عمل المتدرّبين هو الحفر ببطء وحرص لأنه عمل شاق ودقيق (painstaking).",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Salim Saif works as a car driver.",
+        "answer": false,
+        "explanation": "سالم سيف نحّات سيارات (car sculptor) في شركة جنرال موتورز وليس سائقًا.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Which document do you attach to a cover letter to list your education, experience, and skills?",
+        "answer": "résumé|resume|a resume|a résumé|a résumé",
+        "explanation": "السيرة الذاتية (résumé) هي التي تُرفق مع خطاب التقديم وتذكر التعليم والخبرة والمهارات.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "Careers — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Careers — Grammar & Language Use\n## 1. Present Perfect Progressive vs Simple\n- **Progressive**: فعل مستمر الآن: *Hanan has been reading for two hours.*\n- **Simple**: عدد المرات أو الكمية المنجزة: *She has read 30 pages.*\n\n| الزمن | السؤال | مثال |\n|---|---|---|\n| Progressive | How long...? | *How long have you been playing?* |\n| Simple | How many...? | *How many pages have you read?* |\n\nيُستخدم **since** و **for** مع Progressive للتعبير عن المدة.\n\n## 2. good at / interested in + gerund\n*He's good at using computers. — They're interested in working outdoors.*\n\n## 3. Relative Pronouns\n- **who / that** للعاقل: *The woman who was talking to the clients was friendly.*\n- **that / which** لغير العاقل: *The company which is making a profit...*\n\n## 4. Past Progressive with while\nحدثان متزامنان: *Mohammed was working while his brother was talking on the phone.*\n\n## تنبيه\n- *How long have you been...?* عن المدة، و*How many... have you...?* عن العدد.\n- بعد **good at / interested in** يأتي الفعل بـ **-ing**: *good at speaking* لا *good at speak*.",
+     "quiz": {
+      "title": "اختبار درس: Careers — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Hanan has been reading a book for two hours. She has read 30 pages. Which tense shows the amount done?",
+        "options": [
+         "the present progressive",
+         "the present perfect simple",
+         "the present perfect progressive",
+         "the simple past"
+        ],
+        "answer": 1,
+        "explanation": "المضارع التام البسيط (has read) يعبّر عن الكمية أو عدد المرات المنجزة حتى الآن.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Choose the correct sentence.",
+        "options": [
+         "He's good at use computers.",
+         "He's good at to use computers.",
+         "He's good at using computers.",
+         "He's good at used computers."
+        ],
+        "answer": 2,
+        "explanation": "بعد good at يأتي الفعل بصيغة الـ -ing: good at using computers.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "We use \"which\" for people and \"who\" for things.",
+        "answer": false,
+        "explanation": "who/that للعاقل، وthat/which لغير العاقل؛ العبارة معكوسة.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with who, that, or which: The book ______ you were reading last week is mine.",
+        "answer": "which|that",
+        "explanation": "الكتاب غير عاقل، فنستخدم which أو that.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثالثة: What Will Be, Will Be",
+   "description": "ملخصات دروس الوحدة الثالثة (المفردات والنص القرائي + قاعدة المستقبل) مع اختبار لكل درس.",
+   "lessons": [
+    {
+     "title": "What Will Be, Will Be — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# What Will Be, Will Be — Vocabulary & Reading\n## مفردات الوحدة\n| English | العربية |\n|---|---|\n| novel | رواية |\n| predict | يتنبّأ |\n| visionary | صاحب رؤية مستقبلية |\n| skyscraper | ناطحة سحاب |\n| submarine | غوّاصة |\n| time capsule | كبسولة زمنية |\n| vault | قبو محصَّن |\n| obsolete | عفا عليه الزمن |\n| withstand | يقاوم / يتحمّل |\n| witness | يشهد حدثًا |\n| gather | يتجمّع |\n| inflation | تضخّم الأسعار |\n\n## ملخص النص: A Vision of the Future\n- الكاتب الفرنسي **Jules Verne** كتب في أواخر القرن التاسع عشر عن الحياة في نهاية القرن العشرين: سفر إلى القمر بصاروخ في *From the Earth to the Moon*، وغوص بغوّاصة على شكل حوت في *20,000 Leagues Under the Sea*.\n- في *Paris in the Twentieth Century* وصف مدينة بناطحات زجاج وفولاذ، وقطارات فائقة السرعة، وشبكة اتصالات عالمية.\n- معظم اختراعاته لم تكن موجودة زمنه لكنها أصبحت حقيقة، لذلك يُلقَّب بـ **a visionary**.\n- توقّعات عام 1955 عن السيارات والوجبات السريعة ورواتب الرياضيين تحقّق أغلبها بحلول 2020.",
+     "quiz": {
+      "title": "اختبار درس: What Will Be, Will Be — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Which word describes Jules Verne because he wrote about inventions long before they existed?",
+        "options": [
+         "A visionary",
+         "An engineer",
+         "A journalist",
+         "A merchant"
+        ],
+        "answer": 0,
+        "explanation": "الرجل الذي يتنبأ بالمستقبل ويُخترع ما لم يوجد بعد يُسمّى visionary في النص.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "What does the word \"obsolete\" mean?",
+        "options": [
+         "Very modern",
+         "Able to resist",
+         "Out of date",
+         "Always available"
+        ],
+        "answer": 2,
+        "explanation": "obsolete تعني عفا عليه الزمن أو لم يعد مستخدمًا، مثل الوقود الذي خافوا أن ينتهي عام 2007.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Jules Verne wrote about skyscrapers and high-speed trains before they existed.",
+        "answer": true,
+        "explanation": "في Paris in the Twentieth Century وصف ناطحات زجاج وفولاذ وقطارات سريعة قبل وجودها.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What do we call a person who imagines and predicts the future? (one word)",
+        "answer": "a visionary|visionary|visionare",
+        "explanation": "visionary هو صاحب الرؤية المستقبلية، وهو اللقب الذي أُطلق على Jules Verne.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "What Will Be, Will Be — Grammar & Language Use",
+     "isFree": false,
+     "content": "# What Will Be, Will Be — Grammar & Language Use\n## المستقبل بـ will و be going to\n- **will + المصدر**: Computers will perform many functions. / Computers won't have feelings.\n- **be going to + المصدر**: People are going to have more free time. / Machines aren't going to control us.\n- السؤال: Will people eat artificial food? – Are we going to travel to other planets?\n- الإجابة: I think so. / I don't think so. / I guess so. / I hope not.\n- نستخدم **will** للقرار لحظة الكلام أو للوعد: We don't have any milk. I'll get some.\n- **be going to** لخطة محسومة مسبقًا، و**will** مع maybe و probably للاحتمال: Maybe I'll go to Abha.\n\n## المستقبل المستمر Future Progressive\nالصيغة: **will be + V-ing** أو **be going to be + V-ing**\n- At this time tomorrow, I'll be swimming in the ocean.\n- Will you be working on the weekend? – Yes, I will. / No, I won't.\n\n## جدول ملخّص\n| الصيغة | التركيب | مثال |\n|---|---|---|\n| will | will + مصدر | Machines will do the work. |\n| be going to | am/is/are going to + مصدر | We are going to travel. |\n| Future Progressive | will be + V-ing | I'll be relaxing on the beach. |\n| Present Progressive للمستقبل | am/is/are + V-ing | They're flying to Dubai tonight. |",
+     "quiz": {
+      "title": "اختبار درس: What Will Be, Will Be — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "We don't have any milk. I ___ some from the store.",
+        "options": [
+         "am going to get",
+         "will get",
+         "get",
+         "am getting"
+        ],
+        "answer": 1,
+        "explanation": "القرار اتُّخذ لحظة الكلام (عرض أو وعد)، لذا نستخدم will + المصدر.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "At this time tomorrow, I ___ in the ocean.",
+        "options": [
+         "swim",
+         "will swim",
+         "am swimming",
+         "will be swimming"
+        ],
+        "answer": 3,
+        "explanation": "عمل مستمر في وقت محدّد مستقبلًا يحتاج Future Progressive: will be + V-ing.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "We use \"be going to\" for a plan that is already decided.",
+        "answer": true,
+        "explanation": "be going to تعبّر عن خطة أو ترتيب محسوم مسبقًا، بعكس will التي قد تفيد عدم التأكد.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with the future progressive of \"relax\": At 8 p.m. tomorrow, I ___ on the beach.",
+        "answer": "will be relaxing|'ll be relaxing|will be relaxing on the beach",
+        "explanation": "الصيغة will be + present participle، أي will be relaxing.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الرابعة: The Art of Advertising",
+   "description": "ملخصات دروس الوحدة الرابعة (المفردات ونص The World of Plastic + المبني للمجهول والمقارنة) مع اختبار لكل درس.",
+   "lessons": [
+    {
+     "title": "The Art of Advertising — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# The Art of Advertising — Vocabulary & Reading\n## مفردات الوحدة\n| English | العربية |\n|---|---|\n| compact | صغير الحجم |\n| customize | يخصّص |\n| legendary | أسطوري |\n| feature | ميزة |\n| portable | قابل للحمل |\n| bulky | ضخم / شاغل حيزًا |\n| inconceivable | لا يمكن تصوّره |\n| impractical | غير عملي |\n| status symbol | رمز مكانة اجتماعية |\n| franchise | امتياز تجاري بفرع مُرخَّص |\n| revolutionize | يُحدث تحوّلًا جذريًا |\n| benefit | ميزة / فائدة |\n\n## ملخص النص: The World of Plastic\n- عام 1949 نسي **Frank McNamara** محفظته في مطعم بنيويورك، فدفع ببطاقة كرتونية صغيرة هي **Diner's Club Card**؛ وتُعرف الحادثة في الصناعة بـ **the First Supper**.\n- انتشرت الفكرة سريعًا: آلاف المحلات قبلتها بحلول 1952، وكانت أول بطاقة ائتمان دولية.\n- ظهرت لاحقًا **American Express** و**Visa** و**MasterCard**، ثم برامج مكافآت النقاط للمسافرين عام 1984.",
+     "quiz": {
+      "title": "اختبار درس: The Art of Advertising — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Which word means \"impossible to imagine\"?",
+        "options": [
+         "Impractical",
+         "Inconceivable",
+         "Portable",
+         "Compact"
+        ],
+        "answer": 1,
+        "explanation": "inconceivable تعني لا يمكن تصوّره أو تخيّله، كما في عبارة a world without cash.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "What was the name of the first credit card?",
+        "options": [
+         "The Visa Card",
+         "The MasterCard",
+         "The Diner's Club Card",
+         "The American Express Card"
+        ],
+        "answer": 2,
+        "explanation": "أول بطاقة كانت Diner's Club Card التي قدّمها Frank McNamara عام 1950.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "The Henk suitcase can be made of ebony wood or Italian leather and costs as much as a car.",
+        "answer": true,
+        "explanation": "النص يذكر أن الحقيبة تُصنع من خشب الأبنوس أو الجلد الإيطالي وسعرها بين 20 و40 ألف دولار.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What did Frank McNamara leave behind that made him embarrassed at the restaurant?",
+        "answer": "his wallet|wallet|his wallet in the other suit",
+        "explanation": "نسي محفظته في البدلة الأخرى، فلم يستطع الدفع نقدًا.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "The Art of Advertising — Grammar & Language Use",
+     "isFree": false,
+     "content": "# The Art of Advertising — Grammar & Language Use\n## المبني للمجهول The Passive\nنستخدمه لإبراز **ما حدث** بدلًا من **من قام به**، وصيغته: فعل **to be** + التصريف الثالث.\n\n| الزمن | الصيغة | مثال |\n|---|---|---|\n| Simple Present | am/is/are + p.p. | This car is made in Japan. |\n| Simple Past | was/were + p.p. | The suitcase was developed in the Netherlands. |\n| Present Perfect | has/have been + p.p. | Our products have been used by travelers. |\n| Future | will be + p.p. | A clean engine will be produced. |\n\n- الفاعل يُذكر بعد **by**: The first car was made by Karl Benz.\n\n## المقارنة Comparatives & Superlatives\n- الصفة القصيرة: clean → cleaner than → the cleanest.\n- الصفة الطويلة: expensive → more expensive than → the most expensive.\n- **as + صفة + as** للتشابه: The suitcase is as expensive as a car.\n- **not as + صفة + as** للاختلاف: The fold-up bike is not as bulky as a regular bike.\n\n## أفعال الحواس + like + اسم\n- The new compact car looks like a bug.\n- That sounds like a good idea. / It tastes like roses.",
+     "quiz": {
+      "title": "اختبار درس: The Art of Advertising — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "The suitcase ___ in the Netherlands.",
+        "options": [
+         "was develop",
+         "develops",
+         "is developing",
+         "was developed"
+        ],
+        "answer": 3,
+        "explanation": "المطلوب مبني للمجهول في الماضي: was + التصريف الثالث developed.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "The fold-up bike is not ___ bulky as a regular bike.",
+        "options": [
+         "as",
+         "more",
+         "than",
+         "most"
+        ],
+        "answer": 0,
+        "explanation": "للاختلاف نستخدم not as + صفة + as، إذن الكلمة الصحيحة هي as.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "The passive is formed by combining a form of the verb \"to be\" with the past participle.",
+        "answer": true,
+        "explanation": "هذه هي قاعدة المبني للمجهول: فعل to be في الزمن المناسب + التصريف الثالث.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with look, smell, sound, or taste: This new doorbell ___ just like a parrot.",
+        "answer": "sounds|sounds just like|sounds just",
+        "explanation": "الجرس يُسمع مثل الببغاء، فنستخدم sound مع like + اسم: sounds just like.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الخامسة: Did You Hurt Yourself?",
+   "description": "ملخصات الوحدة الخامسة (Did You Hurt Yourself?) مع اختبار لكل درس: مفردات الحوادث والإصابات وأسباب حوادث السيارات، والضمائر الانعكاسية وbecause/so وso/neither وأفعال must/should وظروف الحال.",
+   "lessons": [
+    {
+     "title": "Did You Hurt Yourself? — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# Did You Hurt Yourself? — Vocabulary & Reading\n## الفكرة العامة\nالوحدة عن **الحوادث والإصابات** وطرق **الوقاية منها**. نص «Common Accidents» يعرض مواقف قصيرة: ساقط عن لوح التزلج نجا لأنه كان يلبس الخوذة وواقيات الركبتين، وعاملان تعرّضا لصعقة كهربائية لأنهما لم يقطعا التيار، وامرأة جرحت نفسها وهي تحاول فتح علبة بسكين.\n\n## مفردات الإصابات\n| Word | المعنى |\n|---|---|\n| hurt yourself | تؤذي نفسك |\n| get a shock | تتعرّض لصعقة كهربائية |\n| cut yourself | تجرح نفسك |\n| sprain / ankle | التواء الكاحل |\n| fracture / break | كسر |\n| burn | حرق |\n| be injured | يُصاب |\n\n## أسباب حوادث السيارات\n- **Distracted drivers**: لا ينتبهون، أو يتكلّمون في الهاتف أثناء القيادة.\n- **Driver fatigue**: النعاس، وأكثر أوقاته بين 11 مساءً و8 صباحًا.\n- **Speeding**: يزيد خطر الحادث ويجعله أشدّ.\n- **Aggressive driving**: مثل **tailgating** أي القيادة قريبًا جدًا من السيارة الأمامية.\n- **Bad weather**: المطر والضباب والعواصف الرملية.\n\n## تعبيرات\n- **wear a seat belt / a helmet / knee pads** = يربط الحزام / يلبس الخوذة / واقيات الركبتين.\n- **turn off the electricity** = يقطع الكهرباء.\n- **prevent sth from happening** = يمنع حدوثه.\n- **get off lightly** = ينجو بأقلّ الأضرار.",
+     "quiz": {
+      "title": "اختبار درس: Did You Hurt Yourself? — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Why didn't the skateboarder hurt himself?",
+        "options": [
+         "He was wearing a helmet and knee pads",
+         "He wasn't riding fast",
+         "He was wearing a seat belt",
+         "He fell on the grass"
+        ],
+        "answer": 0,
+        "explanation": "النص يذكر أنه لم يُصب لأنه كان يلبس الخوذة وواقيات الركبتين (a helmet and knee pads).",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Why did the two people working on the electronic device get a shock?",
+        "options": [
+         "They were using the wrong equipment",
+         "They didn't turn off the electricity",
+         "They were wearing wet gloves",
+         "They touched a broken wire on purpose"
+        ],
+        "answer": 1,
+        "explanation": "النص صريح: لم يقطعوا التيار الكهربائي، لذلك تعرّضوا لصعقة.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "According to the reading, seat belts can protect people in a car crash.",
+        "answer": true,
+        "explanation": "القراءة تقول إن السائق ورفيقه لم يصابا لأنّهما كانا يربطان حزام الأمان.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What do we call the bad driving habit of following the car in front too closely?",
+        "answer": "tailgating|tailgating (driving too close)",
+        "explanation": "tailgating هي القيادة ملاصقًا للسيارة الأمامية، وهي من علامات القيادة العدوانية.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "Did You Hurt Yourself? — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Did You Hurt Yourself? — Grammar & Language Use\n## 1. Reflexive Pronouns\nنستخدم **myself, yourself, himself, herself, itself, ourselves, yourselves, themselves** عندما يكون الفاعل والمفعول شخصًا واحدًا: *He hurt **himself**.* وتُستخدم أيضًا بمعنى **دون مساعدة**: *I fixed the hair dryer **myself**.*\n\n## 2. because vs so\n- **because** تُدخل **السبب**: *He got a shock **because** he didn't turn off the electricity.*\n- **so** تُدخل **النتيجة**: *He didn't turn off the electricity, **so** he got a shock.*\n\n## 3. so and neither\n- **So + auxiliary + subject** على جملة مثبتة: *I hurt myself. — So did I.*\n- **Neither + auxiliary + subject** على جملة منفية: *I didn't slip. — Neither did I.*\nالفعل المساعد يتغيّر بالزمن: *am / do / did / have*.\n\n## 4. must / should\n**must** للقوانين: *You **must** stop at the traffic lights.* و**should** للنصيحة: *You **should** drive under the speed limit.* والنفي **must not / shouldn't** للنهي.\n\n## 5. Adverbs of Manner\nتُكوَّن بإضافة **-ly** للصفة: *careful → carefully*, *slow → slowly*. شواذّ: *good → well*، وبعضها لا يتغيّر: *fast, hard*.\n\n## 6. Directions\n**Take a left / Turn right / Go straight** + *across from, next to, between, far from*.",
+     "quiz": {
+      "title": "اختبار درس: Did You Hurt Yourself? — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Sarah cut ________ while she was peeling potatoes.",
+        "options": [
+         "herself",
+         "himself",
+         "themselves",
+         "yourself"
+        ],
+        "answer": 0,
+        "explanation": "الفاعل والمفعول شخص واحد (Sarah)، فنحتاج her + self = herself.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "The floor was wet, ________ Ahmed slipped and fell.",
+        "options": [
+         "because",
+         "so",
+         "neither",
+         "although"
+        ],
+        "answer": 1,
+        "explanation": "الجملة الثانية نتيجة للبلل، فنستخدم so.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "You must not park on the sidewalk is a rule, not just a piece of advice.",
+        "answer": true,
+        "explanation": "must للتعبير عن القوانين والتشديد؛ وهي أقوى وأكثر رسمية من should التي تُستخدم للنصيحة.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete the agreement: I didn't slip on the wet floor. — ________ I.",
+        "answer": "Neither did I|Neither did|Neither did I.",
+        "explanation": "نوافق على جملة منفية في الماضي بـ Neither + الفعل المساعد did + الفاعل.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة السادسة: Take My Advice",
+   "description": "ملخصات الوحدة السادسة (Take My Advice) مع اختبار لكل درس: مفردات النصيحة والغذاء والصحة، وأفعال should/ought to/might/could وhad better والأفعال الثنائية والثلاثية وHow many/How much.",
+   "lessons": [
+    {
+     "title": "Take My Advice — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# Take My Advice — Vocabulary & Reading\n## الفكرة العامة\nالوحدة عن **طلب النصيحة وإعطائها**. النص الرئيس موقع **HelpSite4U** الذي يقدّم نصائح لمعالجة مشكلات الحياة: **junk food** وضغط الأقران (**peer pressure**)، واضطراب **anorexia** (فقدان الشهية)، واللياقة (**keeping fit**)، والسلامة على الطريق.\n\n## مفردات وعبارات\n| Word | المعنى |\n|---|---|\n| junk food | طعام غير صحي |\n| peer pressure | ضغط الأقران |\n| self-worth | تقدير الذات |\n| appetite | شهية |\n| eating disorder | اضطراب غذائي |\n| fitness | لياقة |\n| stay away from | يبتعد عن |\n| give up | يتوقّف عن (عادة) |\n| take up | يبدأ ممارسة |\n| put off | يؤجّل |\n\n## نصائح الموقع\n- *You'd better stay away from fast food.*\n- *You should always wear your seat belt.*\n- *You ought to take up a sport.*\n- *You might check the route before you start.*\n\n## تنبيه\n**anorexia** اضطراب يسبّبه القلق أو الضغط، وليس مجرّد رغبة في الرشاقة؛ و**diet** هنا تعني الطعام اليومي لا «الحِمْية» فقط.",
+     "quiz": {
+      "title": "اختبار درس: Take My Advice — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "What does \"peer pressure\" mean?",
+        "options": [
+         "The influence of friends and classmates on your choices",
+         "A sudden pain in the stomach",
+         "Advice given by a doctor",
+         "A kind of junk food"
+        ],
+        "answer": 0,
+        "explanation": "peer pressure هي ضغط الأقران: تأثير الأصدقاء والزملاء على قراراتك.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "According to the site, what is anorexia?",
+        "options": [
+         "A sport you can take up",
+         "An eating disorder that affects the appetite",
+         "A type of fast food restaurant",
+         "A way to keep fit quickly"
+        ],
+        "answer": 1,
+        "explanation": "النص يعرّف anorexia بأنه اضطراب غذائي يؤثّر في الشهية، غالبًا بسبب مشكلات عاطفية أو ضغط.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "The site advises people to stay away from fast food if they want to stay healthy.",
+        "answer": true,
+        "explanation": "النص يقول: You'd better stay away from fast food.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What do you call food that contains a lot of fat and is cooked in an unhealthy way?",
+        "answer": "junk food|fast food",
+        "explanation": "junk food أو fast food هي الأطعمة الغنية بالدهون المحضّرة بطريقة غير صحية.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "Take My Advice — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Take My Advice — Grammar & Language Use\n## 1. Modals for Advice\nتُستخدم **should, ought to, might, could** لإعطاء النصيحة. و**ought to** أقوى من **should**.\n\n| (+) | (-) |\n|---|---|\n| You should stay / You ought to stay | You shouldn't go / You ought not to go |\n| You might stay / You could stay | You might not stay |\n\n## 2. had better\nأقوى من **should** و**ought to**، وتُختصر إلى **'d**: *You**'d better** take it.* — *You**'d better not** take it.*\n\n## 3. Two-word and Three-word Verbs\n| Verb | المعنى |\n|---|---|\n| put off | يؤجّل |\n| give up | يتوقّف عن |\n| take up | يبدأ |\n| throw away | يتخلّص من |\n| turn down | يرفض |\n| get along with | ينسجم مع |\n| put up with | يتحمّل |\n\nضمير المفعول يأتي **بين** الفعل والظرف: *throw **them** away*. أمّا الاسم فيصحّ في الموضعين: *throw the sneakers away / throw away the sneakers*.\n\n## 4. How many / How much\n- **How many** + جمع معدود: *How many sisters do you have?*\n- **How much** + غير معدود: *How much exercise do you do?*\n- كميات: **a lot of, lots of, a few, a little, not much**.\n\n## 5. Clauses with when\n*What do you do **when** you have a cold? — I take some aspirin.* وكلمات الطب: **painkiller, cough syrup, rash, flu**.",
+     "quiz": {
+      "title": "اختبار درس: Take My Advice — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Which sentence gives the strongest advice?",
+        "options": [
+         "You might take it",
+         "You could take it",
+         "You'd better take it",
+         "You can take it"
+        ],
+        "answer": 2,
+        "explanation": "had better أقوى من should وought to، وmight وcould أضعف منهما.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "I can't find my old sneakers. Did you throw ________?",
+        "options": [
+         "away them",
+         "them away",
+         "away",
+         "they away"
+        ],
+        "answer": 1,
+        "explanation": "ضمير المفعول يوضع بين الفعل والظرف: throw them away.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "\"How much\" is used with plural count nouns.",
+        "answer": false,
+        "explanation": "How much تُستخدم مع الأسماء غير المعدودة، وHow many مع الجمع المعدود.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with a quantity expression: I don't eat ________ vegetables. (negative)",
+        "answer": "many|too many|a lot of",
+        "explanation": "مع الجمع المعدود في النفي نستخدم many: I don't eat many vegetables.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة السابعة: You've Got Mail!",
+   "description": "ملخصات الوحدة السابعة (You've Got Mail!) مع اختبار لكل درس: مفردات الرسائل والبريد الإلكتروني وقراءة تاريخ الاتصال، وحروف الجر مع الـ gerund و although/even though/in spite of و as soon as/when و so...that و used to/would.",
+   "lessons": [
+    {
+     "title": "You've Got Mail! — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# You've Got Mail! — Vocabulary & Reading\n## أفكار النصوص\nأربعة رسائل بريد إلكتروني: **Mr. Saleh** يعتذر عن تأخر الرد ويقترح اجتماعًا، وبطاقة تهنئة بالتخرج، ورسالة إجازة آليّة من المكتب (**David Hamilton**)، و**Melanie** تطلب الإقامة عند صديقتها في باريس. ثم نص قراءة عن تاريخ الاتصال من الدخان إلى البريد الإلكتروني.\n\n## وظيفة الرسالة (Purpose)\n| Purpose | المعنى |\n|---|---|\n| apologize | يعتذر |\n| wish someone success | يتمنى النجاح |\n| make arrangements | يدبّر الترتيبات |\n| accept/refuse an invitation | يقبل أو يرفض دعوة |\n\n## مفردات أساسية\n| Word | المعنى |\n|---|---|\n| supplier | مورّد |\n| look forward to | يتطلّع إلى |\n| as soon as | حالما |\n| in spite of | على الرغم من |\n| keep in touch | يبقى على تواصل |\n| available | متاح |\n\n## تعبيرات\n- **I want to apologize for not answering sooner** = أريد أن أعتذر عن عدم الرد سريعًا.\n- **What's the weather like?** = كيف حال الطقس؟\n\n## تنبيه\nلا تخلط بين **although** (بعدها جملة فيها فاعل وفعل) و **in spite of** (بعدها اسم أو gerund).",
+     "quiz": {
+      "title": "اختبار درس: You've Got Mail! — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "What is the purpose of Mr. Saleh's email?",
+        "options": [
+         "To refuse a business offer from Mr. Rogers",
+         "To apologize for not answering Mr. Rogers's email sooner",
+         "To invite Mr. Rogers to his graduation",
+         "To cancel his travel arrangements"
+        ],
+        "answer": 1,
+        "explanation": "يبدأ السيد صالح رسالته بالاعتذار عن تأخر الرد بسبب سفره، ثم يقترح اجتماعًا مع السيد روجرز.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "In 1971, Ray Tomlinson sent the first email message. What was it?",
+        "options": [
+         "A long business report",
+         "A greeting card for a graduation",
+         "A nonsense message: QWERTYUIOP",
+         "A message to the White House"
+        ],
+        "answer": 2,
+        "explanation": "أول رسالة بريد إلكتروني أرسلها توملينسون سنة 1971 كانت رسالة تجريبية بلا معنى: QWERTYUIOP، وهي أول صف مفاتيح في لوحة المفاتيح.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Melanie is looking forward to seeing Olivia again.",
+        "answer": true,
+        "explanation": "تقول ميلاني في ختام رسالتها: I'm really looking forward to seeing you again.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Which symbol did Tomlinson use to identify messages sent to remote computers?",
+        "answer": "@|at sign|the @ sign|@ sign",
+        "explanation": "استخدم توملينسون الرمز @ لتمييز الرسائل المتجهة خارج الجهاز المحلي إلى الأجهزة البعيدة.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "You've Got Mail! — Grammar & Language Use",
+     "isFree": false,
+     "content": "# You've Got Mail! — Grammar & Language Use\n## 1) Preposition + Gerund\nبعد **حرف الجر** يأتي اسم أو ضمير أو **gerund** (فعل + ing):\n- I apologized **for forgetting** her graduation day.\n- I look forward to **meeting** you. / I insist on **paying**.\n\n## 2) Although / Even Though / In Spite Of\n- **Although** و **even though** بعدهما **clause** (فاعل + فعل): Although it **rained**, we enjoyed the vacation.\n- **In spite of** بعده **اسم أو gerund**: In spite of **the traffic**, I arrived on time. / in spite of **being** sick.\n\n## 3) As Soon As / When\nلا يأتي بعدهما المستقبل بل **المضارع**: I'll tell you as soon as I **know**. / I'll call you when I **arrive**.\n\n## 4) So ... (that)\n**so** + صفة أو many/much/few/little: The noise was **so loud** that we could hardly talk.\n\n## 5) Used to / Would\n- **used to** لحالات وعادات ماضية انتهت: He **used to** be a professor.\n- **would** للعادات فقط لا للحالات: People **would** shout messages. (خطأ: People would have powerful voices.)\n\n## 6) There is / There are + الجمع و the\n- **There is** + مفرد، **There are** + جمع: There **are** lots of unanswered emails.\n- **the** للمعرّف: the Internet, the sun.",
+     "quiz": {
+      "title": "اختبار درس: You've Got Mail! — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "I apologized ______ forgetting her graduation day.",
+        "options": [
+         "to",
+         "of",
+         "for",
+         "with"
+        ],
+        "answer": 2,
+        "explanation": "الفعل apologize يأتي مع حرف الجر for قبل السبب، ويليه gerund: apologized for forgetting.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "______ it rained, we enjoyed the vacation.",
+        "options": [
+         "In spite of",
+         "Although",
+         "During",
+         "Because of"
+        ],
+        "answer": 1,
+        "explanation": "بعد although جملة فيها فاعل وفعل (it rained)، أما in spite of فيأتي بعده اسم أو gerund.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "In spite of is followed by a clause with a subject and a verb.",
+        "answer": false,
+        "explanation": "in spite of يأتي بعده اسم أو gerund، أما الجملة التي فيها فاعل وفعل فتأتي بعد although و even though.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with the correct form: I'll call you when I ______ (arrive).",
+        "answer": "arrive|I arrive",
+        "explanation": "بعد when و as soon as يُستخدم المضارع البسيط للدلالة على المستقبل، لا will arrive.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثامنة: Wishful Thinking",
+   "description": "ملخصات الوحدة الثامنة (Wishful Thinking) مع اختبار لكل درس: مفردات الأمنيات والجوائز ومشاكل المال، والجمل الشرطية الافتراضية مع if و might/could و wish والأسماء المعدودة وغير المعدودة و some/any/no.",
+   "lessons": [
+    {
+     "title": "Wishful Thinking — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# Wishful Thinking — Vocabulary & Reading\n## أفكار النصوص\n- استطلاع **WHAT PEOPLE ARE SAYING**: أسئلة شرطية عن اختيار القراء (جزيرة، شخصية تاريخية، كائن فضائي، مدينة، تغيير الشكل، السفر عبر الزمن).\n- **The Most Common Wish**: جائزة الملك فيصل العالمية.\n- مقال **Money: A Blessing or a Problem?**: مشاكل الفوز بمبالغ ضخمة (Bud Post، Michael Carroll) مقابل **Bob Bradley** الذي وهب ماله.\n\n## مفردات أساسية\n| Word | المعنى |\n|---|---|\n| wish | أمنية / يتمنى |\n| desert island | جزيرة صحراوية |\n| keep in touch | يبقى على تواصل |\n| close encounter | لقاء قريب |\n| whole year round | طوال السنة |\n| split the prize | يقتسم الجائزة |\n| philanthropist | مُحسن / فاعل خير |\n| laureate | الفائز بالجائزة |\n| fortune | ثروة |\n| bankrupt | مفلس |\n| nuisance | مصدر إزعاج |\n| sanity | سلامة العقل |\n\n## تعبيرات\n- **If I could take only one thing, I'd take...** = لو أخذت شيئًا واحدًا فقط لاخترت...\n- **have a ball** = يستمتع كثيرًا.\n- **A fool and his money are soon parted** = يفارق الأحمقُ مالَه سريعًا.",
+     "quiz": {
+      "title": "اختبار درس: Wishful Thinking — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "If Saeed could take only one thing to a desert island, what would he take?",
+        "options": [
+         "A camera",
+         "His cell phone",
+         "A radio",
+         "A book"
+        ],
+        "answer": 1,
+        "explanation": "يقول سعيد إنه سيأخذ هاتفه الخلوي ليبقى على تواصل مع أهله وأصدقائه ولا يشعر بالوحدة.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "How much was the cash prize of the King Faisal International Prize mentioned in the text?",
+        "options": [
+         "$200,000",
+         "$750,000",
+         "$6.17 million",
+         "$16.2 million"
+        ],
+        "answer": 0,
+        "explanation": "قيمة الجائزة النقدية 750,000 ريال (200,000 دولار) وتُقتسم بين الفائزين في بعض الفروع.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Bob Bradley kept most of his prize money for himself.",
+        "answer": false,
+        "explanation": "يقول بوب برادلي إنه لم يحتفظ بأي مال لنفسه، بل وزّع ثروته على الجمعيات الخيرية وأهله وأصدقائه.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Which prize winner said: I wish it never happened. It was totally a nightmare?",
+        "answer": "Bud Post|William Post|William Bud Post|Post",
+        "explanation": "هو ويليام «باد» بوست الذي فاز بـ 16.2 مليون دولار وانتهى به الأمر مفلسًا يعيش على 450 دولارًا شهريًا.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "Wishful Thinking — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Wishful Thinking — Grammar & Language Use\n## 1) Conditional Sentences with If-Clause\nللحديث عن موقف **خيالي/افتراضي في الحاضر**: **if + simple past** في جملة الشرط، و **would + verb** في الجواب:\n- If I **found** a million dollars, I **would keep** it. / I **wouldn't take** it to the police.\n- الاختصار: I'd, you'd, he'd, she'd, we'd, they'd.\n\n## 2) Might / Could\n- **might** بدل would للتعبير عن الاحتمال: If I had extra money, I **might take** a vacation.\n- **could** في if بمعنى if someone were able to: If I **could** travel anywhere, I'd go to Tahiti.\n\n## 3) Verb: Wish\nنستخدم **wish** لأمنيات يصعب تحقيقها:\n| الموقف | الأمنية |\n|---|---|\n| I don't have much time. | I wish I **had** more time. |\n| I have to study today. | I wish I **didn't have to** study. |\n| I'm not rich. | I wish I **was/were** rich. |\n| He won't lend me his car. | I wish he **would** lend me his car. |\n\n## 4) Count / Noncount Nouns\n- **Count**: a coin, two coins / a wish, three wishes.\n- **Noncount**: money, news, information, advice (لا a/an ولا جمع).\n- **some** في الإثبات، **any** في النفي والسؤال، **no** + اسم في الإثبات بمعنى النفي: There is **no** crime = There isn't **any** crime.",
+     "quiz": {
+      "title": "اختبار درس: Wishful Thinking — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "If I ______ a million dollars, I would keep it.",
+        "options": [
+         "find",
+         "found",
+         "will find",
+         "have found"
+        ],
+        "answer": 1,
+        "explanation": "في المواقف الافتراضية في الحاضر نستخدم الماضي البسيط في جملة if، و would + verb في الجواب.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "I wish I ______ more time.",
+        "options": [
+         "have",
+         "having",
+         "had",
+         "will have"
+        ],
+        "answer": 2,
+        "explanation": "بعد wish للتعبير عن الحاضر نستخدم الماضي البسيط: I wish I had more time.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Money and information are noncount nouns.",
+        "answer": true,
+        "explanation": "money و information أسماء غير معدودة: لا تأخذ a/an ولا تُجمع.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with one word: There isn't ______ pollution in this city.",
+        "answer": "any|any.",
+        "explanation": "نستخدم any في النفي مع الأسماء غير المعدودة والجمع: There isn't any pollution.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة التاسعة: Complaints, Complaints",
+   "description": "الشكاوى والمستهلك: مفردات الأعطال، صيغة need to be (done) و have/get something (done)، والمضارع التام مع already/yet/just.",
+   "lessons": [
+    {
+     "title": "Complaints, Complaints — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# Vocabulary & Reading — Complaints, Complaints\n## مفردات الشكوى\n- **complaint**: شكوى — \"I'd like to make a complaint about this jacket.\"\n- **consumer**: المستهلك — \"Consumer Complaints\" شكاوى المشترين من المنتجات المعيبة.\n- **faulty / defective**: معيب — \"a faulty product\"\n- **refund**: استرداد المال — \"I'd rather have a new jacket or a refund.\"\n- **warranty**: الضمان — \"Do you have a warranty?\" \"Yes, I have a three-year warranty.\"\n\n## وصف الأعطال\n| الجزء | العطل |\n|---|---|\n| الأنابيب | a leaky pipe, a dripping faucet |\n| النوافذ والأرضية | a broken windowpane, loose floorboards |\n| الملابس | a torn sleeve, a missing button, a stain, a hole |\n| السيارة | a cracked windshield, a flat tire, a dead battery, a dent in the body |\n| الأجهزة | TV: lines on screen; cell phone: no signal; air conditioner: doesn't get cold |\n\n## القراءة: Murphy's Law\n\"لا شيء يسوء إلا ويسوء\": تلفزيون يعرض تشويشًا، ومفتاح يعمل أخيرًا، وإشارات حمراء، وطابور سوبرماركت بطيء. يفسّر روبرت ماثيوز ذلك بـ **selective memory** (الذاكرة الانتقائية) التي تحفظ المواقف السيئة، وبالاحتمال: مع خمسة صناديق دفع فرصة الأسرع 20% فقط و80% للأبطأ.",
+     "quiz": {
+      "title": "اختبار درس: Complaints, Complaints — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Which word means the money a customer gets back when returning a faulty product?",
+        "options": [
+         "Warranty",
+         "Refund",
+         "Complaint",
+         "Receipt"
+        ],
+        "answer": 1,
+        "explanation": "refund تعني استرداد المال للمنتج المعيب: \"I'd rather have a new jacket or a refund.\"",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "According to the housing complaint, what is wrong with the walls?",
+        "options": [
+         "They are torn.",
+         "They are faded.",
+         "They are filthy.",
+         "They are cracked."
+        ],
+        "answer": 2,
+        "explanation": "النص يقول: \"The walls are filthy. They need to be repainted.\" أي أنها قذرة.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Murphy's Law states: \"If anything can go wrong, it might go wrong!\"",
+        "answer": true,
+        "explanation": "هذا نص القانون كما ورد في القراءة، وأمثلته: الإشارات الحمراء والطابور الأبطأ.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What adjective in the unit describes clothes whose colors have lost their brightness?",
+        "answer": "faded|Faded",
+        "explanation": "faded = باهت الألوان، ومنه: \"faded clothes are in style this season\".",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "Complaints, Complaints — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Grammar & Language Use — Complaints, Complaints\n## 1. Need to be (Done)\nشيء يجب أن يصلحه شخص آخر: \"The windows need to be cleaned.\" = \"Someone needs to clean the windows.\"\n\n## 2. Have / Get something (Done)\n**have/get + past participle** عندما يؤدي غيرنا الخدمة لنا: \"We're having the rooms decorated.\" — \"We had the house painted.\"\n\n## 3. Past Participles as Adjectives\n| Base | Past participle |\n|---|---|\n| break | broken |\n| crack | cracked |\n| damage | damaged |\n| tear | torn |\n\n\"The windows were broken. I fixed the broken windows.\"\n\n## 4. Present Perfect + already, yet, just\n\"Have you done the dishes yet?\" — \"Yes, I've already done them.\" / \"No, I haven't done them yet.\" و **just** لما حدث للتو: \"I've just washed them.\"\n\n## 5. Verb + Gerund (-ing)\nبعد: avoid, enjoy, give up, imagine, mind, stop, can't stand, finish, hate, keep, miss, suggest. مثال: \"He can't stand waiting in line.\"\n\n## 6. Object Pronouns\nme, you, him, her, it, us, them: \"I know him.\" — \"They know us.\"\n\n## 7. need / want / like + Infinitive\n\"She needs to buy some snacks.\"\n\n## 8. Imperatives & Two-Word Verbs\nالضمير بين الفعل والجزء: \"Turn the phone off.\" ← \"Turn it off.\" ولا نقول \"Turn off it\".",
+     "quiz": {
+      "title": "اختبار درس: Complaints, Complaints — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Choose the correct sentence about a service someone else does for us.",
+        "options": [
+         "The windows need cleaned.",
+         "The windows need to be cleaned.",
+         "The windows need be cleaned.",
+         "The windows need cleaning to."
+        ],
+        "answer": 1,
+        "explanation": "الصيغة الصحيحة need to be + past participle: \"The windows need to be cleaned.\"",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "We ___ the house painted last month.",
+        "options": [
+         "did",
+         "made",
+         "have",
+         "had"
+        ],
+        "answer": 3,
+        "explanation": "نستخدم have/get + past participle: \"We had the house painted\" أي أن عاملًا دهنها لنا.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "In two-word verbs the object pronoun comes between the verb and the particle: Turn it off.",
+        "answer": true,
+        "explanation": "قاعدة الكتاب: Object pronouns always come between the verb and the particle، فنقول \"Turn it off\" لا \"Turn off it\".",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with the past participle: The shirt was ___ , so the tailor sewed the sleeve. (tear)",
+        "answer": "torn|Torn",
+        "explanation": "تصريف الفعل: tear - tore - torn، و torn تستخدم صفة: \"the torn sleeve\".",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة العاشرة: I Wonder What Happened",
+   "description": "الحوادث الغريبة والاستنتاج: النيازك، الماضي التام، وأفعال الاحتمال must/can't/might في الحاضر والماضي.",
+   "lessons": [
+    {
+     "title": "I Wonder What Happened — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# Vocabulary & Reading — I Wonder What Happened\n## مفردات الحوادث الغريبة\n- **meteorite**: نيزك — \"A meteorite had crashed through their two-story house.\"\n- **crater**: فوهة — the crater of a volcano\n- **fireball**: كرة نارية — \"Two people had actually seen the fireball.\"\n- **debris / fragment**: حطام / شظية — fragments along its path\n- **locomotive**: قاطرة — \"It can't be a real locomotive.\"\n- **device**: جهاز — a man-made device\n- **remote control**: جهاز تحكم عن بُعد — \"Lazy Bones\" was the first TV remote control.\n\n## أفعال وعبارات\ncrash, explode, gather, lose control, penetrate, smash, tease, stick around — Adjectives: **sophisticated**, **weird**.\n\n## الافتراض والتخمين\n\"It might have been a glider.\" — \"The driver must have lost control.\" — \"It could be from another planet.\"\n\n## القراءة: Meteorite Hits House\nفي 23 سبتمبر 2003 وصل Ray and Judy Fausset إلى منزلهما في نيو أورلينز فوجدا أن نيزكًا اخترق السقف والطابقين. الجيران سمعوا **a terrific noise**، ورأى اثنان الكرة النارية. استُعيد 42.5 رطلاً (19.3 كغم) من الحطام، وأكبر ثلاث شظايا 6.5 و2.9 و2.2 رطلًا.\n\n## Real Talk\n**Beats me!** = I have no idea! — **Gee!** تعجّب — **You never know.** = Anything is possible.",
+     "quiz": {
+      "title": "اختبار درس: I Wonder What Happened — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "A meteorite is a piece of rock that ___.",
+        "options": [
+         "is made in a factory",
+         "explodes inside a volcano",
+         "falls from outer space onto Earth",
+         "travels around the sun as a star"
+        ],
+        "answer": 2,
+        "explanation": "النيزك جسم صخري يسقط من الفضاء الخارجي على الأرض: \"falls from outer space onto Earth\".",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "In \"Meteorite Hits House\", what total mass was recovered from the Fausset house?",
+        "options": [
+         "6.5 pounds",
+         "42.5 pounds",
+         "2.2 pounds",
+         "19.3 ounces"
+        ],
+        "answer": 1,
+        "explanation": "ورد في النص: \"A total mass of 42.5 pounds (19.3 kilograms) ... was recovered\".",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "The Faussets were at home when the meteorite crashed through their roof.",
+        "answer": false,
+        "explanation": "النص يقول إنهم وصلوا إلى المنزل \"on the afternoon of September 23\" فاكتشفوا ما حدث، أي أنهم لم يكونوا هناك عند السقوط.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What expression do you use when you have no idea? (Real Talk, Unit 10)",
+        "answer": "Beats me.|Beats me!|beats me",
+        "explanation": "Beats me! = I have no idea! ومنها أيضًا: Gee! للتعجب و You never know. = كل شيء محتمل.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "I Wonder What Happened — Grammar & Language Use",
+     "isFree": false,
+     "content": "# Grammar & Language Use — I Wonder What Happened\n## 1. Past Perfect\n**had + past participle** لعمل سبق عملًا آخر في الماضي: \"When we arrived at the airport, our flight had already left.\" — \"They couldn't get in because they had forgotten the key.\"\n\n## 2. can't / could / must / may / might\n| المعنى | الحاضر | الماضي |\n|---|---|---|\n| متأكد (must) | It must be a helicopter. | It must have been a helicopter. |\n| مستحيل (can't) | It can't be a balloon. | It couldn't have been a balloon. |\n| ممكن (might) | It might be a glider. | It might have been a glider. |\n\n## 3. Independent clauses: and, but, or, so, yet\n\"My house was destroyed, so we moved.\" توضع فاصلة قبل الرابط.\n\n## 4. Dependent time clauses\nwhen, as soon as, before, after, while, until, since: \"When they arrived home, they discovered...\"\n\n## 5. Intensifiers + Adjectives\nGradable: very / really / quite **scary**, good. Non-gradable: absolutely / really / quite **terrifying**, amazing. و **quite** تعني «قليلًا» قبل gradable و«تمامًا» قبل non-gradable.\n\n## 6. Conditional (real causes and results)\nIf / When + simple present ... will / may / might: \"If you don't leave now, you will be late.\"",
+     "quiz": {
+      "title": "اختبار درس: I Wonder What Happened — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "When we arrived at the airport, our flight ___ already left.",
+        "options": [
+         "has",
+         "had",
+         "have",
+         "was"
+        ],
+        "answer": 1,
+        "explanation": "الماضي التام had + past participle لأن الإقلاع سبق الوصول: \"had already left\".",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "You haven't eaten all day. You ___ be starving.",
+        "options": [
+         "can't",
+         "might not",
+         "must",
+         "needn't"
+        ],
+        "answer": 2,
+        "explanation": "must تعني أننا متأكدون من الاستنتاج، وهنا الجوع نتيجة مؤكدة.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "We use \"can't\" to say that we think something is impossible.",
+        "answer": true,
+        "explanation": "قاعدة الكتاب: Use can't or couldn't to say that we think something is impossible.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with the past perfect: The children ___ (cook) dinner before Mr. and Mrs. Jones got home.",
+        "answer": "had cooked|Had cooked",
+        "explanation": "had + past participle: \"The children had cooked dinner.\" أي أن العشاء طُبخ قبل عودتهما.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الحادية عشرة: If It Hadn't Happened",
+   "description": "ملخصات واختبارات الوحدة الحادية عشرة: الاختراعات والاكتشافات، والندم والصيغ الشرطية الماضية.",
+   "lessons": [
+    {
+     "title": "الوحدة الحادية عشرة: If It Hadn't Happened — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# If It Hadn't Happened — Vocabulary & Reading\n## الاختراعات والاكتشافات\n**Invention** شيء جديد يخترعه شخص، أما **discovery** فشيء موجود يُكتشف. من مفردات النص:\n- **wheel**: العجلة؛ اخترعها السومريون (Sumerians) نحو 5000 b.c.e. لنقل **heavy loads**.\n- **incandescent light bulb**: المصباح المتوهج؛ طوّره توماس إديسون عام 1879.\n- **penicillin**: البنسلين؛ اكتشفه ألكسندر فلمنغ عام 1928 واستُخدم **antibiotic** في الأربعينيات.\n- **commercial oil well**: أول بئر نفط تجارية في كندا عام 1858.\n- **engine-propelled airplane**: أول طائرة ناجحة للأخوين رايت عام 1903، وأول **PC** من IBM عام 1981.\n## الندم ونصائح الحياة\nفي **Life's Regrets** نعبّر عن الندم بـ **should have + past participle**، وعن الماضي الافتراضي بـ **If + past perfect, would have + past participle**: **If I'd studied harder, I would have passed that test.**\nوفي **advice column** نقرأ رسالتين: صديق أقرض صاحبه المال ثم طالبه به علنًا في الـ **mall**، و**limo driver** وجد **pocket watch** ثمينًا (heirloom) وأعاده بأمانة.",
+     "quiz": {
+      "title": "اختبار درس: If It Hadn't Happened — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "Which invention did the Sumerians create around 5000 b.c.e.?",
+        "options": [
+         "The wheel",
+         "The light bulb",
+         "The airplane",
+         "The computer"
+        ],
+        "answer": 0,
+        "explanation": "اخترع السومريون العجلة نحو 5000 b.c.e. واستخدموها لنقل الأحمال الثقيلة (heavy loads).",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Who discovered penicillin in 1928?",
+        "options": [
+         "Thomas Edison",
+         "Dr. Alexander Fleming",
+         "The Wright brothers",
+         "IBM"
+        ],
+        "answer": 1,
+        "explanation": "اكتشف الدكتور ألكسندر فلمنغ البنسلين عام 1928، لكن استخدامه الواسع كمضاد حيوي بدأ في الأربعينيات.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "The first successful engine-propelled airplane was invented by IBM.",
+        "answer": false,
+        "explanation": "الطائرة الأولى الناجحة اخترعها الأخوان رايت عام 1903، أما IBM فقد قدّمت أول حاسوب شخصي (PC) عام 1981.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "What did the limo driver find in his car?",
+        "answer": "a gold and diamond pocket watch|pocket watch|a pocket watch|gold and diamond pocket watch|watch",
+        "explanation": "وجد السائق ساعة جيب من الذهب والألماس (gold and diamond pocket watch) سقطت من الراكب، وكانت إرثًا عائليًا ثمينًا.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الوحدة الحادية عشرة: If It Hadn't Happened — Grammar & Language Use",
+     "isFree": false,
+     "content": "# If It Hadn't Happened — Grammar & Language Use\n## Should Have + Past Participle\nنستخدم **should have + past participle** للتعبير عن الندم على ما لم نفعله أو ما فعلناه:\n- **I should have said I was sorry.** (لكنني لم أعتذر)\n## الشرطية غير الحقيقية في الماضي\n- نتيجة في الماضي: **If + past perfect, would have + past participle**: **If I had studied harder, I would have passed the exam.**\n- نتيجة في الحاضر: **If + past perfect, would (not) be + -ing**: **If we had won, we would be celebrating.**\n- **I'd** = **I had** أو **I would**: **If I'd been more careful, I'd have avoided the accident.**\n## If with Could and Might\nللتعبير عن الاحتمال والفرص الفائتة: **If she had left work earlier, she might have avoided traffic.**\n## Present Perfect أم Simple Past؟\n- **Simple Past** مع زمن محدد: **yesterday, ago, last week, in 1981**: **IBM introduced the first PC in 1981.**\n- **Present Perfect** مع **for** للمدة و**since** لبداية الفعل: **We have lived in Muscat since May.**\n## Ability, Permission, Requests\n**can/could** للقدرة، **may/can** للإذن، و**can/could** للطلبات المهذبة. وللقدرة في الشرطية: **If + past perfect + would be able to / would have been able to**.",
+     "quiz": {
+      "title": "اختبار درس: If It Hadn't Happened — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "I didn't study for the test. I ___ studied harder.",
+        "options": [
+         "should have",
+         "should",
+         "should be",
+         "have should"
+        ],
+        "answer": 0,
+        "explanation": "نعبّر عن الندم على ماضٍ لم يحدث بـ should have + past participle: I should have studied harder.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "If I ___ my book, I would have been in trouble.",
+        "options": [
+         "don't find",
+         "hadn't found",
+         "haven't found",
+         "didn't found"
+        ],
+        "answer": 1,
+        "explanation": "الشرطية غير الحقيقية في الماضي: If + past perfect + would have + past participle، والمعنى أنني وجدت الكتاب فعلًا فلم أقع في مشكلة.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "In the sentence 'If I'd been more careful', the contraction 'I'd' means 'I would'.",
+        "answer": false,
+        "explanation": "في If I'd been more careful تعني I'd = I had؛ لأن الشرط في الماضي يتكوّن من had + past participle. أما I'd بمعنى I would فتأتي في جواب الشرط.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete with the correct modal: If we had won, we ___ be celebrating. (present result)",
+        "answer": "would|'d",
+        "explanation": "عندما تكون نتيجة الموقف الماضي في الحاضر نستخدم would + be + -ing: If we had won, we would be celebrating.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثانية عشرة: What They Said",
+   "description": "ملخصات واختبارات الوحدة الثانية عشرة: الكلام المنقول والتقرير عن الأقوال، ومفردات البيئة والكوارث الطبيعية.",
+   "lessons": [
+    {
+     "title": "الوحدة الثانية عشرة: What They Said — Vocabulary & Reading",
+     "isFree": false,
+     "content": "# What They Said — Vocabulary & Reading\n## الكلام المنقول (Reported Speech)\nننقل كلام الآخرين دون علامات تنصيص، فنغيّر الزمن والضمائر: **He said he would build a sports complex, and he would not raise taxes.**\n## مفردات الوحدة\n- **proof**: دليل (**evidence**).\n- **candidate**: مرشح للانتخاب.\n- **scan**: يفحص بالتصوير الحاسوبي.\n- **bother**: يتكلف العناء / يزعج.\n- **assure**: يؤكد لشخص (**The Japanese Fishing Industry assured the media...**).\n- **hoax**: خدعة.\n## القراءة: Quotes, Quotes\nنقرأ اقتباسات مشهورة وننقلها:\n- **Mark Twain**: **Never let formal education get in the way of your learning.**\n- **Helen Keller**: **It is a terrible thing to see and have no vision.** وكانت أول صماء كفيفة تتخرج من الجامعة.\n- **Jane Austen**: **Those who do not complain are never pitied.**\n- **Robert Frost**: نصف الناس لديهم ما يقولونه ولا يستطيعون، والنصف الآخر لا شيء لديه ويكرر الكلام.\n- **Bill Gates** عام 1981 عن ذاكرة الحاسوب: **640K ought to be enough for anybody.**",
+     "quiz": {
+      "title": "اختبار درس: What They Said — Vocabulary & Reading",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "In the unit, the word 'proof' means:",
+        "options": [
+         "a person trying to be elected",
+         "make the effort",
+         "evidence",
+         "an image made by a computer"
+        ],
+        "answer": 2,
+        "explanation": "proof = evidence أي الدليل، وقد استخدمه البروفيسور بمعنى الدليل الموجب على عدم وجود حياة أخرى في الكون.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Who said: 'Never let formal education get in the way of your learning'?",
+        "options": [
+         "Mark Twain",
+         "Robert Frost",
+         "Helen Keller",
+         "Plato"
+        ],
+        "answer": 0,
+        "explanation": "الاقتباس للكاتب Mark Twain، ومعناه ألا يدع الإنسان التعليم الرسمي يقف عائقًا أمام تعلّمه.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "Helen Keller was the first deaf and blind person to graduate from college.",
+        "answer": true,
+        "explanation": "ورد في الكتاب أن هيلين كيلر كانت أول شخص أصم وأعمى يتخرج من الجامعة.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Who said: 'Those who do not complain are never pitied'?",
+        "answer": "Jane Austen|Austen",
+        "explanation": "الاقتباس للكاتبة Jane Austen ومعناه أن من لا يشكو لا يُشفَق عليه.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الوحدة الثانية عشرة: What They Said — Grammar & Language Use",
+     "isFree": false,
+     "content": "# What They Said — Grammar & Language Use\n## Reported Speech: تحوّل الأزمنة\n| Direct Speech | Reported Speech |\n|---|---|\n| Simple Present | Simple Past |\n| Present Progressive | Past Progressive |\n| Simple Past | Past Perfect |\n| Present Perfect | Past Perfect |\n| will / can / must / may | would / couldn't / had to / might |\nمثال: **I haven't seen the film yet.** ← **She said she hadn't seen the film yet.**\n## Reported Questions\n- الأسئلة بأداة استفهام: **He asked how old I was.**\n- الأسئلة بنعم/لا نستخدم **if**: **He asked if Tom was a student.**\n## Word Changes\n**now → at that time**، **today → that day**، **tomorrow → the next day**، **yesterday → the day before**.\n## Reporting Verbs\n**say, tell, ask, agree, assure, reply, report**. بعد **tell** نذكر الشخص: **He told me that he had studied English in the States.**\n## قواعد إضافية\n- **Negative questions** للتأكد أو التعجب: **Isn't there something we can do?**\n- **Relative adverb where**: **That's the school where I attended as a child.**\n- **Indirect questions** بلا قلب: **Do you know where the nearest bank is?**\n- **Agreement**: **So did I / I did too** مع المثبت، و**Neither do I / I don't either** مع المنفي.",
+     "quiz": {
+      "title": "اختبار درس: What They Said — Grammar & Language Use",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "'I haven't seen the film yet.' He said that he ___ the film yet.",
+        "options": [
+         "didn't see",
+         "hasn't seen",
+         "hadn't seen",
+         "wasn't seeing"
+        ],
+        "answer": 2,
+        "explanation": "Present Perfect في الكلام المباشر يتحول إلى Past Perfect في الكلام المنقول: had + past participle.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "Reported question: 'Are you a student?' He asked ___.",
+        "options": [
+         "that Tom was a student",
+         "if Tom was a student",
+         "is Tom a student",
+         "Tom was a student?"
+        ],
+        "answer": 1,
+        "explanation": "السؤال بنعم/لا يُنقل باستخدام if مع ترتيب الجملة الخبرية (فاعل + فعل): He asked if Tom was a student.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "In reported speech, 'yesterday' changes to 'the day before'.",
+        "answer": true,
+        "explanation": "من تغييرات الكلمات في الكلام المنقول: yesterday ← the day before، وtoday ← that day، وtomorrow ← the next day.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "Complete the indirect question: Do you know where the nearest bank ___?",
+        "answer": "is",
+        "explanation": "في الأسئلة غير المباشرة لا نقلب الفاعل والفعل: Do you know where the nearest bank is?",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "title": "الاختبار الشهري الأول — اللغة الإنجليزية 1-1 (الوحدتان 1–2)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "What does the word \"launch\" mean in the sentence \"The Russians launched Sputnik 1 in 1957\"?",
+     "options": [
+      "to send into space",
+      "to set up or start something",
+      "to accept as a normal part of life",
+      "to provide a place for an event"
+     ],
+     "answer": 0,
+     "explanation": "كلمة launch في هذا السياق تعني «يُطلق» أي يرسل إلى الفضاء، كما في إطلاق القمر الصناعي Sputnik 1.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "King Abdulaziz ______ Riyadh in 1902 and took the Masmak Fortress.",
+     "options": [
+      "regains",
+      "regained",
+      "has regained",
+      "was regaining"
+     ],
+     "answer": 1,
+     "explanation": "حدث انتهى في الماضي مع تحديد السنة (1902)، لذلك نستخدم الماضي البسيط regained.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The United States ______ many astronauts into space since 1969.",
+     "options": [
+      "launches",
+      "launched",
+      "has launched",
+      "was launching"
+     ],
+     "answer": 2,
+     "explanation": "وجود since 1969 يدل على حدث بدأ في الماضي ويستمر إلى الحاضر، فنستخدم المضارع التام has launched.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Hans was walking to college when he ______ Saud.",
+     "options": [
+      "sees",
+      "was seeing",
+      "see",
+      "saw"
+     ],
+     "answer": 3,
+     "explanation": "الماضي المستمر يصف فعلًا أطول (was walking) قاطعه فعل أقصر في الماضي البسيط (saw) مع when.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The present progressive is used to talk about ______.",
+     "options": [
+      "actions and situations happening now or in progress",
+      "facts and permanent situations",
+      "events that began and ended in the past",
+      "habits and daily routines"
+     ],
+     "answer": 0,
+     "explanation": "المضارع المستمر يُستخدم للأحداث الجارية الآن أو المؤقتة، أما الحقائق والعادات فتأخذ المضارع البسيط.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "What does Matthew Duval do for the makers of Tasty's ice cream?",
+     "options": [
+      "He designs sculptures for cars.",
+      "He works as a food scientist.",
+      "He presents a TV program.",
+      "He repairs watches."
+     ],
+     "answer": 1,
+     "explanation": "ماثيو دوفال عالم أغذية (food scientist) يعمل منذ ثلاث سنوات على ابتكار نكهات جديدة للآيس كريم.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I ______ for a job for three months, and I still haven't found one.",
+     "options": [
+      "have been looking",
+      "have looked",
+      "look",
+      "was looking"
+     ],
+     "answer": 0,
+     "explanation": "نستخدم المضارع التام المستمر (have been looking) للفعل الذي بدأ في الماضي وما زال مستمرًا حتى الآن مع for three months.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "How many pages of that book ______?",
+     "options": [
+      "have you been reading",
+      "did you read",
+      "have you read",
+      "do you read"
+     ],
+     "answer": 2,
+     "explanation": "السؤال عن عدد الصفحات المنجزة (كمية) يتطلب المضارع التام البسيط have you read، لا المستمر.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The woman ______ was talking to the clients was friendly.",
+     "options": [
+      "which",
+      "whose",
+      "what",
+      "who"
+     ],
+     "answer": 3,
+     "explanation": "الاسم الموصول للعاقلين (people) هو who أو that، وهنا يعود على woman.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "\"I'm bored to death\" means ______.",
+     "options": [
+      "I have no free time",
+      "I am extremely bored",
+      "I am very tired",
+      "I feel sick"
+     ],
+     "answer": 1,
+     "explanation": "تعبير bored to death من تعبيرات Real Talk في الدرس ويعني «مللت للغاية».",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The United Arab Emirates was officially established in 1971.",
+     "answer": true,
+     "explanation": "صحيح؛ تأسست دولة الإمارات العربية المتحدة رسميًا عام 1971 بعد اكتشاف النفط في أبوظبي عام 1958.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The simple past is used to talk about events that began in the past and continue into the present.",
+     "answer": false,
+     "explanation": "خطأ؛ الماضي البسيط للأحداث التي بدأت وانتهت في الماضي، أما ما بدأ في الماضي ويستمر إلى الحاضر فله المضارع التام.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Sputnik 1, the world's first artificial satellite, was launched by the Russians in 1957.",
+     "answer": true,
+     "explanation": "صحيح؛ أطلق الروس سبوتنيك 1 في 4 أكتوبر 1957 كأول قمر صناعي في العالم.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Salim Saif works as a car driver for General Motors.",
+     "answer": false,
+     "explanation": "خطأ؛ سليم سيف يعمل نحّات سيارات (car sculptor) يصنع مجسمات طينية وحجمًا حقيقيًا للسيارات في General Motors.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Animators usually work alone and do not need communication skills.",
+     "answer": false,
+     "explanation": "خطأ؛ مشاريع الرسوم المتحركة تعمل ضمن فريق، والتواصل الواضح والفعال مع الفريق والعملاء أمر جوهري.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete the short answer: A: Did you visit the Roman baths? B: Yes, I ______.",
+     "answer": "did",
+     "explanation": "الإجابة القصيرة الموجبة للسؤال في الماضي البسيط بـ Did تكون: Yes, I did.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What is the past tense of the verb \"take\"?",
+     "answer": "took",
+     "explanation": "الفعل take فعل شاذ، وماضيه took كما في: took the Masmak Fortress.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with who or that: The actor ______ was playing the lead role was very funny.",
+     "answer": "who|that",
+     "explanation": "الاسم الموصول للعاقلين (actor) هو who ويجوز أن، أي that.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Name the tense: \"She has been reading a book for two hours.\"",
+     "answer": "present perfect progressive|present perfect continuous",
+     "explanation": "has been + V-ing هو المضارع التام المستمر (present perfect progressive) ويستخدم مع for و since.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What is the job of a person who creates new flavors for an ice cream company? (two words)",
+     "answer": "food scientist",
+     "explanation": "صاحب هذه الوظيفة في نص Tasty's ice cream هو عالم الأغذية (food scientist).",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الثاني — اللغة الإنجليزية 1-1 (الوحدتان 3–4)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "description": "٢٠ سؤالًا على الوحدتين 3 (What Will Be, Will Be) و4 (The Art of Advertising): المستقبل بـ will/be going to، المستقبل المستمر، الأسئلة الذيلية، المبني للمجهول، وصفات المقارنة والتفضيل، والذكاء اللغوي.",
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "In which sentence do we use \"be going to\" to talk about a plan that is already decided?",
+     "options": [
+      "I'm going to spend a month in Abha next summer.",
+      "Maybe I'll go to Abha.",
+      "I'll get some milk from the store.",
+      "I guess so."
+     ],
+     "answer": 0,
+     "explanation": "نستخدم be going to للتعبير عن خطة اتُّخذت أو قُرّرت مسبقًا، أما will فتُستخدم مع maybe و probably للاحتمال، أو للقرار اللحظي مثل «I'll get some milk».",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Complete the passive sentence: \"The suitcase ______ in the Netherlands.\"",
+     "options": [
+      "is developing",
+      "developed",
+      "was developed",
+      "has developing"
+     ],
+     "answer": 2,
+     "explanation": "المبني للمجهول يتكوّن من فعل be + التصريف الثالث للفعل. الماضي البسيط للمجهول: was/were + past participle، إذن «was developed».",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The future progressive is formed with will + be + present participle (verb + -ing).",
+     "answer": true,
+     "explanation": "صحيح: المستقبل المستمر = will + be + اسم الفاعل (مثل: will be swimming)، أو be going to + be + verb-ing (مثل: is going to be relaxing).",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Choose the correct question tag: \"Global warming will melt the ice at the poles, ______?\"",
+     "options": [
+      "will it",
+      "isn't it",
+      "doesn't it",
+      "won't it"
+     ],
+     "answer": 3,
+     "explanation": "الجملة مثبتة، لذا يكون السؤال الذيلي منفيًّا، ونستخدم الفعل المساعد نفسه: will ← won't it.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Choose the correct passive form: \"Our products ______ by travelers all over the world.\"",
+     "options": [
+      "are using",
+      "have been used",
+      "were using",
+      "use"
+     ],
+     "answer": 1,
+     "explanation": "المضارع التام للمجهول: have/has been + التصريف الثالث، إذن «have been used»؛ ولأن products جمع فنستخدم have.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In the passive voice, the doer of the action can be mentioned after the preposition \"by\".",
+     "answer": true,
+     "explanation": "صحيح: يجوز أن تتبع الفعل المبني للمجهول عبارة تبدأ بـ by لبيان مُنفذ الفعل، مثل: The car is made by a company in Japan.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which sentence makes a prediction using the future progressive?",
+     "options": [
+      "People will live to the age of 120.",
+      "By the year 3000, people will be living to the age of 120.",
+      "People are living to the age of 120.",
+      "People lived to the age of 120."
+     ],
+     "answer": 1,
+     "explanation": "الأفعال في المستقبل المستمر (will be + verb-ing) تدل على فعل مستمر في المستقبل: will be living to the age of 120.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Complete the sentence: \"The Henk suitcase is the ______ bag in the world.\"",
+     "options": [
+      "more expensive",
+      "expensiver",
+      "expensive",
+      "most expensive"
+     ],
+     "answer": 3,
+     "explanation": "المقارنة بين أكثر من شيئين تتطلب صيغة التفضيل superlative، وللصفة الطويلة expensive نستخدم most: the most expensive bag.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "\"Will\" is usually used to express a plan that has already been decided.",
+     "answer": false,
+     "explanation": "خطأ: الخطة المقررة مسبقًا تُعبَّر عنها بـ be going to، بينما will تُستخدم للاحتمال مع maybe أو probably أو للقرار اللحظي وقت الكلام.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "People call Jules Verne a ______ because he imagined inventions that later became reality.",
+     "options": [
+      "blacksmith",
+      "librarian",
+      "visionary",
+      "conductor"
+     ],
+     "answer": 2,
+     "explanation": "وصف النص جول فيرن بأنه visionary لأنه تخيّل اختراعات لم تكن موجودة في عصره ثم صارت حقيقة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which sentence shows that the fold-up bicycle is NOT the same as an ordinary bicycle in bulk?",
+     "options": [
+      "The fold-up bicycle is not as bulky as an ordinary bicycle.",
+      "The fold-up bicycle is as bulky as an ordinary bicycle.",
+      "The fold-up bicycle is bulkier than an ordinary bicycle.",
+      "The fold-up bicycle is the bulkiest bicycle in the shop."
+     ],
+     "answer": 0,
+     "explanation": "لإظهار الاختلاف نستخدم not as + adjective + as، أي «لم تكن الضخامة مثل الدراجة العادية».",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The new FIAT 500 will be offered in only one color.",
+     "answer": false,
+     "explanation": "خطأ: النص يقول إن المشترين سيُتيح لهم اختيار ألوان وخيارات متنوعة لتخصيص سيارتهم: buyers will be offered a variety of colors and options.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Complete the suggestion: \"How about ______ a time capsule for the school project?\"",
+     "options": [
+      "make",
+      "to make",
+      "makes",
+      "making"
+     ],
+     "answer": 3,
+     "explanation": "بعد حرف الجر about في صيغة الاقتراح How about ...? يأتي الفعل بصيغة gerund (verb + -ing)، إذن making.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Complete the sentence with the correct verb: \"That ______ like a good idea.\"",
+     "options": [
+      "look",
+      "sounds",
+      "smells",
+      "tastes"
+     ],
+     "answer": 1,
+     "explanation": "نستخدم sound + like + noun للتعبير عن الرأي أو الانطباع، والفاعل That مفرد لذا يأتي الفعل sounds.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "With a negative sentence, the tag question is also negative.",
+     "answer": false,
+     "explanation": "خطأ: القاعدة معاكسة؛ الجملة المثبتة تأخذ سؤالًا ذيليًّا منفيًّا، والجملة المنفية تأخذ سؤالًا ذيليًّا مثبتًا، مثل: People won't live on other planets, will they?",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete the sentence with the correct form of the verb: \"At this time tomorrow, I ______ (relax) on the beach.\"",
+     "answer": "will be relaxing|'ll be relaxing|will be relaxing.",
+     "explanation": "ظرف الزمان At this time tomorrow يدل على فعل مستمر في المستقبل، فنستخدم المستقبل المستمر: will be + relaxing.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Change into the passive voice: \"A company in Japan makes the car.\" (Begin with: The car ...)",
+     "answer": "The car is made by a company in Japan|The car is made by a company in Japan.|The car is made in Japan by a company|The car is made in Japan",
+     "explanation": "المضارع البسيط للمجهول: is/are + التصريف الثالث made، ثم تُذكر الشركة بعد by: The car is made by a company in Japan.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What do we call a person who imagines ideas and inventions for the future? (One word from Unit 3)",
+     "answer": "visionary|a visionary|Visionary",
+     "explanation": "المفردة هي visionary، وقد وُصف بها جول فيرن في نص Unit 3.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which verb completes the sentence? \"The new compact car ______ like a bug.\" (look / sound / smell)",
+     "answer": "looks|look",
+     "explanation": "نستخدم look + like + noun للوصف بالشكل، والفاعل car مفرد لذا الفعل looks.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What material can the Henk suitcase be made of, besides ebony wood?",
+     "answer": "Italian leather|leather|Italian leather.",
+     "explanation": "النص يذكر: It comes in ebony (wood) or Italian leather.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الثالث — اللغة الإنجليزية 1-1 (الوحدتان 5–6)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "description": "٢٠ سؤالًا على الوحدتين 5 (Did You Hurt Yourself?) و6 (Take My Advice): المفردات والقواعد.",
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "Sarah cut ________ while she was peeling potatoes.",
+     "options": [
+      "himself",
+      "yourself",
+      "herself",
+      "themselves"
+     ],
+     "answer": 2,
+     "explanation": "الفاعل والمفعول به شخص واحد (Sarah)، فنستخدم الضمير الانعكاسي المفرد المؤنث herself.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The floor was wet, ________ Ahmed slipped and fell.",
+     "options": [
+      "because",
+      "so",
+      "neither",
+      "too"
+     ],
+     "answer": 1,
+     "explanation": "so تربط النتيجة بالسبب: الأرضية كانت مبلولة (سبب) فانزلق أحمد (نتيجة).",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A: I've never had an accident.  B: ________",
+     "options": [
+      "So have I.",
+      "Neither have I.",
+      "Neither did I.",
+      "So do I."
+     ],
+     "answer": 1,
+     "explanation": "نعبر عن الموافقة على جملة منفية بـ Neither، ومع المضارع التام نستخدم Neither have I.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which verb means \"to drive too close to the car in front of you\"?",
+     "options": [
+      "swerve",
+      "skid",
+      "tailgate",
+      "overtake"
+     ],
+     "answer": 2,
+     "explanation": "tailgate تعني القيادة على مسافة قريبة جدًا من السيارة الأمامية، وهي من علامات القيادة العدوانية.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A driver who is tired and sleepy is described as ________.",
+     "options": [
+      "cautious",
+      "distracted",
+      "aggressive",
+      "drowsy"
+     ],
+     "answer": 3,
+     "explanation": "drowsy تعني ناعسًا أو شبه نائم، وهي من أسباب الحوادث (Driver Fatigue).",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "You look tired. You ________ get some rest.",
+     "options": [
+      "should",
+      "had better to",
+      "ought",
+      "might to"
+     ],
+     "answer": 0,
+     "explanation": "should يأتي مباشرة قبل المصدر دون to، وهو الأسلوب الصحيح لتقديم النصيحة هنا.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which modal is the STRONGEST way to give advice?",
+     "options": [
+      "could",
+      "might",
+      "should",
+      "had better"
+     ],
+     "answer": 3,
+     "explanation": "had better أقوى من should و ought to، أما might و could فأضعف من should.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I can't find my old sneakers. Did you ________?",
+     "options": [
+      "throw away them",
+      "throw away",
+      "throw them away",
+      "threw them"
+     ],
+     "answer": 2,
+     "explanation": "ضمير المفعول يوضع بين الفعل والجُزء الثاني من الفعل الثنائي: throw them away.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "We have to ________ our neighbors' loud music every night. (tolerate)",
+     "options": [
+      "give up",
+      "put up with",
+      "take up",
+      "turn down"
+     ],
+     "answer": 1,
+     "explanation": "put up with تعني تحمّل أو قبول موقف مزعج، وهي فعل ثلاثي الكلمات بمعنى tolerate.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Anorexia is ________.",
+     "options": [
+      "an eating disorder",
+      "a kind of fast food",
+      "a two-word verb",
+      "a fitness exercise"
+     ],
+     "answer": 0,
+     "explanation": "Anorexia اضطراب غذائي (eating disorder) يؤثر في الشهية، ويشيع بين المراهقين بسبب الضغط النفسي.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "A reflexive pronoun is used when the subject and the object are the same person.",
+     "answer": true,
+     "explanation": "صحيح؛ نستخدم الضمير الانعكاسي عندما يكون الفاعل والمفعول به الشخص نفسه: He hurt himself.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In the sentence \"He didn't turn off the electricity, so he got a shock,\" the word \"so\" introduces a reason.",
+     "answer": false,
+     "explanation": "خطأ؛ so تربط النتيجة أو الأثر، أما السبب فتقدمه because.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "If someone says \"I'm not an aggressive driver,\" you agree by saying \"Neither am I.\"",
+     "answer": true,
+     "explanation": "صحيح؛ Neither تعبّر عن الموافقة على جملة منفية، ونستعمل نفس الفعل المساعد (am).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "\"Ought to\" is a stronger way of giving advice than \"should.\"",
+     "answer": true,
+     "explanation": "صحيح؛ ought to أقوى من should، و had better أقوى منهما.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "With two-word verbs, pronoun objects go after the particle, as in \"throw away them.\"",
+     "answer": false,
+     "explanation": "خطأ؛ ضمير المفعول يوضع بين الفعل والـ particle: throw them away.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Name the conjunction that introduces a reason (\"He went to the emergency room ________ he burned his arm\").",
+     "answer": "because|since",
+     "explanation": "because (أو since) تقدم السبب، أما so فتربط النتيجة: He burned his arm, so he went to the emergency room.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What is the glass window at the front of a car that protects the driver called?",
+     "answer": "windshield|the windshield|windscreen",
+     "explanation": "تُسمى windshield، كما ورد في حوادث السيارات: He hit his head on the windshield.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete the advice with had better: \"You'd better ________ (not / eat) so much junk food.\"",
+     "answer": "not eat|not to eat",
+     "explanation": "مع had better يأتي النفي على الصورة had better not + المصدر: You'd better not eat.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Replace the word in parentheses with a two-word verb: \"We have to ________ (postpone) our meeting until next week.\"",
+     "answer": "put off|put it off",
+     "explanation": "put off تعني postpone (يؤجل)، وهي فعل ثنائي الكلمات.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What do we call food that contains a lot of fat and is cooked in an unhealthy manner?",
+     "answer": "junk food|fast food",
+     "explanation": "تسمى junk food أو fast food، وتحذّر منها الوحدة لأنها تسبب السمنة ومشكلات صحية.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الرابع — اللغة الإنجليزية 1-1 (الوحدتان 7–8)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "description": "٢٠ سؤالًا على الوحدتين 7 (You've Got Mail!) و8 (Wishful Thinking).",
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "I'm looking forward to ___ you and discussing the various possibilities.",
+     "options": [
+      "meet",
+      "meeting",
+      "met",
+      "to meet"
+     ],
+     "answer": 1,
+     "explanation": "بعد التركيب looking forward to يأتي الفعل بصيغة الـ gerund لأن to هنا حرف جر: looking forward to meeting.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "___ the heavy traffic, I arrived at the meeting on time.",
+     "options": [
+      "In spite of",
+      "Although",
+      "Even though",
+      "Though"
+     ],
+     "answer": 0,
+     "explanation": "in spite of تُتبع باسم أو gerund، والفراغ بعده اسم (the heavy traffic). أما although/even though/though فتحتاج جملة فيها فعل.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I'll tell you the results as soon as I ___ them.",
+     "options": [
+      "will know",
+      "knew",
+      "would know",
+      "know"
+     ],
+     "answer": 3,
+     "explanation": "بعد as soon as وwhen نستخدم المضارع البسيط للدلالة على المستقبل، ولا نستخدم will.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Morse ___ be a professor of arts and design at New York University.",
+     "options": [
+      "would",
+      "use to",
+      "used to",
+      "was used to"
+     ],
+     "answer": 2,
+     "explanation": "used to تُستخدم للحالات الماضية والأفعال المتكررة التي لا تزال مستمرة في الماضي؛ ولا نقول would be للدلالة على حالة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which sentence is NOT correct?",
+     "options": [
+      "People would shout messages from the signal towers.",
+      "Morse used to teach arts and design.",
+      "People used to have very powerful voices in those days.",
+      "People would have very powerful voices."
+     ],
+     "answer": 3,
+     "explanation": "لا نستخدم would مع الأفعال الدالة على الحالة (مثل have/be)؛ الصواب: People used to have very powerful voices.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If I ___ a million dollars, I would give part of it to charity.",
+     "options": [
+      "win",
+      "won",
+      "will win",
+      "would win"
+     ],
+     "answer": 1,
+     "explanation": "في الجمل الشرطية عن مواقف خيالية في الحاضر نستخدم الماضي البسيط في جملة if: If I won..., I would...",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I don't have much free time. I wish I ___ more free time.",
+     "options": [
+      "had",
+      "have",
+      "will have",
+      "have had"
+     ],
+     "answer": 0,
+     "explanation": "مع wish والأمنية عن وضع حاضر نستخدم الماضي البسيط: I wish I had more free time.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I can't go to the mall today. I wish I ___ go with you.",
+     "options": [
+      "can",
+      "could",
+      "will",
+      "would"
+     ],
+     "answer": 1,
+     "explanation": "للأمنية عن المستقبل بعد wish نستخدم could مع الفعل: I wish I could go.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which of the following is a noncount noun?",
+     "options": [
+      "information",
+      "coin",
+      "prize",
+      "wish"
+     ],
+     "answer": 0,
+     "explanation": "information اسم غير معدود فلا يأخذ a/an ولا يُجمع؛ أما coin وprize وwish فأسماء معدودة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "There isn't ___ pollution in this small town.",
+     "options": [
+      "some",
+      "no",
+      "any",
+      "a"
+     ],
+     "answer": 2,
+     "explanation": "نستخدم any في النفي مع الأسماء غير المعدودة والأسماء المعدودة الجمع: There isn't any pollution.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In spite of is followed by a noun or a gerund, not by a clause.",
+     "answer": true,
+     "explanation": "صحيح: in spite of يأتي بعده اسم أو gerund (in spite of the rain / in spite of being sick)، أما although وeven though فيأتي بعدهما جملة فيها فاعل وفعل.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "As soon as and when are followed by will + verb when they talk about the future.",
+     "answer": false,
+     "explanation": "خطأ: هما حرفا ربط زمنيان لا يُتبعان بصيغة المستقبل، بل بالمضارع البسيط: I'll call you when I arrive.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Noncount nouns such as money and advice do not take a/an and have no plural form.",
+     "answer": true,
+     "explanation": "صحيح: الأسماء غير المعدودة مثل money وadvice وinformation لا تأخذ a/an ولا تُجمع.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In conditional sentences about imaginary situations in the present, the if-clause uses the simple present tense.",
+     "answer": false,
+     "explanation": "خطأ: جملة if في المواقف الخيالية الحاضرة تستخدم الماضي البسيط: If I had more time, I would travel.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use I wish + the simple past to talk about a present situation that we want to be different.",
+     "answer": true,
+     "explanation": "صحيح: مثل I wish I was/were rich، نعبر بها عن أمنية تغيير وضع حاضر.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "I apologize ___ not answering your email sooner. Write the missing preposition.",
+     "answer": "for|for.",
+     "explanation": "الفعل apologize يأتي معه حرف الجر for: apologize for + اسم أو gerund.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the gerund of meet: I'm looking forward to ___ you next week.",
+     "answer": "meeting|Meeting",
+     "explanation": "بعد to في التركيب look forward to يأتي الفعل بصيغة gerund: meeting.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "In the reading From Smoke Signals to Email, which symbol did Ray Tomlinson use to send messages to remote computers?",
+     "answer": "@|the @ sign|at sign",
+     "explanation": "استخدم توملينسون الرمز @ لتحديد الرسائل الخارجة من الجهاز المحلي إلى الأجهزة البعيدة، وهي بداية نظام البريد الإلكتروني.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the correct form of have: If I ___ more time, I would learn to surf.",
+     "answer": "had|Had|had.",
+     "explanation": "في الجمل الشرطية الخيالية الحاضرة نستخدم الماضي البسيط في جملة if: If I had more time.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with some, any, or no: There is ___ crime in our town. (= There isn't any crime.)",
+     "answer": "no|No|no.",
+     "explanation": "نستخدم no مع الأسماء غير المعدودة والجمع في الجمل المثبتة لإعطاء معنى النفي: There is no crime = There isn't any crime.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الخامس — اللغة الإنجليزية 1-1 (الوحدتان 9–10)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "description": "٢٠ سؤالًا على الوحدتين 9 (Complaints, Complaints) و10 (I Wonder What Happened).",
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "The sleeve of my new jacket is torn. It needs to be ___.",
+     "options": [
+      "sew",
+      "sewing",
+      "sewn",
+      "to sew"
+     ],
+     "answer": 2,
+     "explanation": "بعد need to be نستخدم اسم المفعول (past participle) لأن المعنى مبني للمجهول: sew ← sewn، أي «المعطف يحتاج إلى خياطة».",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The air conditioner doesn't get cold. We're having a technician ___ it tomorrow.",
+     "options": [
+      "look at",
+      "looked at",
+      "looking at",
+      "to look at"
+     ],
+     "answer": 0,
+     "explanation": "التركيب have + مفعول + فعل مجرد (بدون to) يعني «نجعل شخصًا آخر يقوم بالعمل»: We're having a technician look at it.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Don't worry about the dishes. I've ___ washed them, so the sink is empty.",
+     "options": [
+      "yet",
+      "still",
+      "already",
+      "just"
+     ],
+     "answer": 3,
+     "explanation": "just مع المضارع التام تعني «للتوّ/قبل لحظات»: I've just washed them — أي أن العمل انتهى حالًا. أما already فتعني «سبق أن» وقد تُستخدم أيضًا، لكن just هي الأنسب هنا لأنها تدل على الحدوث قبل قليل.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "My father can't stand ___ in long lines at the supermarket.",
+     "options": [
+      "to wait",
+      "waiting",
+      "wait",
+      "waited"
+     ],
+     "answer": 1,
+     "explanation": "بعد can't stand يأتي الفعل بصيغة الـ gerund (الفعل + ing): can't stand waiting.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Your clothes are all over the bed. Please ___.",
+     "options": [
+      "put them away",
+      "put away them",
+      "put them up",
+      "put up them"
+     ],
+     "answer": 0,
+     "explanation": "في الأفعال ذات الكلمة الإضافية (two-word verbs) يأتي ضمير المفعول بين الفعل والحرف: put them away، ولا نقول put away them.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "By the time we arrived at the cinema, the film ___.",
+     "options": [
+      "has already started",
+      "had already started",
+      "was already start",
+      "already starts"
+     ],
+     "answer": 1,
+     "explanation": "نستخدم الماضي التام (had + past participle) لحدث وقع قبل حدث آخر في الماضي: film had started before we arrived.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "All the lights are off and there is no sound in the house. Everyone ___ be asleep.",
+     "options": [
+      "can't",
+      "mustn't",
+      "might not",
+      "must"
+     ],
+     "answer": 3,
+     "explanation": "نستخدم must للتعبير عن استنتاج واثق مبني على دليل ظاهر: كل شيء مظلم وهادئ، إذن لا بد أن الجميع نائمون.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The truck crashed into the shop window. The driver ___ have lost control of it on the wet road.",
+     "options": [
+      "can't",
+      "mustn't",
+      "must",
+      "may not"
+     ],
+     "answer": 2,
+     "explanation": "للتعبير عن استنتاج قوي عن حدث في الماضي نستخدم must have + past participle: must have lost control.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "When you ___ water to 100 degrees Celsius, it boils.",
+     "options": [
+      "heat",
+      "will heat",
+      "heated",
+      "are heating"
+     ],
+     "answer": 0,
+     "explanation": "في الجمل الشرطية/الزمنية عن الحقائق العلمية نستخدم المضارع البسيط في الجملتين: When you heat water..., it boils.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The meteorite fell in the night and made a(n) ___ terrifying noise that woke the whole neighborhood.",
+     "options": [
+      "very",
+      "quite",
+      "absolutely",
+      "a little"
+     ],
+     "answer": 2,
+     "explanation": "الصفة terrifying صفة غير قابلة للتدريج (non-gradable) تأتي معها absolutely أو really، لا very ولا quite.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In the structure have/get something done, we use the past participle of the verb: We had the house painted.",
+     "answer": true,
+     "explanation": "صحيح: have/get + المفعول + اسم المفعول تعني «أن شخصًا آخر أدّى الخدمة»: We had the house painted = had someone paint it.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "With two-word verbs, the object pronoun comes after the particle: Turn off it.",
+     "answer": false,
+     "explanation": "خطأ: ضمير المفعول يأتي بين الفعل والحرف: Turn it off، لا Turn off it.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use been to say that someone has gone somewhere and is still there.",
+     "answer": false,
+     "explanation": "خطأ: been تعني ذهب ثم عاد، أما gone فتعني ذهب ولا يزال هناك: He has been to London (زارها وعاد) / He has gone to London (سافر وبقي فيها).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use must to say that we are sure about something, and can't to say that we think something is impossible.",
+     "answer": true,
+     "explanation": "صحيح: must تفيد اليقين (It must be a helicopter)، وcan't تفيد الاستحالة (It can't be a balloon).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "When a time clause with when, after, or before comes before the main clause, we do not put a comma between the two clauses.",
+     "answer": false,
+     "explanation": "خطأ: إذا جاءت جملة الزمن أولًا نضع فاصلة بينها وبين الجملة الرئيسة: When they arrived home, they discovered the damage.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the correct form of tear: The shirt was ___ at the collar, so I asked for a replacement.",
+     "answer": "torn|Torn|torn.",
+     "explanation": "اسم المفعول من tear هو torn، ويُستخدم صفةً أو في المبني للمجهول: The shirt was torn.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What do we call the document that says a shop will repair or replace a faulty product for a fixed period?",
+     "answer": "warranty|a warranty|guarantee|a guarantee",
+     "explanation": "الضمان (warranty) هو وثيقة تُصلح أو تُستبدل بموجبها السلعة المعيبة خلال مدة محددة، وقد وردت في محادثة إصلاح الحاسوب في الوحدة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the past perfect of leave: When we arrived at the airport, our flight ___.",
+     "answer": "had left|had already left|had left.",
+     "explanation": "الماضي التام = had + اسم المفعول: had left، لأن الإقلاع سبق وصولنا إلى المطار.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "In the unit 10 conversation, Samir is sure the strange object in the park is man-made. What does he think it is part of?",
+     "answer": "a satellite|a communications satellite|satellite|communications satellite",
+     "explanation": "يقول سمير: It looks like part of a satellite to me، ثم يرجّح أنه قمر اصطناعي للاتصالات.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which adjective from the unit 10 reading means \"far away from cities and towns\": dynamic, remote, or sustainable?",
+     "answer": "remote|Remote|remote.",
+     "explanation": "remote تعني بعيدًا/نائيًا، وقد وردت عن المناطق البعيدة التي ستصلها خدمات الاتصالات: citizens who live in remote areas.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري السادس — اللغة الإنجليزية 1-1 (الوحدتان 11–12)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "description": "٢٠ سؤالًا على الوحدتين 11 (If It Hadn't Happened) و12 (What They Said).",
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "I feel bad about what I said to my mother. I ___ have listened to her advice.",
+     "options": [
+      "should",
+      "shouldn't",
+      "must",
+      "may"
+     ],
+     "answer": 0,
+     "explanation": "نستخدم should have + اسم المفعول للتعبير عن الندم على شيء لم نفعله: should have listened = «كان ينبغي أن أستمع» (ولكني لم أفعل).",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If the Wright brothers hadn't invented the airplane, people ___ still traveling long distances on ships.",
+     "options": [
+      "will be",
+      "would be",
+      "would have been",
+      "are"
+     ],
+     "answer": 1,
+     "explanation": "النتيجة هنا في الحاضر (السفر بالسفن ما زال واقعًا مقابلًا)، فنستخدم if + past perfect ثم would + base verb/be + ing: would still be traveling.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If Dr. Alexander Fleming hadn't discovered penicillin in 1928, millions of people ___ from infections.",
+     "options": [
+      "would die",
+      "will die",
+      "would have died",
+      "had died"
+     ],
+     "answer": 2,
+     "explanation": "حدث في الماضي نتج عنه نتيجة في الماضي، فالتركيب: if + past perfect + would have + اسم المفعول: would have died.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If I ___ known it was going to rain, I would have taken an umbrella.",
+     "options": [
+      "have",
+      "did",
+      "would have",
+      "had"
+     ],
+     "answer": 3,
+     "explanation": "في الشرط غير الحقيقي عن الماضي نستخدم if + الماضي التام (past perfect): If I had known = «لو كنت أعرف».",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "We ___ in Muscat since May, and we really enjoy living there.",
+     "options": [
+      "lived",
+      "have lived",
+      "live",
+      "are living"
+     ],
+     "answer": 1,
+     "explanation": "مع since (نقطة بداية الحدث) نستخدم المضارع التام: have lived in Muscat since May = نسكنها منذ مايو ولا نزال هناك.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The candidate for mayor said he ___ build a sports complex, and he wouldn't raise taxes.",
+     "options": [
+      "would",
+      "will",
+      "can",
+      "may"
+     ],
+     "answer": 0,
+     "explanation": "في الكلام المنقول يتحول will إلى would: «I will build» ← he said he would build.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The doctor asked me ___ I had taken my medicine that morning.",
+     "options": [
+      "that",
+      "what",
+      "if",
+      "did"
+     ],
+     "answer": 2,
+     "explanation": "في السؤال المنقول الذي لا يحتوي أداة استفهام نستخدم if (أو whether): asked me if I had taken = سألني هل تناولت الدواء.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "\"Where were you last night?\" She wanted to know where we ___ the night before.",
+     "options": [
+      "were",
+      "was",
+      "have been",
+      "had been"
+     ],
+     "answer": 3,
+     "explanation": "الماضي البسيط في الكلام المباشر يتحول إلى الماضي التام في المنقول (were ← had been)، و last night تتحول إلى the night before.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A: I don't like fast food. B: ___ do I. I prefer home-cooked meals.",
+     "options": [
+      "So",
+      "Neither",
+      "Either",
+      "Too"
+     ],
+     "answer": 1,
+     "explanation": "للتعبير عن الموافقة على جملة منفية نستخدم Neither + الفعل المساعد: Neither do I = «ولا أنا».",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Excuse me. Do you know where ___?",
+     "options": [
+      "is the nearest bank",
+      "does the nearest bank",
+      "the nearest bank is",
+      "the nearest bank does"
+     ],
+     "answer": 2,
+     "explanation": "في الأسئلة غير المباشرة لا يحدث قلب بين الفاعل والفعل: Do you know where the nearest bank is? (لا: where is the nearest bank).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The structure \"if + past perfect + would have + past participle\" describes something that did not happen in the past.",
+     "answer": true,
+     "explanation": "صحيح: هذا التركيب يتحدث عن فرض مخالف للواقع في الماضي ونتيجته في الماضي: If I had studied harder, I would have passed the exam.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use the present perfect with \"ago\": We have moved to Muscat three years ago.",
+     "answer": false,
+     "explanation": "خطأ: ago تأتي مع الماضي البسيط فقط: We moved to Muscat three years ago. أما المضارع التام فيأتي مع for و since.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The sentence \"If I had gotten a job last summer, I could have saved more money\" talks about a missed opportunity.",
+     "answer": true,
+     "explanation": "صحيح: نستخدم if + past perfect مع could have + اسم المفعول للحديث عن فرصة فائتة: لو حصلت على عمل لكنت استطعت التوفير.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In reported speech, the word \"tomorrow\" changes to \"the next day\" or \"the day after\".",
+     "answer": true,
+     "explanation": "صحيح: تتغير ألفاظ الزمن في الكلام المنقول: now ← at that time، today ← that day، yesterday ← the day before، tomorrow ← the next day/the day after.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "After the verb \"tell\" we can report a statement without an indirect object: He told that he was tired.",
+     "answer": false,
+     "explanation": "خطأ: tell يحتاج دائمًا إلى مفعول غير مباشر: He told me that he was tired. أما say فلا يحتاج مفعولًا: He said that he was tired.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the correct form of study: If I ___ harder, I would have passed the exam.",
+     "answer": "had studied|had studied.",
+     "explanation": "الشرط عن الماضي يحتاج الماضي التام: had studied، والنتيجة: would have passed.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "The unit says penicillin was the first ___ used widely as a medicine in the 1940s. What is the word for a medicine that kills bacteria?",
+     "answer": "antibiotic|an antibiotic|antibiotics",
+     "explanation": "المضاد الحيوي (antibiotic) هو الدواء الذي يقتل البكتيريا، وقد ورد في نص وحدة 11 عن اكتشاف البنسلين.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Make an indirect question: Where is the nearest bank? Do you know ___?",
+     "answer": "where the nearest bank is|Do you know where the nearest bank is|Do you know where the nearest bank is?",
+     "explanation": "في السؤال غير المباشر نعيد ترتيب الجملة (الفاعل ثم الفعل): Do you know where the nearest bank is?",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Report this statement: \"I haven't seen the film yet.\" She said she ___ the film yet.",
+     "answer": "hadn't seen|had not seen|hadn't seen.",
+     "explanation": "المضارع التام في الكلام المباشر يتحول إلى الماضي التام في المنقول: haven't seen ← hadn't seen.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which word from unit 12 means \"cutting down large areas of trees\" — erosion, deforestation, or air pollution?",
+     "answer": "deforestation|Deforestation|deforestation.",
+     "explanation": "deforestation تعني إزالة الغابات، وهي من مفردات البيئة والكوارث الطبيعية في وحدة 12، أما erosion فالتحات والـ air pollution فتلوث الهواء.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 1 — اللغة الإنجليزية 1-1 (الوحدة الأولى)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "When was the Kingdom of Saudi Arabia officially established?",
+     "options": [
+      "1902",
+      "1932",
+      "1957",
+      "1971"
+     ],
+     "answer": 1,
+     "explanation": "أُعلن تأسيس المملكة العربية السعودية رسميًا في 23 سبتمبر 1932.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The first communications satellite was called ______.",
+     "options": [
+      "Sputnik 1",
+      "Apollo 11",
+      "Telstar",
+      "Sputnik 2"
+     ],
+     "answer": 2,
+     "explanation": "أول قمر صناعي للاتصالات هو Telstar وأُطلق سنة 1962.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Sputnik 1 ______ into space in 1957.",
+     "options": [
+      "launched",
+      "has launched",
+      "was launching",
+      "launches"
+     ],
+     "answer": 0,
+     "explanation": "زمن محدد في الماضي (1957) مع حدث انتهى، فنستخدم الماضي البسيط launched.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "She ______ in Riyadh since 2010.",
+     "options": [
+      "lives",
+      "lived",
+      "has lived",
+      "is living"
+     ],
+     "answer": 2,
+     "explanation": "المضارع التام مع since يدل على أمر بدأ في الماضي واستمر حتى الحاضر.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The students ______ for the bus when the rain started.",
+     "options": [
+      "wait",
+      "waited",
+      "were waiting",
+      "have waited"
+     ],
+     "answer": 2,
+     "explanation": "الماضي المستمر were waiting لفعل طويل قطعه فعل قصير (the rain started).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The United Arab Emirates was officially established in 1971.",
+     "answer": true,
+     "explanation": "ورد في النص أن الإمارات تأسست رسميًا سنة 1971 بعد اكتشاف النفط في أبوظبي 1958.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "King Abdulaziz regained Riyadh in 1932.",
+     "answer": false,
+     "explanation": "استعاد الملك عبدالعزيز الرياض سنة 1902، أما 1932 فهو تاريخ الإعلان الرسمي عن التوحيد.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We do not usually use the progressive with verbs like like, love, and want.",
+     "answer": true,
+     "explanation": "أفعال الحالة مثل like وlove وwant وsee لا تُستخدم عادة في صيغة المستمر.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Write the past tense of the verb \"establish\".",
+     "answer": "established|established.",
+     "explanation": "الفعل establish منتظم، وماضيه بإضافة -ed: established.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which word from the unit means \"to send into space\"?",
+     "answer": "launch|to launch|launched",
+     "explanation": "launch يعني يُطلق شيئًا إلى الفضاء.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 2 — اللغة الإنجليزية 1-1 (الوحدة الثانية)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "How long ______ Matthew been working as a food scientist?",
+     "options": [
+      "has",
+      "have",
+      "is",
+      "was"
+     ],
+     "answer": 0,
+     "explanation": "المضارع التام المستمر مع How long: How long has Matthew been working...?",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Hanan has been reading for two hours. She ______ 30 pages so far.",
+     "options": [
+      "has been reading",
+      "has read",
+      "reads",
+      "read"
+     ],
+     "answer": 1,
+     "explanation": "عدد الصفحات المنجزة تعبّر عنه بالـ present perfect simple: has read.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "He's interested in ______ outdoors.",
+     "options": [
+      "work",
+      "works",
+      "to work",
+      "working"
+     ],
+     "answer": 3,
+     "explanation": "بعد interested in يأتي الفعل بصيغة الـ -ing: working.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The woman ______ was talking to the clients was friendly.",
+     "options": [
+      "which",
+      "whose",
+      "who",
+      "what"
+     ],
+     "answer": 2,
+     "explanation": "للأشخاص نستخدم who أو that في الجملة الموصولة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Mohammed was working on the computer ______ his brother was talking on the phone.",
+     "options": [
+      "while",
+      "when",
+      "since",
+      "for"
+     ],
+     "answer": 0,
+     "explanation": "while تربط حدثين مستمرين متزامنين في الماضي المستمر.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "An internship is always a permanent, paid job.",
+     "answer": false,
+     "explanation": "التدريب العملي مؤقت وقد يكون بلا أجر كما في تدريب Pompeii.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use \"who\" or \"that\" for people in relative clauses.",
+     "answer": true,
+     "explanation": "who وthat تستخدمان للعاقل، وthat/which لغير العاقل.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The present perfect progressive often uses \"since\" and \"for\" to show a length of time.",
+     "answer": true,
+     "explanation": "المضارع التام المستمر يستخدم since وfor بكثرة للدلالة على مدة زمنية.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Write the -ing form of the verb \"make\".",
+     "answer": "making|making.",
+     "explanation": "الفعل make ينتهي بحرف e صامتة تُحذف قبل -ing: making.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What document lists your education, experience, and skills when you apply for a job?",
+     "answer": "résumé|resume|a resume|a résumé|a résumé",
+     "explanation": "السيرة الذاتية (résumé) تجمع التعليم والخبرة والمهارات وتُقدَّم مع خطاب التقديم.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 3 — اللغة الإنجليزية 1-1 (الوحدة الثالثة)",
+   "description": "مراجعة شاملة للوحدة الثالثة: مفردات، نص A Vision of the Future، والمستقبل بـ will و be going to.",
+   "quiz": {
+    "title": "نموذج مراجعة 3 — الوحدة الثالثة",
+    "questions": [
+     {
+      "type": "mcq",
+      "text": "It usually snows in winter, ___?",
+      "options": [
+       "does it",
+       "isn't it",
+       "doesn't it",
+       "is it"
+      ],
+      "answer": 2,
+      "explanation": "الجملة مثبتة في المضارع البسيط، فنستخدم السؤال المذيّل المنفي doesn't it.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "By the year 3000, people ___ to the age of 120.",
+      "options": [
+       "will living",
+       "will be living",
+       "are live",
+       "live"
+      ],
+      "answer": 1,
+      "explanation": "Future Progressive يتكوّن من will be + V-ing.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "Which Jules Verne novel is about a submarine?",
+      "options": [
+       "From the Earth to the Moon",
+       "Paris in the Twentieth Century",
+       "A Vision of the Future",
+       "20,000 Leagues Under the Sea"
+      ],
+      "answer": 3,
+      "explanation": "20,000 Leagues Under the Sea تحكي الغوص في أعماق المحيط بغوّاصة على شكل حوت.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "Which word means \"to resist or survive\"?",
+      "options": [
+       "gather",
+       "witness",
+       "withstand",
+       "predict"
+      ],
+      "answer": 2,
+      "explanation": "withstand تعني تقاوم أو تتحمّل، مثل القبو الذي صُمّم ليقاوم هجومًا نوويًا.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "Which sentence makes a suggestion?",
+      "options": [
+       "Let's look for the hidden treasure.",
+       "It usually snows in winter, doesn't it?",
+       "They're flying to Dubai tonight.",
+       "People will live longer."
+      ],
+      "answer": 0,
+      "explanation": "صيغة الاقتراح تبدأ بـ Let's أو How about أو Why don't we/you.",
+      "points": 1
+     },
+     {
+      "type": "truefalse",
+      "text": "We use \"will\" when we decide to do something at the time we are speaking.",
+      "answer": true,
+      "explanation": "will تُستخدم للعرض أو الوعد أو القرار اللحظي مثل: I'll get some from the store.",
+      "points": 1
+     },
+     {
+      "type": "truefalse",
+      "text": "The 1955 prediction that fast food restaurants would never catch on came true.",
+      "answer": false,
+      "explanation": "التوقّع كان خاطئًا؛ مطاعم الوجبات السريعة انتشرت فعليًا، لذا فهو مما لم يتحقّق.",
+      "points": 1
+     },
+     {
+      "type": "truefalse",
+      "text": "The Plymouth Belvedere was buried in Tulsa in 1957 to be opened 50 years later.",
+      "answer": true,
+      "explanation": "دفنوا السيارة أمام المحكمة عام 1957 لتُستخرج عام 2007 وتُظهر كيف كانت الحياة في تلك المدينة.",
+      "points": 1
+     },
+     {
+      "type": "short",
+      "text": "What is the name of the tense used for a continuous action in the future?",
+      "answer": "future progressive|the future progressive|future progressive tense|future continuous",
+      "explanation": "يُسمّى Future Progressive وصيغته will be + present participle.",
+      "points": 1
+     },
+     {
+      "type": "short",
+      "text": "Who wrote the novel 20,000 Leagues Under the Sea?",
+      "answer": "Jules Verne|Verne|jules verne",
+      "explanation": "الكاتب الفرنسي Jules Verne هو صاحب الرواية ولُقّب بـ a visionary.",
+      "points": 1
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "It usually snows in winter, ___?",
+     "options": [
+      "does it",
+      "isn't it",
+      "doesn't it",
+      "is it"
+     ],
+     "answer": 2,
+     "explanation": "الجملة مثبتة في المضارع البسيط، فنستخدم السؤال المذيّل المنفي doesn't it.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "By the year 3000, people ___ to the age of 120.",
+     "options": [
+      "will living",
+      "will be living",
+      "are live",
+      "live"
+     ],
+     "answer": 1,
+     "explanation": "Future Progressive يتكوّن من will be + V-ing.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which Jules Verne novel is about a submarine?",
+     "options": [
+      "From the Earth to the Moon",
+      "Paris in the Twentieth Century",
+      "A Vision of the Future",
+      "20,000 Leagues Under the Sea"
+     ],
+     "answer": 3,
+     "explanation": "20,000 Leagues Under the Sea تحكي الغوص في أعماق المحيط بغوّاصة على شكل حوت.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which word means \"to resist or survive\"?",
+     "options": [
+      "gather",
+      "witness",
+      "withstand",
+      "predict"
+     ],
+     "answer": 2,
+     "explanation": "withstand تعني تقاوم أو تتحمّل، مثل القبو الذي صُمّم ليقاوم هجومًا نوويًا.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which sentence makes a suggestion?",
+     "options": [
+      "Let's look for the hidden treasure.",
+      "It usually snows in winter, doesn't it?",
+      "They're flying to Dubai tonight.",
+      "People will live longer."
+     ],
+     "answer": 0,
+     "explanation": "صيغة الاقتراح تبدأ بـ Let's أو How about أو Why don't we/you.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use \"will\" when we decide to do something at the time we are speaking.",
+     "answer": true,
+     "explanation": "will تُستخدم للعرض أو الوعد أو القرار اللحظي مثل: I'll get some from the store.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The 1955 prediction that fast food restaurants would never catch on came true.",
+     "answer": false,
+     "explanation": "التوقّع كان خاطئًا؛ مطاعم الوجبات السريعة انتشرت فعليًا، لذا فهو مما لم يتحقّق.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The Plymouth Belvedere was buried in Tulsa in 1957 to be opened 50 years later.",
+     "answer": true,
+     "explanation": "دفنوا السيارة أمام المحكمة عام 1957 لتُستخرج عام 2007 وتُظهر كيف كانت الحياة في تلك المدينة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What is the name of the tense used for a continuous action in the future?",
+     "answer": "future progressive|the future progressive|future progressive tense|future continuous",
+     "explanation": "يُسمّى Future Progressive وصيغته will be + present participle.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Who wrote the novel 20,000 Leagues Under the Sea?",
+     "answer": "Jules Verne|Verne|jules verne",
+     "explanation": "الكاتب الفرنسي Jules Verne هو صاحب الرواية ولُقّب بـ a visionary.",
+     "points": 1
+    }
+   ],
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20
+  },
+  {
+   "title": "نموذج مراجعة 4 — اللغة الإنجليزية 1-1 (الوحدة الرابعة)",
+   "description": "مراجعة شاملة للوحدة الرابعة: مفردات الإعلان، نص The World of Plastic، المبني للمجهول، والمقارنة.",
+   "quiz": {
+    "title": "نموذج مراجعة 4 — الوحدة الرابعة",
+    "questions": [
+     {
+      "type": "mcq",
+      "text": "The passive is formed by a form of \"be\" + ___.",
+      "options": [
+       "the base verb",
+       "the -ing form",
+       "the past participle",
+       "the past simple"
+      ],
+      "answer": 2,
+      "explanation": "المبني للمجهول = فعل to be في الزمن المناسب + التصريف الثالث للفعل الأساسي.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "The Henk suitcase ___ by a group of Dutch engineers.",
+      "options": [
+       "developed",
+       "was developed",
+       "has develop",
+       "was develop"
+      ],
+      "answer": 1,
+      "explanation": "مبني للمجهول في الماضي: was + التصريف الثالث developed.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "The hydrogen car is ___ car of all.",
+      "options": [
+       "the cleanest",
+       "cleaner",
+       "the cleaner",
+       "cleanest"
+      ],
+      "answer": 0,
+      "explanation": "المقارنة بين أكثر من اثنين تحتاج صيغة التفضيل مع the: the cleanest.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "Frank McNamara handed the waiter a small cardboard card called ___.",
+      "options": [
+       "Visa",
+       "MasterCard",
+       "American Express",
+       "the Diner's Club Card"
+      ],
+      "answer": 3,
+      "explanation": "البطاقة الأولى كانت Diner's Club Card في حادثة تُعرف بـ the First Supper.",
+      "points": 1
+     },
+     {
+      "type": "mcq",
+      "text": "Which verb is NOT used with \"like\" + noun to describe similarity?",
+      "options": [
+       "look",
+       "smell",
+       "sound",
+       "make"
+      ],
+      "answer": 3,
+      "explanation": "أفعال الحواس look, smell, sound, taste تُستخدم مع like + اسم، أما make فلا.",
+      "points": 1
+     },
+     {
+      "type": "truefalse",
+      "text": "We use the passive to emphasize what was done instead of who did it.",
+      "answer": true,
+      "explanation": "هذه وظيفة المبني للمجهول الأساسية، ويُذكر الفاعل بعد by عند الحاجة.",
+      "points": 1
+     },
+     {
+      "type": "truefalse",
+      "text": "The fold-up bike is more bulky than an ordinary bike.",
+      "answer": false,
+      "explanation": "النص يقول إنها أصغر وأقل ضخامة: not as bulky as a regular bike.",
+      "points": 1
+     },
+     {
+      "type": "truefalse",
+      "text": "Visa and MasterCard are examples of international credit cards.",
+      "answer": true,
+      "explanation": "النص يذكرهما مع American Express ضمن البطاقات الائتمانية العالمية الشهيرة.",
+      "points": 1
+     },
+     {
+      "type": "short",
+      "text": "Change to the passive: A company in Japan makes the car.",
+      "answer": "The car is made by a company in Japan.|The car is made by a company in Japan|The car is made in Japan by a company.",
+      "explanation": "المفعول به يصبح المبتدأ، والفعل is + made، ثم الفاعل بعد by.",
+      "points": 1
+     },
+     {
+      "type": "short",
+      "text": "What does \"status symbol\" mean?",
+      "answer": "a sign of high social standing|sign of high social standing|a sign of status",
+      "explanation": "status symbol شيء يدلّ على مكانة اجتماعية عالية، وكانت بطاقة Diner's Club كذلك.",
+      "points": 1
+     }
+    ]
+   },
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "The passive is formed by a form of \"be\" + ___.",
+     "options": [
+      "the base verb",
+      "the -ing form",
+      "the past participle",
+      "the past simple"
+     ],
+     "answer": 2,
+     "explanation": "المبني للمجهول = فعل to be في الزمن المناسب + التصريف الثالث للفعل الأساسي.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The Henk suitcase ___ by a group of Dutch engineers.",
+     "options": [
+      "developed",
+      "was developed",
+      "has develop",
+      "was develop"
+     ],
+     "answer": 1,
+     "explanation": "مبني للمجهول في الماضي: was + التصريف الثالث developed.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The hydrogen car is ___ car of all.",
+     "options": [
+      "the cleanest",
+      "cleaner",
+      "the cleaner",
+      "cleanest"
+     ],
+     "answer": 0,
+     "explanation": "المقارنة بين أكثر من اثنين تحتاج صيغة التفضيل مع the: the cleanest.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Frank McNamara handed the waiter a small cardboard card called ___.",
+     "options": [
+      "Visa",
+      "MasterCard",
+      "American Express",
+      "the Diner's Club Card"
+     ],
+     "answer": 3,
+     "explanation": "البطاقة الأولى كانت Diner's Club Card في حادثة تُعرف بـ the First Supper.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which verb is NOT used with \"like\" + noun to describe similarity?",
+     "options": [
+      "look",
+      "smell",
+      "sound",
+      "make"
+     ],
+     "answer": 3,
+     "explanation": "أفعال الحواس look, smell, sound, taste تُستخدم مع like + اسم، أما make فلا.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use the passive to emphasize what was done instead of who did it.",
+     "answer": true,
+     "explanation": "هذه وظيفة المبني للمجهول الأساسية، ويُذكر الفاعل بعد by عند الحاجة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The fold-up bike is more bulky than an ordinary bike.",
+     "answer": false,
+     "explanation": "النص يقول إنها أصغر وأقل ضخامة: not as bulky as a regular bike.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Visa and MasterCard are examples of international credit cards.",
+     "answer": true,
+     "explanation": "النص يذكرهما مع American Express ضمن البطاقات الائتمانية العالمية الشهيرة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Change to the passive: A company in Japan makes the car.",
+     "answer": "The car is made by a company in Japan.|The car is made by a company in Japan|The car is made in Japan by a company.",
+     "explanation": "المفعول به يصبح المبتدأ، والفعل is + made، ثم الفاعل بعد by.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What does \"status symbol\" mean?",
+     "answer": "a sign of high social standing|sign of high social standing|a sign of status",
+     "explanation": "status symbol شيء يدلّ على مكانة اجتماعية عالية، وكانت بطاقة Diner's Club كذلك.",
+     "points": 1
+    }
+   ],
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20
+  },
+  {
+   "title": "نموذج مراجعة 5 — اللغة الإنجليزية 1-1 (الوحدة الخامسة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "The woman cut herself while she was trying to open a can with ________.",
+     "options": [
+      "a knife",
+      "a helmet",
+      "a seat belt",
+      "a map"
+     ],
+     "answer": 0,
+     "explanation": "النص يقول: I tried to open the can with a knife.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which is NOT one of the common causes of car crashes in the reading?",
+     "options": [
+      "Speeding",
+      "Bad weather",
+      "Driver fatigue",
+      "Air conditioning"
+     ],
+     "answer": 3,
+     "explanation": "الأسباب المذكورة: التشتّت، الإرهاق، السرعة، القيادة العدوانية، سوء الأحوال الجوية.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "My grandfather slipped on a rug and hurt ________.",
+     "options": [
+      "himself",
+      "herself",
+      "itself",
+      "themselves"
+     ],
+     "answer": 0,
+     "explanation": "my grandfather مذكّر مفرد، فنستخدم himself.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A: I burned myself on the stove. B: ________.",
+     "options": [
+      "So did I",
+      "Neither did I",
+      "So do I",
+      "Neither have I"
+     ],
+     "answer": 0,
+     "explanation": "نوافق على جملة مثبتة في الماضي بـ So + did + الفاعل.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "He drove ________ because the road was icy.",
+     "options": [
+      "careful",
+      "carefully",
+      "carefuly",
+      "carefulness"
+     ],
+     "answer": 1,
+     "explanation": "ظرف الحال من careful هو carefully (الصفة تنتهي بـ l فنضاعفها قبل -ly).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "So... shows agreement with a negative statement.",
+     "answer": false,
+     "explanation": "So توافق على المثبت، وNeither توافق على المنفي.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "You should turn left at the corner, and you must not park on the sidewalk.",
+     "answer": true,
+     "explanation": "should للنصيحة وmust not للنهي عن مخالفة قاعدة مرورية.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The driver of the car and his friend were injured because they weren't wearing seat belts.",
+     "answer": false,
+     "explanation": "القراءة تقول إنّهما لم يصابا لأنّهما كانا يربطان حزام الأمان.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the correct form: I didn't want to wake up late, ________ I used two alarm clocks.",
+     "answer": "so|So",
+     "explanation": "الجملة الثانية نتيجة، فنستخدم so التي تدلّ على النتيجة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What is the adverb form of the adjective \"good\"?",
+     "answer": "well|well.",
+     "explanation": "ظرف الحال من good هو well: He's a good player. He plays well.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 6 — اللغة الإنجليزية 1-1 (الوحدة السادسة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "I know I should exercise, but I keep ________ it off.",
+     "options": [
+      "put",
+      "putting",
+      "to put",
+      "puts"
+     ],
+     "answer": 1,
+     "explanation": "بعد keep يأتي الفعل بـ -ing: keep putting it off.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which modal is the strongest piece of advice?",
+     "options": [
+      "could",
+      "might",
+      "had better",
+      "should"
+     ],
+     "answer": 2,
+     "explanation": "had better أقوى من should وought to، وmight وcould أضعف.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "How ________ water do you drink every day?",
+     "options": [
+      "many",
+      "much",
+      "lot of",
+      "few"
+     ],
+     "answer": 1,
+     "explanation": "water اسم غير معدود، فنستخدم How much.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The committee ________ my proposal, so I was disappointed.",
+     "options": [
+      "turned down",
+      "took up",
+      "put off",
+      "got along with"
+     ],
+     "answer": 0,
+     "explanation": "turn down = يرفض؛ رفض اللجنة اقتراحي جعلني محبطًا.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I eat ________ fruit every day.",
+     "options": [
+      "a few",
+      "a lot of",
+      "many",
+      "few"
+     ],
+     "answer": 1,
+     "explanation": "a lot of تصحّ مع غير المعدود، أما a few وmany فللجمع المعدود.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "You ought to see a doctor. is a piece of advice.",
+     "answer": true,
+     "explanation": "ought to من أفعال النصيحة، وهي أقوى من should.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Nouns cannot go between the verb and the particle.",
+     "answer": false,
+     "explanation": "الاسم يصحّ في الموضعين: throw the sneakers away / throw away the sneakers، أمّا الضمير فيجب أن يأتي بينهما.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Anorexia is usually caused by emotional problems, stress, or pressure.",
+     "answer": true,
+     "explanation": "النص يذكر أن anorexia اضطراب غذائي يسبّبه القلق أو الضغط أو المشكلات العاطفية.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What do you call the two-word verb that means \"postpone\"?",
+     "answer": "put off|to put off",
+     "explanation": "put off = يؤجّل: They put off the meeting until next week.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Replace \"refuse\" with a two-word verb: I'm going to have to ________ your offer.",
+     "answer": "turn down|turn it down",
+     "explanation": "turn down = يرفض.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 7 — اللغة الإنجليزية 1-1 (الوحدة السابعة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "Mr. Saleh says that his company is currently looking for ______.",
+     "options": [
+      "new employees only",
+      "new suppliers, such as ones in the USA",
+      "a new office in Asia",
+      "cheaper shipping companies"
+     ],
+     "answer": 1,
+     "explanation": "يقول السيد صالح إن معظم أحذيتهم تُستورد من آسيا، لكنهم يبحثون حاليًا عن مورّدين جدد مثل مورّدين في الولايات المتحدة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I'm looking forward to ______ you next week.",
+     "options": [
+      "meet",
+      "met",
+      "have met",
+      "meeting"
+     ],
+     "answer": 3,
+     "explanation": "بعد look forward to يأتي حرف الجر to ثم gerund: meeting.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "As soon as and when are followed by future forms of verbs when they talk about the future.",
+     "answer": false,
+     "explanation": "بعد as soon as و when نستخدم المضارع البسيط لا المستقبل: I'll call you when I arrive.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "______ being sick, he went to school.",
+     "options": [
+      "Although",
+      "Even though",
+      "In spite of",
+      "However"
+     ],
+     "answer": 2,
+     "explanation": "بعد in spite of يأتي اسم أو gerund، و being sick هنا gerund.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What was the text of the first email message sent by Ray Tomlinson?",
+     "answer": "QWERTYUIOP|qwertyuiop|the top row of keys",
+     "explanation": "كانت رسالة تجريبية بلا معنى: QWERTYUIOP، وهي أول صف مفاتيح في لوحة المفاتيح الإنجليزية.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "People ______ communicate by telegraph in the past.",
+     "options": [
+      "used to",
+      "use to",
+      "are used to",
+      "would to"
+     ],
+     "answer": 0,
+     "explanation": "used to + الفعل المصدر للتعبير عن حالة أو عادة ماضية انتهت.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We can use would for past states, not only for past habits.",
+     "answer": false,
+     "explanation": "would تُستخدم للعادات الماضية فقط، ولا تُستخدم مع الحالات: لا نقول People would have powerful voices.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "There ______ lots of unanswered emails in my inbox.",
+     "options": [
+      "is",
+      "are",
+      "was",
+      "has"
+     ],
+     "answer": 1,
+     "explanation": "lots of emails اسم جمع، لذا نستخدم there are.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "What is the correct plural of city?",
+     "options": [
+      "citys",
+      "cityes",
+      "cities",
+      "city's"
+     ],
+     "answer": 2,
+     "explanation": "الأسماء المنتهية بـ y قبلها حرف ساكن نحوّل الـ y إلى ies: city ← cities.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "How did native people in the Americas transmit messages long distances?",
+     "answer": "smoke signals|smoke from fires|with smoke signals|smoke",
+     "explanation": "استخدم الأمريكيون الأصليون دخان النيران لإرسال الرسائل، وطوّروا شيفرة لمعاني تراكيب الدخان.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 8 — اللغة الإنجليزية 1-1 (الوحدة الثامنة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "If I had extra money, I ______ take a vacation to Hawaii.",
+     "options": [
+      "will",
+      "would have",
+      "might",
+      "am"
+     ],
+     "answer": 2,
+     "explanation": "تُستخدم might بدل would للتعبير عن الاحتمال في الجملة الشرطية: might take.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use the simple present in the if-clause when we talk about imaginary situations in the present.",
+     "answer": false,
+     "explanation": "في المواقف الافتراضية في الحاضر نستخدم الماضي البسيط في جملة if: If I found a million dollars...",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I wish I ______ to the mall with you.",
+     "options": [
+      "can go",
+      "could go",
+      "am going",
+      "will go"
+     ],
+     "answer": 1,
+     "explanation": "بعد wish للتعبير عن القدرة في الحاضر نستخدم could + المصدر: I wish I could go.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Is there ______ advice you can give me?",
+     "options": [
+      "any",
+      "some",
+      "a",
+      "many"
+     ],
+     "answer": 0,
+     "explanation": "نستخدم any في السؤال مع الأسماء غير المعدودة مثل advice، ولا تأتي a معه لأنه غير معدود.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What is the plural form of the noun wish?",
+     "answer": "wishes|wishes.",
+     "explanation": "الأسماء المنتهية بـ sh نضيف لها es في الجمع: wish ← wishes.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Count nouns have both singular and plural forms.",
+     "answer": true,
+     "explanation": "الأسماء المعدودة مثل coin و wish لها صيغة مفرد وصيغة جمع: a coin, two coins.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "There is ______ crime in this neighborhood.",
+     "options": [
+      "any",
+      "some",
+      "a",
+      "no"
+     ],
+     "answer": 3,
+     "explanation": "no + اسم في جملة إثبات تعطي معنى النفي: There is no crime = There isn't any crime.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If we ______ more time, we could play another game of tennis.",
+     "options": [
+      "have",
+      "had",
+      "has",
+      "will have"
+     ],
+     "answer": 1,
+     "explanation": "جملة if في موقف افتراضي في الحاضر تأخذ الماضي البسيط: If we had more time.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Excuse me, how much is this sweater? - ______",
+     "options": [
+      "I'd like to try on a medium.",
+      "It's 350, sir.",
+      "They are made from wool.",
+      "We have a 15% discount on those."
+     ],
+     "answer": 1,
+     "explanation": "سؤال how much is... عن السعر، والجواب المناسب: It's 350, sir.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which word do we use with plural and noncount nouns in questions: some or any?",
+     "answer": "any|any.",
+     "explanation": "نستخدم any في الأسئلة والنفي، و some في جمل الإثبات.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 9 — اللغة الإنجليزية 1-1 (الوحدة التاسعة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "What is wrong with the jacket in the clothing complaint?",
+     "options": [
+      "The buttons are missing.",
+      "It is faded.",
+      "The sleeve is torn.",
+      "It is too small."
+     ],
+     "answer": 2,
+     "explanation": "الصورة تقول: \"This sleeve is torn.\" أي أن الكم ممزق.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The walls are filthy. They need to be ___.",
+     "options": [
+      "repainted",
+      "sewn",
+      "repaired",
+      "sharpened"
+     ],
+     "answer": 0,
+     "explanation": "الصيغة need to be + past participle: \"They need to be repainted.\"",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "We ___ the apartment redecorated before we moved in.",
+     "options": [
+      "did",
+      "made",
+      "have",
+      "had"
+     ],
+     "answer": 3,
+     "explanation": "نستخدم have/get + past participle: \"We had the apartment redecorated\" أي أن غيرنا أعاد تزيينها.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The past participle of \"tear\" is \"torn\".",
+     "answer": true,
+     "explanation": "التصريف: tear - tore - torn، ومنه \"the torn sleeve\" و \"the shirt was torn\".",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A: Have you done the dishes yet? B: Yes, I've ___ done them.",
+     "options": [
+      "yet",
+      "already",
+      "still",
+      "never"
+     ],
+     "answer": 1,
+     "explanation": "already توضع في الإثبات بين have وpast participle: \"I've already done them\".",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "My sister can't stand ___ my toothpaste.",
+     "options": [
+      "use",
+      "to use",
+      "using",
+      "used"
+     ],
+     "answer": 2,
+     "explanation": "بعد can't stand يأتي الفعل بصيغة الـgerund: \"can't stand using\".",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The correct form of \"Put away your clothes\" with a pronoun is \"Put away them\".",
+     "answer": false,
+     "explanation": "الضمير يأتي بين الفعل والجزء: \"Put them away\".",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What do we call the official promise that a company will repair a product for free for a period?",
+     "answer": "warranty|a warranty|Warranty",
+     "explanation": "warranty = الضمان: \"Do you have a warranty? Yes, I have a three-year warranty.\"",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The car windscreen is cracked. Please can you fix ___?",
+     "options": [
+      "them",
+      "it",
+      "him",
+      "us"
+     ],
+     "answer": 1,
+     "explanation": "windscreen مفرد، والضمير المناسب للمفرد غير العاقل هو it.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Rewrite using an object pronoun: \"Clean up the mess.\"",
+     "answer": "Clean it up.|Clean it up|clean it up",
+     "explanation": "مع two-word verb يقع الضمير بين الفعل والجزء: \"Clean it up.\"",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 10 — اللغة الإنجليزية 1-1 (الوحدة العاشرة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "When we arrived at the park, a crowd ___ already gathered.",
+     "options": [
+      "has",
+      "had",
+      "have",
+      "was"
+     ],
+     "answer": 1,
+     "explanation": "الماضي التام had + past participle: \"a crowd had already gathered\".",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Look! The lights are flashing and there is a humming sound. It ___ be a communications satellite.",
+     "options": [
+      "can't",
+      "might not",
+      "must",
+      "needn't"
+     ],
+     "answer": 2,
+     "explanation": "must للتأكيد؛ المعطيات (أضواء وصوت) تجعلنا شبه متأكدين.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use \"must have been\" to say we are sure about something in the past.",
+     "answer": true,
+     "explanation": "الصيغة الماضية للاستنتاج المؤكد: \"It must have been a helicopter\".",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "That ___ be Mariam at the door. She is abroad with her parents.",
+     "options": [
+      "can't",
+      "must",
+      "may",
+      "might"
+     ],
+     "answer": 0,
+     "explanation": "can't تعني استحالة: مريم مسافرة، فمن المستحيل أن تكون على الباب.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "He arrived an hour late. He ___ have slept late.",
+     "options": [
+      "can't",
+      "needn't",
+      "mustn't",
+      "must"
+     ],
+     "answer": 3,
+     "explanation": "must have + p.p. للاستنتاج المؤكد في الماضي.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Ray and Judy Fausset saw the meteorite fall through their roof.",
+     "answer": false,
+     "explanation": "هم وجدوا الأثر عند عودتهم؛ الجيران سمعوا الصوت ورأى شخصان الكرة النارية.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete: If you don't leave now, you ___ (be) late.",
+     "answer": "will be|'ll be|will be late",
+     "explanation": "شرط حقيقي للمستقبل: if + simple present, will + base verb.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The neighbors said they heard a terrific noise, ___ no one reported it.",
+     "options": [
+      "so",
+      "yet",
+      "or",
+      "because"
+     ],
+     "answer": 1,
+     "explanation": "yet تربط جملتين مستقلتين وتفيد التناقض، وتسبقها فاصلة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "___ they arrived home, they discovered the damage.",
+     "options": [
+      "While",
+      "Until",
+      "When",
+      "Since"
+     ],
+     "answer": 2,
+     "explanation": "When تبدأ زمانية، وتوضع فاصلة بعدها لأنها جاءت قبل الجملة الرئيسة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which word from the unit means a rock from space that lands on Earth?",
+     "answer": "meteorite|a meteorite|Meteorite",
+     "explanation": "meteorite = النيزك، ومنها: \"A meteorite had crashed through their house.\"",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 11 — اللغة الإنجليزية 1-1 (الوحدة الحادية عشرة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "If the Sumerians hadn't invented the wheel, they ___ have moved heavy loads.",
+     "options": [
+      "couldn't",
+      "wouldn't",
+      "can't",
+      "won't"
+     ],
+     "answer": 0,
+     "explanation": "النص: If the Sumerians hadn't invented the wheel, they couldn't have moved heavy loads؛ نستخدم could have للنفي للحديث عن قدرة فائتة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Thomas Edison developed the first incandescent electric light bulb in:",
+     "options": [
+      "1903",
+      "1928",
+      "1879",
+      "1981"
+     ],
+     "answer": 2,
+     "explanation": "طوّر توماس إديسون أول مصباح كهربائي متوهج عام 1879.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Jan lent April some money, but April never paid her back. What should April have done?",
+     "options": [
+      "She should have paid Jan back.",
+      "She should have forgotten about the money.",
+      "She should have borrowed more money.",
+      "She must have paid Jan back."
+     ],
+     "answer": 0,
+     "explanation": "المطلوب التعبير عن الندم على واجب لم يُفعّل: should have + past participle ← She should have paid her back.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If I had known it was going to rain, I ___ taken an umbrella.",
+     "options": [
+      "will have",
+      "would",
+      "had",
+      "would have"
+     ],
+     "answer": 3,
+     "explanation": "الشرطية غير الحقيقية في الماضي: If + past perfect + would have + past participle.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Which sentence is grammatically correct?",
+     "options": [
+      "I should studied harder.",
+      "I should have study harder.",
+      "I should have studied harder.",
+      "I have should studied harder."
+     ],
+     "answer": 2,
+     "explanation": "التركيب الصحيح: should + have + past participle (studied).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In 'If I'd known the trip was going to take so long, I'd have taken another route', both 'I'd' mean 'I would'.",
+     "answer": false,
+     "explanation": "في الجملة الشرطية I'd الأولى تعني I had (past perfect)، والثانية في الجواب تعني I would.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The first commercial oil well drilled in North America was in Ontario, Canada, in 1858.",
+     "answer": true,
+     "explanation": "ورد في النص أن أول بئر نفط تجارية في أمريكا الشمالية حُفرت في Oil Springs، أونتاريو، كندا عام 1858.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The first PC was introduced by IBM in 1981.",
+     "answer": true,
+     "explanation": "قدّمت شركة IBM أول حاسوب شخصي (PC) عام 1981.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "What did Dr. Alexander Fleming discover in 1928?",
+     "answer": "penicillin|Penicillin",
+     "explanation": "اكتشف ألكسندر فلمنغ البنسلين عام 1928، وأنقذ به ملايين المصابين بالالتهابات.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "If we had won, we ___ be celebrating. (Complete with one word.)",
+     "answer": "would",
+     "explanation": "للحديث عن نتيجة في الحاضر لموقف ماضٍ لم يحدث: If + past perfect + would + be + -ing.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 12 — اللغة الإنجليزية 1-1 (الوحدة الثانية عشرة)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "'I will build a sports complex.' The candidate said he ___ build a sports complex.",
+     "options": [
+      "will",
+      "would",
+      "had",
+      "can"
+     ],
+     "answer": 1,
+     "explanation": "will في الكلام المباشر تتحول إلى would في الكلام المنقول.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The interviewer asked the professor if intelligent life ___ elsewhere in the universe.",
+     "options": [
+      "exists",
+      "does exist",
+      "existed",
+      "is existing"
+     ],
+     "answer": 2,
+     "explanation": "في الكلام المنقول يتراجع المضارع البسيط إلى الماضي البسيط: existed.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "In reported speech, the word 'now' changes to:",
+     "options": [
+      "at that time",
+      "the next day",
+      "the day before",
+      "that day"
+     ],
+     "answer": 0,
+     "explanation": "now ← at that time، أما that day فتعادل today، وthe next day تعادل tomorrow، وthe day before تعادل yesterday.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Choose the correct indirect question.",
+     "options": [
+      "Do you know where is the nearest bank?",
+      "Do you know where the nearest bank is?",
+      "Do you know where the nearest bank?",
+      "You know where is the nearest bank?"
+     ],
+     "answer": 1,
+     "explanation": "في الأسئلة غير المباشرة لا يحدث قلب بين الفاعل والفعل: Do you know where the nearest bank is?",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A: I don't like fast food. B: ___",
+     "options": [
+      "So do I.",
+      "I do too.",
+      "So don't I.",
+      "Neither do I."
+     ],
+     "answer": 3,
+     "explanation": "للتوافق مع جملة منفية نستخدم Neither + فعل مساعد + فاعل، أو I don't either.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "After the verb 'tell' we must mention the person we are speaking to, as in 'He told me that...'",
+     "answer": true,
+     "explanation": "بعد tell يجب ذكر المفعول غير المباشر (الشخص): He told me that he had studied English in the States.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In reported questions there is no inversion of the subject and the verb.",
+     "answer": true,
+     "explanation": "السؤال المنقول يأخذ ترتيب الجملة الخبرية (فاعل ثم فعل) دون قلب، مثل: He asked how old I was.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The reporter said that the powerful storm the night before had knocked down many trees.",
+     "answer": true,
+     "explanation": "النص الأصلي: The powerful storm last night knocked down many trees؛ وفي النقل صار last night ← the night before، وknocked ← had knocked.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Report: 'I can't come to the meeting.' He said he ___ come to the meeting.",
+     "answer": "couldn't|could not",
+     "explanation": "can't في الكلام المباشر تتحول إلى couldn't في الكلام المنقول.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the relative adverb: That's the school ___ I attended as a child.",
+     "answer": "where",
+     "explanation": "نستخدم where ظرفًا نسبيًا للمكان: That's the school where I attended as a child.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار النهائي — اللغة الإنجليزية 1-1 (الوحدات 1–12)",
+   "category": "final",
+   "passScore": 60,
+   "timeLimitMin": 90,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "In the sentence \"The Russians launched Sputnik 1 in 1957\", the word \"launched\" means ______.",
+     "options": [
+      "sent into space",
+      "set up or started",
+      "accepted as part of life",
+      "provided a place for an event"
+     ],
+     "answer": 0,
+     "explanation": "كلمة launch في هذا السياق تعني «يُطلق/يرسل إلى الفضاء»، كما في إطلاق القمر الصناعي Sputnik 1.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I ______ a job for three months, and I still haven't found one.",
+     "options": [
+      "have looked for",
+      "look",
+      "have been looking for",
+      "am looking for"
+     ],
+     "answer": 2,
+     "explanation": "المضارع التام المستمر (have been looking) يصف فعلًا بدأ في الماضي ولا يزال مستمرًا، بدليل «I still haven't found one».",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the correct form of the verb: At this time tomorrow, I ______ (relax) on the beach.",
+     "answer": "will be relaxing|'ll be relaxing|will be relaxing on the beach",
+     "explanation": "المستقبل المستمر (will + be + verb-ing) يعبّر عن فعل مستمر في وقت محدد في المستقبل: will be relaxing.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The first car ______ by Karl Benz in 1886.",
+     "options": [
+      "made",
+      "has made",
+      "was made",
+      "is made"
+     ],
+     "answer": 2,
+     "explanation": "المبني للمجهول في الماضي البسيط يتكوّن من was/were + التصريف الثالث: was made، لأن الفاعل (the car) لم يقم بالفعل.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Sarah cut ______ while she was peeling potatoes.",
+     "options": [
+      "himself",
+      "itself",
+      "yourself",
+      "herself"
+     ],
+     "answer": 3,
+     "explanation": "الضمير الانعكاسي يعود على الفاعل نفسه؛ الفاعل Sarah مؤنث مفرد فنستخدم herself.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The committee ______ my proposal, so I was very disappointed.",
+     "options": [
+      "turned down",
+      "took up",
+      "gave up",
+      "put off"
+     ],
+     "answer": 0,
+     "explanation": "الفعل المركّب turn down يعني «يرفض»، وهو المعنى المناسب مع الإحباط من رفض المقترح.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I'll tell you as soon as I ______ the results.",
+     "options": [
+      "will know",
+      "know",
+      "knew",
+      "am knowing"
+     ],
+     "answer": 1,
+     "explanation": "بعد روابط الزمن مثل as soon as و when نستخدم المضارع البسيط للدلالة على المستقبل، ولا نستخدم will.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "In conditional sentences about imaginary situations in the present, the if-clause uses the simple past.",
+     "answer": true,
+     "explanation": "الجمل الشرطية الافتراضية في الحاضر تستخدم الماضي البسيط في جملة if: If I found a million dollars, I would keep it.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "The jacket is stained. It needs to be ______ (dry-clean).",
+     "answer": "dry-cleaned|dry cleaned",
+     "explanation": "تركيب need to be + التصريف الثالث يعبّر عن شيء يحتاج إلى إصلاح أو تنظيف: needs to be dry-cleaned.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "When we arrived at the airport, our flight ______ already left.",
+     "options": [
+      "has",
+      "was",
+      "did",
+      "had"
+     ],
+     "answer": 3,
+     "explanation": "الماضي التام (had + past participle) يعبّر عن حدث وقع قبل حدث آخر في الماضي، وهنا المغادرة سبقت الوصول.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "\"If I had studied harder, I would have passed the exam\" means that the speaker did not study hard and did not pass the exam.",
+     "answer": true,
+     "explanation": "الشرط المستحيل في الماضي (if + past perfect + would have + past participle) يفيد أن الحدث لم يحدث: لم يدرس بجد فلم ينجح.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "He said, \"I have a brother and a sister.\" Complete the reported sentence: He said that he ______ a brother and a sister.",
+     "answer": "had|'d|had a",
+     "explanation": "في الكلام المنقول يتحوّل المضارع البسيط إلى الماضي البسيط: he had a brother and a sister.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The United States has launched many astronauts into space since 1969 and continues to do so.",
+     "answer": true,
+     "explanation": "هذه حقيقة وردت في نص الوحدة الأولى؛ المضارع التام مع since يدل على حدث بدأ في الماضي ويستمر حتى الآن.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which personal quality means \"the ability to change to suit new conditions\": adaptability or honesty?",
+     "answer": "adaptability|Adaptability",
+     "explanation": "adaptability تعني القدرة على التكيّف مع الظروف الجديدة، أما honesty فهي الصدق.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "He's good at taking pictures, and he's interested ______ becoming a photographer.",
+     "options": [
+      "at",
+      "for",
+      "on",
+      "in"
+     ],
+     "answer": 3,
+     "explanation": "الصفة interested تُتبع بحرف الجر in، وبعده الفعل بصيغة الـ gerund: interested in becoming.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The passive is formed by a form of the verb to be plus the past participle of the main verb.",
+     "answer": true,
+     "explanation": "المبني للمجهول يتكوّن من فعل مساعد من to be + التصريف الثالث للفعل الرئيسي: is made, was developed, has been used.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The conjunction \"because\" introduces a consequence or a result.",
+     "answer": false,
+     "explanation": "because يقدّم السبب (لماذا حدث الشيء)، أما الذي يقدّم النتيجة أو الأثر فهو so.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "You ______ take this medicine; the doctor said it is very important.",
+     "options": [
+      "would better",
+      "should better",
+      "have better",
+      "had better"
+     ],
+     "answer": 3,
+     "explanation": "had better تعبير قياسي للنصيحة القوية، يأتي بعده الفعل في المصدر بدون to: You had better take it.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The noise was ______ loud that we could hardly hear ourselves talk.",
+     "options": [
+      "such",
+      "very",
+      "so",
+      "too"
+     ],
+     "answer": 2,
+     "explanation": "تركيب so + صفة + (that) يعبّر عن نتيجة أو درجة: so loud that we could hardly hear ourselves talk.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with the correct form: I don't have much time. I wish I ______ more time.",
+     "answer": "had|had more time",
+     "explanation": "بعد wish للتعبير عن أمنية في الحاضر نستخدم الماضي البسيط: I wish I had more time.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The windowpane is broken. It needs ______.",
+     "options": [
+      "to be fixed",
+      "to fix",
+      "fixing",
+      "be fixed"
+     ],
+     "answer": 0,
+     "explanation": "تركيب need to be + التصريف الثالث يعني «يحتاج إلى أن يُصلَح»: It needs to be fixed.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with one word: The object was flying vertically and it was very loud, so it ______ have been a helicopter.",
+     "answer": "must|must have",
+     "explanation": "نستخدم must للتعبير عن استنتاج نتأكد منه: must have been a helicopter.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "I missed the important meeting. I ______ have checked my calendar.",
+     "options": [
+      "should",
+      "would",
+      "can",
+      "must"
+     ],
+     "answer": 0,
+     "explanation": "should have + التصريف الثالث يعبّر عن الندم على شيء لم يُفعل: كان ينبغي أن أتحقق من التقويم.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "He asked, \"Where were you last night?\" → He asked where I ______ the night before.",
+     "options": [
+      "have been",
+      "was",
+      "had been",
+      "am"
+     ],
+     "answer": 2,
+     "explanation": "في نقل السؤال يتحوّل الماضي البسيط إلى الماضي التام وتتغيّر last night إلى the night before: had been.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "Currently, the number of immigrants in our country ______.",
+     "options": [
+      "increase",
+      "is increasing",
+      "increases",
+      "increased"
+     ],
+     "answer": 1,
+     "explanation": "المضارع المستمر يعبّر عن وضع متغيّر يحدث الآن، وكلمة Currently تدل على ذلك: is increasing.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The present perfect simple is used for an action that is happening right now and will probably continue.",
+     "answer": false,
+     "explanation": "الذي يصف فعلًا يحدث الآن ويُحتمل أن يستمر هو المضارع التام المستمر، أما المضارع التام البسيط فيذكر عدد المرات أو المقدار المنجز.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "\"Will\" is used for a plan that is already made and decided.",
+     "answer": false,
+     "explanation": "الخطة المقرّرة مسبقًا تُعبّر عنها بـ be going to، أما will فتُستخدم للاحتمال أو القرار اللحظي (غالبًا مع maybe و probably).",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "The new compact car looks ______ a bug. (Complete with one word.)",
+     "answer": "like|looks like",
+     "explanation": "الأفعال look, smell, sound, taste تُتبع بـ like + اسم للتعبير عن التشابه: looks like a bug.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A: I'm not an aggressive driver.  B: ______.",
+     "options": [
+      "So am I",
+      "Neither do I",
+      "Neither am I",
+      "So do I"
+     ],
+     "answer": 2,
+     "explanation": "لإبداء الموافقة على جملة منفية نستخدم Neither + الفعل المساعد نفسه (am): Neither am I.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Which three-word verb means \"to accept a bad situation or a difficult person\"? (Write the verb with \"with\".)",
+     "answer": "put up with|to put up with",
+     "explanation": "put up with تعني «يتحمّل/يتقبّل» موقفًا سيئًا أو شخصًا صعبًا: My boss is difficult to put up with.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "______ the heavy traffic, I arrived on time.",
+     "options": [
+      "Although",
+      "Even though",
+      "As soon as",
+      "In spite of"
+     ],
+     "answer": 3,
+     "explanation": "لا تُتبع in spite of بفعل، بل باسم أو gerund: In spite of the heavy traffic. أما although و even though فتحتاجان إلى جملة فيها فعل.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "If I ______ a million dollars, I would keep it.",
+     "options": [
+      "will find",
+      "find",
+      "found",
+      "had found"
+     ],
+     "answer": 2,
+     "explanation": "في الشرط الافتراضي في الحاضر نستخدم الماضي البسيط في جملة if مع would في الجملة الرئيسية: If I found... I would keep.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "The vase was cracked. I threw away the ______ vase.",
+     "options": [
+      "crack",
+      "cracked",
+      "cracking",
+      "cracks"
+     ],
+     "answer": 1,
+     "explanation": "التصريف الثالث يعمل صفة تصف الاسم: the cracked vase (الإناء المتشقق).",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "We use \"can't\" or \"couldn't\" to say that we think something is impossible.",
+     "answer": true,
+     "explanation": "can't/couldn't تفيد الاستحالة أو الاستنتاج القاطع بعدم الصحة، بينما may و might و could تفيد الاحتمال.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "Complete with one word: If she had left work earlier, she ______ have avoided the traffic.",
+     "answer": "might|could",
+     "explanation": "مع if + past perfect نستخدم might have أو could have للتعبير عن احتمال أو فرصة ضائعة: might/could have avoided.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "In reported speech, the word \"now\" often changes to ______.",
+     "answer": "then|at that time|at that moment",
+     "explanation": "تتغيّر تغييرات الزمن في الكلام المنقول: now ← then / at that time.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "Digital forms of information are something of the past.",
+     "answer": false,
+     "explanation": "عكس الصحيح؛ الصيغ الرقمية للمعلومات هي جزء من الحاضر، وما مضى هو الوسائل القديمة كالأشرطة والأسلاك. العبارة وردت في أسئلة الفهم للوحدة الأولى والإجابة false.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "A person who makes animated films is called an ______.",
+     "options": [
+      "animator",
+      "sculptor",
+      "biologist",
+      "engineer"
+     ],
+     "answer": 0,
+     "explanation": "animator هو من يصنع أفلام الرسوم المتحركة (animation)، أما sculptor فنحّات.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "What are your vacation plans? I ______ spend a month in Abha.",
+     "options": [
+      "am going to",
+      "will",
+      "would",
+      "go"
+     ],
+     "answer": 0,
+     "explanation": "الخطة المُقرّرة مسبقًا تُعبّر عنها بـ be going to: I'm going to spend a month in Abha.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "The sentence \"A new factory has been opened by the company\" is a passive sentence in the present perfect.",
+     "answer": true,
+     "explanation": "has been + التصريف الثالث (opened) تركيب المبني للمجهول في المضارع التام، و by the company يذكر مُنفّذ الفعل.",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}

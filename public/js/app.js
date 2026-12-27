@@ -77,15 +77,47 @@ function renderChrome() {
 function inline(s) {
   return esc(s)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/`(.+?)`/g, '<code>$1</code>');
+    .replace(/`(.+?)`/g, '<code>$1</code>')
+    .replace(/(^|[\s(])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+}
+
+function renderTable(rows) {
+  // rows: مصفوفة أسطر جدول ماركداون تبدأ وتنتهي بـ |
+  const cells = (r) => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map((c) => c.trim());
+  const isSep = (r) => /^\s*\|?[\s:|-]+\|?\s*$/.test(r) && r.includes('-');
+  const body = rows.filter((r) => !isSep(r));
+  if (!body.length) return '';
+  const head = cells(body[0]);
+  const rest = body.slice(1);
+  return (
+    '<div class="table-wrap md-table"><table><thead><tr>' +
+    head.map((c) => `<th>${inline(c)}</th>`).join('') +
+    '</tr></thead><tbody>' +
+    rest.map((r) => '<tr>' + cells(r).map((c) => `<td>${inline(c)}</td>`).join('') + '</tr>').join('') +
+    '</tbody></table></div>'
+  );
 }
 
 function renderContent(text) {
   const lines = String(text || '').split(/\r?\n/);
   let html = '';
   let inList = false;
+  let tableBuf = [];
+  const flushTable = () => {
+    if (tableBuf.length) {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += renderTable(tableBuf);
+      tableBuf = [];
+    }
+  };
   for (const raw of lines) {
     const line = raw.trimEnd();
+    if (/^\s*\|.*\|\s*$/.test(line)) {
+      if (inList) { html += '</ul>'; inList = false; }
+      tableBuf.push(line);
+      continue;
+    }
+    flushTable();
     const li = line.match(/^\s*[-*]\s+(.*)$/);
     if (li) {
       if (!inList) { html += '<ul>'; inList = true; }
@@ -99,6 +131,7 @@ function renderContent(text) {
     else if (/^#\s+/.test(line)) html += `<h2>${inline(line.replace(/^#\s+/, ''))}</h2>`;
     else html += `<p>${inline(line)}</p>`;
   }
+  flushTable();
   if (inList) html += '</ul>';
   return html || '<p class="muted">لا يوجد نص لهذا الدرس بعد.</p>';
 }

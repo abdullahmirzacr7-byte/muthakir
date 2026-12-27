@@ -952,3 +952,9 @@ html[data-theme="dark"] .plan,
 html[data-theme="dark"] .pr-top { background: transparent; }
 html[data-theme="dark"] .pricing-page, html[data-theme="dark"] .pr-wrap { background: var(--bg); color: var(--ink); }
 html[data-theme="dark"] .field input::placeholder { color: #6f7f9c; }
+
+/* جداول داخل محتوى الدروس */
+.md-table { margin: 10px 0 16px; }
+.md-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.md-table th, .md-table td { white-space: normal; padding: 8px 10px; text-align: right; }
+.lesson-content em { font-style: italic; }
