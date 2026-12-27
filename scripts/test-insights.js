@@ -23,6 +23,10 @@ function client() {
 }
 
 (async () => {
+  // تنظيف: نطاق المساعد محصور في المنهج المتاح (فحص ثابت على نص التعليمات)
+  const assistant = require('../src/assistant');
+  check('SYSTEM_PROMPT: منع خارج المنهج', /يُمنع منعًا تامًا/.test(assistant.SYSTEM_PROMPT) && /خارج المنهج المتاح/.test(assistant.SYSTEM_PROMPT));
+  check('SYSTEM_PROMPT: لا شرح للموضوع الخارجي', /لا تشرح الموضوع الخارجي إطلاقًا/.test(assistant.SYSTEM_PROMPT));
   const admin = client();
   let r = await admin.call('POST', '/api/auth/login', { email: ADMIN_EMAIL, password: ADMIN_PASSWORD });
   check('admin login', r.status === 200);

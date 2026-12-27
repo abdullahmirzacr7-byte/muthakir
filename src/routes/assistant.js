@@ -32,6 +32,59 @@ function rateOk(userId) {
   return rec.count <= 25;
 }
 
+/* ---------- استرجاع الدروس ذات الصلة (لإبقاء الإجابة داخل محتوى المنصة) ---------- */
+
+const STOP = new Set([
+  'اشرح', 'لي', 'ما', 'هي', 'هو', 'عن', 'في', 'من', 'على', 'إلى', 'كيف', 'لماذا', 'ماذا', 'هل', 'أعطني', 'طريقة',
+  'مع', 'الإجابات', 'أسئلة', 'الدرس', 'هذا', 'هذه', 'بمثال', 'مثال', 'قواعد', 'وحدة', 'الفصل', 'الوحدة', 'درس',
+  'المنهج', 'سؤال', 'وضح', 'لخّص', 'ولّد', 'تدريبية', 'الكتاب', 'مادة', 'المادة', 'هذه', 'التي', 'الذي', 'أي', 'وسؤال',
+]);
+
+function keywords(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .map((w) => w.replace(/^(وال|بال|كال|فال|لل|ال)/, ''))
+    .filter((w) => w.length >= 3 && !STOP.has(w))
+    .slice(0, 6);
+}
+
+const escapeLike = (s) => String(s).replace(/[\\%_]/g, (m) => `\\${m}`);
+
+async function relevantLessons(db, text) {
+  const kws = keywords(text);
+  if (!kws.length) return '';
+  const scores = new Map();
+  for (const kw of kws) {
+    const like = `%${escapeLike(kw)}%`;
+    const rows = await db.all(
+      `SELECT l.id, l.title, l.content, u.title AS unit_title, s.name AS subject_name
+         FROM lessons l
+         JOIN units u ON u.id = l.unit_id AND u.is_published = TRUE
+         JOIN subjects s ON s.id = u.subject_id AND s.is_published = TRUE
+        WHERE l.is_published = TRUE
+          AND (LOWER(l.title) LIKE LOWER(?) ESCAPE '\\' OR LOWER(l.content) LIKE LOWER(?) ESCAPE '\\')
+        ORDER BY l.id ASC LIMIT 12`,
+      [like, like]
+    );
+    for (const r of rows) {
+      const cur = scores.get(r.id) || { row: r, score: 0 };
+      cur.score += String(r.title).toLowerCase().includes(kw) ? 2 : 1;
+      scores.set(r.id, cur);
+    }
+  }
+  const top = [...scores.values()].sort((a, b) => b.score - a.score).slice(0, 2);
+  if (!top.length) return '';
+  return (
+    'دروس منشورة في المنصة ذات صلة بسؤال الطالب (اعتمد عليها في شرحك والتزم بمحتواها؛ إن لم يكن للسؤال علاقة بها فتجاهلها):\n' +
+    top
+      .map((t) => `### ${t.row.subject_name} — ${t.row.unit_title} — ${t.row.title}\n${String(t.row.content || '').slice(0, 1100)}`)
+      .join('\n\n---\n') +
+    '\n\n'
+  );
+}
+
 router.post('/assistant/chat', needAuth, async (req, res) => {
   const cfg = await assistant.getConfig();
   if (!cfg.key || !cfg.enabled) {
@@ -89,6 +142,10 @@ router.post('/assistant/chat', needAuth, async (req, res) => {
       extraContext += 'أسئلة موجودة في بنك أسئلة هذا الدرس (استخدمها مرجعًا عند طلب أسئلة):\n' +
         qs.map((q, i) => `${i + 1}. ${String(q.text).slice(0, 200)}`).join('\n') + '\n';
     }
+  }
+  if (!lessonId) {
+    const rel = await relevantLessons(db, history[history.length - 1].content).catch(() => '');
+    if (rel) extraContext += rel;
   }
   extraContext += await assistant.platformContext(db);
 

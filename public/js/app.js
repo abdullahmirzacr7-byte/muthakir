@@ -791,7 +791,7 @@ async function viewAssistant(lessonId) {
     <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
     <section class="hero" style="text-align:right;margin-top:14px">
       <h1>🤖 المساعد الذكي</h1>
-      <p>${chatLessonId && chatLessonTitle ? `شرح ومساعدة في درس: <b>${esc(chatLessonTitle)}</b>` : 'اسأل عن أي درس أو مفهوم — يشرح لك ويولّد أسئلة تدريبية.'}</p>
+      <p>${chatLessonId && chatLessonTitle ? `شرح ومساعدة في درس: <b>${esc(chatLessonTitle)}</b>` : 'اسأل عن أي درس أو مفهوم من مواد المنهج المتاح في المنصة — يشرح لك ويولّد أسئلة تدريبية. لا يشرح مواضيع خارج المنهج.'}</p>
     </section>
     ${
       !st.enabled
@@ -799,13 +799,13 @@ async function viewAssistant(lessonId) {
         : `<div class="chat-box">
             <div id="chatMsgs" class="chat-msgs"></div>
             <div class="chat-input-row">
-              <input id="chatInput" type="text" placeholder="اكتب سؤالك…" autocomplete="off" />
+              <input id="chatInput" type="text" placeholder="اكتب سؤالك عن المنهج…" autocomplete="off" />
               <button id="chatSend" class="btn btn-primary btn-sm" type="button">إرسال</button>
             </div>
             <div class="chips" id="chatChips">
               ${(chatLessonId
                 ? ['اشرح لي هذا الدرس بأسلوب مبسط', 'ولّد لي 5 أسئلة تدريبية على الدرس مع الإجابات', 'لخّص الدرس في نقاط قصيرة']
-                : ['كيف أذاكر بفعالية قبل الاختبار؟', 'أعطني طريقة لحل المعادلات التربيعية', 'ولّد لي 3 أسئلة عن قانون نيوتن الأول']
+                : ['اشرح لي التبرير الاستقرائي بمثال', 'أعطني طريقة لحل المعادلات التربيعية', 'ولّد لي 3 أسئلة عن تركيب الذرة مع الإجابات']
               ).map((p) => `<button type="button" class="chip" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
             </div>
           </div>`
