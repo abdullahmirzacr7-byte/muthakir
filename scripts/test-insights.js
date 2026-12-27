@@ -32,6 +32,34 @@ function client() {
   const s = r.json || {};
   check('stats: subjects/lessons/questions/attempts', ['subjects', 'lessons', 'questions', 'attempts', 'avgPercent', 'activeThisWeek'].every((k) => typeof s[k] === 'number'), JSON.stringify(s).slice(0, 200));
 
+  // تجهيز مادة اختبار صغيرة إن كانت القاعدة فارغة (حتى يعمل الاختبار على قاعدة جديدة في CI)
+  let createdSubjectId = null;
+  {
+    const sl0 = await admin.call('GET', '/api/admin/content');
+    const hasContent = (sl0.json.subjects || []).some((x) => (x.units || []).some((u) => (u.lessons || []).length > 0));
+    if (!hasContent) {
+      r = await admin.call('POST', '/api/admin/subjects', { name: 'مادة اختبار الذكاء', stage: 'اختبار', icon: '🧪' });
+      createdSubjectId = r.json?.subject?.id;
+      r = await admin.call('POST', '/api/admin/units', { subjectId: createdSubjectId, title: 'وحدة تجريبية' });
+      const unitId = r.json?.unit?.id;
+      r = await admin.call('POST', '/api/admin/lessons', { unitId, title: 'درس تجريبي', content: 'محتوى تجريبي للاختبار الآلي.', isFree: true });
+      const lessonId = r.json?.lesson?.id;
+      r = await admin.call('POST', '/api/admin/quizzes', { title: 'اختبار تجريبي — الذكاء', subjectId: createdSubjectId, lessonId, description: 'اختبار قصير', passScore: 50, timeLimitMin: 10 });
+      const qzId = r.json?.quiz?.id;
+      await admin.call('POST', `/api/admin/quizzes/${qzId}/questions`, { type: 'mcq', text: 'أي رقم زوجي؟', options: ['3', '5', '7', '8'], answer: 3, explanation: '8 عدد زوجي.', points: 1 });
+      await admin.call('POST', `/api/admin/quizzes/${qzId}/questions`, { type: 'mcq', text: 'ما ناتج 2 + 3؟', options: ['4', '5', '6', '7'], answer: 1, explanation: '2 + 3 = 5.', points: 1 });
+      await admin.call('POST', `/api/admin/quizzes/${qzId}/questions`, { type: 'truefalse', text: 'الشمس نجم.', answer: true, explanation: 'الشمس نجم.', points: 1 });
+      await admin.call('POST', `/api/admin/quizzes/${qzId}/questions`, { type: 'short', text: 'ما عاصمة السعودية؟', answer: 'الرياض|رياض', explanation: 'الرياض.', points: 1 });
+      check('تهيئة مادة اختبار صغيرة', !!createdSubjectId && !!qzId);
+      // اختبار عام (شهري) لاختبار تصدير Exams
+      r = await admin.call('POST', '/api/admin/quizzes', { title: 'اختبار شهري تجريبي — الذكاء', subjectId: createdSubjectId, category: 'monthly', description: 'وصف', passScore: 50, timeLimitMin: 20 });
+      const exId = r.json?.quiz?.id;
+      await admin.call('POST', `/api/admin/quizzes/${exId}/questions`, { type: 'mcq', text: 'أي مما يلي كوكب؟', options: ['الأرض', 'الشمس', 'القمر', 'النجم'], answer: 0, explanation: 'الأرض كوكب.', points: 1 });
+      await admin.call('POST', `/api/admin/quizzes/${exId}/questions`, { type: 'truefalse', text: 'الماء يغلي عند 100 درجة.', answer: true, explanation: 'عند الضغط الجوي العادي.', points: 1 });
+      await admin.call('POST', `/api/admin/quizzes/${exId}/questions`, { type: 'short', text: 'اكتب رمز عنصر الذهب.', answer: 'Au|au', explanation: 'Au.', points: 1 });
+    }
+  }
+
   // طالب جديد
   const st = client();
   const email = `ins${Date.now()}@test.local`;
@@ -115,6 +143,12 @@ function client() {
   check('export: مادة غير موجودة → 404', r.status === 404);
   r = await st.call('GET', '/api/admin/content/export');
   check('export: طالب → 403', r.status === 403);
+
+  // تنظيف: حذف المادة التجريبية التي أنشأناها
+  if (createdSubjectId) {
+    r = await admin.call('DELETE', `/api/admin/subjects/${createdSubjectId}`);
+    check('تنظيف المادة التجريبية', r.status === 200);
+  }
 
   console.log(`\nالنتيجة: نجحت ${pass} — فشلت ${fail}`);
   process.exit(fail ? 1 : 0);
