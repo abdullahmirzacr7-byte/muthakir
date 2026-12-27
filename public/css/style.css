@@ -958,3 +958,133 @@ html[data-theme="dark"] .field input::placeholder { color: #6f7f9c; }
 .md-table table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .md-table th, .md-table td { white-space: normal; padding: 8px 10px; text-align: right; }
 .lesson-content em { font-style: italic; }
+
+/* =========================================================
+   عارض الدرس المرئي (lesson-content.js)
+   ========================================================= */
+.lesson-content { line-height: 1.85; }
+.lc { display: flex; flex-direction: column; gap: 16px; }
+
+/* خريطة الدرس */
+.lc-map { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px dashed #c7d2fe; border-radius: 16px; background: linear-gradient(180deg, #eef2ff, #f8faff); }
+.lc-map-t { font-weight: 800; font-size: .9rem; color: var(--brand-dark); }
+.lc-map-items { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.lc-map-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-weight: 700; font-size: .85rem; color: var(--ink); }
+.lc-map-chip .c-ic { font-size: .95rem; }
+.lc-map-arrow { color: #a5b4fc; font-weight: 800; }
+.lc-map-chip.k-warn { border-color: #fecaca; }
+.lc-map-chip.k-example { border-color: #fde68a; }
+.lc-map-chip.k-rule { border-color: #99f6e4; }
+
+/* بطاقات الأقسام */
+.lc-sec { border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; background: var(--card); }
+.lc-sec > .lc-h { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; line-height: 1.5; }
+.lc-ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: #eef2ff; font-size: .95rem; flex: none; }
+.lc-body > :last-child { margin-bottom: 0; }
+.lc-idea { border-color: #c7d2fe; background: linear-gradient(180deg, #f5f7ff, #fff); }
+.lc-idea .lc-ic { background: #e0e7ff; }
+.lc-rule { border-color: #bfe6e0; background: linear-gradient(180deg, #f0fdfa, #fff); }
+.lc-rule .lc-ic { background: #ccfbf1; }
+.lc-example { border-color: #fde68a; background: linear-gradient(180deg, #fffbeb, #fff); }
+.lc-example .lc-ic { background: #fef3c7; }
+.lc-warn { border-color: #fecaca; background: linear-gradient(180deg, #fef2f2, #fff); }
+.lc-warn .lc-ic { background: #fee2e2; }
+.lc-list .lc-ic { background: #ede9fe; }
+.lc-intro { display: flex; flex-direction: column; gap: 8px; }
+.lc-h, .lc-sub { padding: 0; }
+
+.lc-sub { margin: 14px 0 6px; font-size: 1rem; font-weight: 800; color: var(--ink); }
+.lc-p { margin: 0 0 10px; }
+.lc-ul { margin: 0 0 12px; padding-inline-start: 20px; }
+.lc-ul li { margin-bottom: 4px; }
+.lc-ol { margin: 0 0 12px; padding-inline-start: 22px; }
+.lc-ol li { margin-bottom: 6px; }
+
+/* صفوف خطوات المثال المحلول */
+.lc-step { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; counter-increment: lcs; }
+.lc-example .lc-body { counter-reset: lcs; }
+.lc-sn { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #f59e0b; color: #fff; font-weight: 800; font-size: .75rem; display: grid; place-items: center; margin-top: 4px; }
+.lc-sn::before { content: counter(lcs); }
+.lc-sb { flex: 1; min-width: 0; }
+.lc-sb > .lc-p, .lc-sb > .lc-formula { margin-bottom: 0; }
+
+/* بطاقات الأقسام القصيرة (أنواع/أقسام/خطوات…) */
+.lc-num { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); counter-reset: lcn; }
+.lc-num li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcff; counter-increment: lcn; }
+.lc-nn { flex: none; width: 24px; height: 24px; border-radius: 8px; background: #ede9fe; color: #5b21b6; font-weight: 800; font-size: .8rem; display: grid; place-items: center; margin-top: 2px; }
+.lc-nn::before { content: counter(lcn); }
+.lc-num b { display: block; color: var(--ink); font-size: .95rem; }
+.lc-num span { font-size: .92rem; color: var(--ink-soft); line-height: 1.7; }
+.lc-quote { margin: 0 0 12px; padding: 10px 14px; border-inline-start: 4px solid var(--brand); background: #f5f7ff; border-radius: 10px; color: var(--ink-soft); }
+.lc-pre { margin: 0 0 12px; padding: 12px 14px; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; direction: ltr; text-align: left; }
+
+/* بطاقات المصطلحات */
+.lc-terms { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.lc-term { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; }
+.lc-term b { color: var(--brand-dark); font-size: .95rem; }
+.lc-term span { color: var(--ink-soft); font-size: .92rem; line-height: 1.75; }
+
+/* سطر معادلة/نتيجة */
+.lc-formula { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; padding: 8px 12px; border-radius: 12px; background: #fff; border: 1px solid #fde68a; border-inline-start: 4px solid #f59e0b; font-weight: 700; direction: ltr; text-align: left; font-size: 1rem; }
+.lc-formula .f-eq { color: var(--muted); }
+.lc-formula .f-res { background: #dcfce7; color: #166534; border-radius: 8px; padding: 1px 8px; font-weight: 800; }
+
+/* الصور */
+.lc-fig { margin: 0 0 12px; text-align: center; }
+.lc-fig img { max-width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
+.lc-fig figcaption { margin-top: 6px; font-size: .85rem; color: var(--muted); }
+
+/* المخططات */
+.lc-diagram { margin: 4px 0 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fbfcff; }
+.dg-title { display: block; font-weight: 800; margin-bottom: 10px; font-size: .98rem; }
+.dg-note { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+.dg-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.dg-node { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 8px; border-radius: 999px; background: #eef2ff; border: 1px solid #c7d2fe; font-weight: 700; font-size: .92rem; }
+.dg-n { width: 20px; height: 20px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: .7rem; flex: none; }
+.dg-arrow { color: #a5b4fc; font-weight: 900; font-size: 1.1rem; }
+.dg-loop { flex-basis: 100%; margin-top: 6px; font-size: .83rem; font-weight: 700; color: var(--teal); }
+.dg-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: dgs; }
+.dg-steps li { display: flex; gap: 10px; align-items: flex-start; counter-increment: dgs; }
+.dg-steps .dg-sn { flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+.dg-steps .dg-sn::before { content: counter(dgs); }
+.dg-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dg-col { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: #fff; }
+.dg-col h5 { margin: 0 0 6px; font-size: .95rem; }
+.dg-col ul { margin: 0; padding-inline-start: 18px; font-size: .9rem; }
+.dg-timeline { list-style: none; margin: 0; padding: 0 0 0 0; display: flex; flex-direction: column; }
+.dg-timeline li { position: relative; display: flex; gap: 10px; padding: 0 0 12px; border-inline-start: 2px solid #c7d2fe; margin-inline-start: 6px; padding-inline-start: 14px; }
+.dg-timeline li::before { content: ''; position: absolute; inset-inline-start: -6px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+.dg-time { flex: none; font-weight: 800; color: var(--brand-dark); font-size: .85rem; min-width: 70px; }
+.dg-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.dg-card { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font-size: .9rem; }
+.dg-card b { font-size: .95rem; }
+.dg-card .dg-ci { font-size: 1.3rem; }
+.lc-svg { display: flex; flex-direction: column; align-items: center; }
+.lc-svg svg { max-width: 100%; height: auto; }
+
+@media (max-width: 640px) {
+  .dg-compare { grid-template-columns: 1fr; }
+  .lc-sec { padding: 12px; }
+  .lc-formula { font-size: .93rem; }
+}
+
+/* الوضع الليلي — العارض المرئي */
+html[data-theme="dark"] .lc-map { background: #141c33; border-color: #2d3a75; }
+html[data-theme="dark"] .lc-map-chip { background: #111a2e; }
+html[data-theme="dark"] .lc-idea { background: linear-gradient(180deg, #131a35, #111a2e); border-color: #2d3a75; }
+html[data-theme="dark"] .lc-idea .lc-ic { background: #1c2450; }
+html[data-theme="dark"] .lc-rule { background: linear-gradient(180deg, #0c2424, #111a2e); border-color: #134e4a; }
+html[data-theme="dark"] .lc-rule .lc-ic { background: #0f2e2c; }
+html[data-theme="dark"] .lc-example { background: linear-gradient(180deg, #241c0a, #111a2e); border-color: #6b4a10; }
+html[data-theme="dark"] .lc-example .lc-ic { background: #3a2c08; }
+html[data-theme="dark"] .lc-warn { background: linear-gradient(180deg, #2b1115, #111a2e); border-color: #5b1a1f; }
+html[data-theme="dark"] .lc-warn .lc-ic { background: #3b1418; }
+html[data-theme="dark"] .lc-term { background: #0f1a2e; }
+html[data-theme="dark"] .lc-formula { background: #0f1a2e; border-color: #6b4a10; }
+html[data-theme="dark"] .lc-formula .f-res { background: #0b3a2a; color: #6ee7b7; }
+html[data-theme="dark"] .lc-diagram { background: #0f1a2e; }
+html[data-theme="dark"] .dg-node { background: #1c2450; border-color: #2d3a75; }
+html[data-theme="dark"] .dg-col,
+html[data-theme="dark"] .dg-card { background: #111a2e; }
+html[data-theme="dark"] .lc-quote { background: #141c33; }
+

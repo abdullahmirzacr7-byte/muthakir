@@ -98,7 +98,11 @@ function renderTable(rows) {
   );
 }
 
-function renderContent(text) {
+function renderContent(text, opts) {
+  if (typeof LessonContent !== 'undefined' && LessonContent && typeof LessonContent.render === 'function') {
+    return LessonContent.render(text, opts || {});
+  }
+  // احتياطي بسيط إن لم يُحمَّل العارض المرئي
   const lines = String(text || '').split(/\r?\n/);
   let html = '';
   let inList = false;
@@ -430,7 +434,7 @@ async function viewLesson(id) {
         </div>
       </div>
       ${videoBlock(l.videoUrl)}
-      <div class="lesson-content">${renderContent(l.content)}</div>
+      <div class="lesson-content">${renderContent(l.content, { title: l.title })}</div>
     </article>
 
     ${
