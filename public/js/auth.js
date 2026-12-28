@@ -44,7 +44,7 @@ function setTab(name) {
   tabSignup.setAttribute('aria-selected', String(!isLogin));
   loginForm.classList.toggle('hidden', !isLogin);
   signupForm.classList.toggle('hidden', isLogin);
-  headTitle.textContent = isLogin ? 'مرحبًا بعودتك 👋' : 'أنشئ حسابك المجاني';
+  headTitle.textContent = isLogin ? 'مرحبًا بعودتك' : 'أنشئ حسابك المجاني';
   headSub.textContent = isLogin
     ? 'سجّل دخولك لمتابعة مراجعتك.'
     : 'خطوة واحدة وتصبح جاهزًا للمراجعة.';

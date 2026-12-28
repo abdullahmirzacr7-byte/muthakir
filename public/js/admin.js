@@ -513,7 +513,7 @@ function subjectFormHtml(s = {}) {
         <input type="text" name="name" id="sfName" value="${esc(s.name || '')}" required placeholder="مثال: لغتي" />
       </div>
       <div><label>الأيقونة (إيموجي)</label><input type="text" name="icon" value="${esc(s.icon || '📘')}" /></div>
-      <div><label>اللون</label><input type="text" name="color" value="${esc(s.color || '#4f46e5')}" placeholder="#4f46e5" /></div>
+      <div><label>اللون</label><input type="text" name="color" value="${esc(s.color || '#0e6b50')}" placeholder="#0e6b50" /></div>
       <div class="full"><label>الوصف</label><input type="text" name="description" value="${esc(s.description || '')}" /></div>
       <div class="full check"><input type="checkbox" name="isPublished" ${s.isPublished === false ? '' : 'checked'} /> <span>منشورة (تظهر للطلاب)</span></div>
       <div class="full alert error hidden" id="formErr"></div>

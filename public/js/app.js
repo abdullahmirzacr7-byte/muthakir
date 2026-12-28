@@ -25,7 +25,7 @@ const icon = (name, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use
 const fmtDate = (iso) => {
   if (!iso) return '—';
   try {
-    return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
+    return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }).format(new Date(iso));
   } catch {
     return String(iso).slice(0, 10);
   }
@@ -33,7 +33,7 @@ const fmtDate = (iso) => {
 
 const fmtDay = (d) => {
   try {
-    return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+    return new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
   } catch {
     return '';
   }
@@ -347,7 +347,7 @@ async function viewHome() {
     ${bannerHtml(overview.status)}
 
     <div class="stats">
-      <div class="stat primary">
+      <div class="stat${stats.done > 0 ? ' primary' : ''}">
         <div class="n" data-count="${stats.done}">0</div>
         <div class="l">دروس أكملتها من ${stats.lessons}</div>
         <div class="spark"><i data-w="${donePct}"></i></div>
@@ -439,7 +439,7 @@ async function viewSubject(id) {
         ? `<div class="subject-progress">
             <span class="sp-label">تقدّمك في المادة</span>
             <span class="bar"><i data-w="${pct}" style="--c:${esc(s.color || '#0e6b50')};background:var(--c)"></i></span>
-            <span class="sp-num">${done} / ${total} درس · ${num(pct + '%')}</span>
+            <span class="sp-num">${num(done)} من ${num(total)} درس · ${num(pct + '%')}</span>
           </div>`
         : ''
     }
@@ -462,10 +462,16 @@ async function viewSubject(id) {
               <a class="lesson-row ${l.done ? 'done' : ''} ${l.locked ? 'locked' : ''}" href="${l.locked ? '#' : '#/lesson/' + l.id}"
                  ${l.locked ? 'data-locked="1" aria-disabled="true"' : ''}>
                 <span class="lesson-num">${i + 1}</span>
-                <span class="lesson-main"><span class="lesson-title">${esc(l.title)}</span></span>
-                <span class="lesson-tags">
-                  ${l.isFree ? '<span class="badge free">مجاني</span>' : ''}
-                  ${l.hasVideo ? '<span class="badge soon">فيديو</span>' : ''}
+                <span class="lesson-main">
+                  <span class="lesson-title">${esc(l.title)}</span>
+                  ${
+                    l.isFree || l.hasVideo
+                      ? `<span class="lesson-tags">
+                          ${l.isFree ? '<span class="badge free">مجاني</span>' : ''}
+                          ${l.hasVideo ? '<span class="badge soon">فيديو</span>' : ''}
+                        </span>`
+                      : ''
+                  }
                 </span>
                 <span class="lesson-state">${l.locked ? icon('lock') : l.done ? icon('check') : icon('arrow')}</span>
               </a>`
@@ -481,7 +487,7 @@ async function viewSubject(id) {
 }
 
 function completeBtn(l, small) {
-  return `<button class="btn ${small ? 'btn-ghost btn-sm' : l.done ? 'btn-ghost' : 'btn-primary'}" data-action="complete" data-id="${l.id}" data-done="${l.done ? '1' : ''}">
+  return `<button class="btn ${small ? (l.done ? 'btn-ghost btn-sm' : 'btn-soft btn-sm') : l.done ? 'btn-ghost' : 'btn-primary'}" data-action="complete" data-id="${l.id}" data-done="${l.done ? '1' : ''}">
     ${l.done ? (small ? 'إلغاء الإكمال' : 'إلغاء علامة الإكمال') : (small ? 'أتممت الدرس' : 'أتممت الدرس ✓')}
   </button>`;
 }
@@ -725,10 +731,13 @@ async function viewQuiz(id) {
     .map((qq, i) => {
       let body = '';
       if (qq.type === 'mcq' || qq.type === 'truefalse') {
+        const KEYS = ['أ', 'ب', 'ج', 'د', 'هـ', 'و'];
         body = `<div class="q-opts">${qq.options
           .map(
             (o, oi) =>
-              `<label class="q-opt"><input type="radio" name="q${qq.id}" value="${oi}" data-qid="${qq.id}" /><span>${esc(o)}</span></label>`
+              `<label class="q-opt"><input type="radio" name="q${qq.id}" value="${oi}" data-qid="${qq.id}" />${
+                qq.type === 'mcq' ? `<span class="opt-key" aria-hidden="true">${KEYS[oi] || oi + 1}</span>` : ''
+              }<span>${esc(o)}</span></label>`
           )
           .join('')}</div>`;
       } else {
@@ -966,7 +975,7 @@ function renderChat() {
   if (!box) return;
   box.innerHTML = chatHistory.length
     ? chatHistory.map(chatBubble).join('')
-    : `<div class="empty"><div class="empty-ic">${icon('spark')}</div><strong>ابدأ المحادثة</strong><p>اكتب سؤالك في الأسفل، أو اختر أحد الاقتراحات.</p></div>`;
+    : `<div class="empty"><div class="empty-ic">${icon('spark')}</div><strong>اسأل عن أي درس في منهجك</strong><p>المساعد يجيب من محتوى مُذاكِر فقط — اختر اقتراحًا بالأسفل أو اكتب سؤالك.</p></div>`;
   box.scrollTop = box.scrollHeight;
 }
 
@@ -1071,6 +1080,7 @@ async function viewProgress() {
   const prog = d.progress || [];
   const qz = d.quizzes || {};
   const weak = d.weak || [];
+  const overallPct = prog.length ? Math.round(prog.reduce((n, p) => n + (Number(p.percent) || 0), 0) / prog.length) : 0;
 
   app.innerHTML = `
     <section class="page-head">
@@ -1085,7 +1095,8 @@ async function viewProgress() {
     </section>
 
     <div class="stats">
-      <div class="stat primary"><div class="n" data-count="${qz.attempts || 0}">0</div><div class="l">محاولة اختبار</div></div>
+      <div class="stat primary"><div class="n" data-count="${overallPct}" data-suffix="%">0%</div><div class="l">نسبة الإكمال الكلية</div></div>
+      <div class="stat"><div class="n" data-count="${qz.attempts || 0}">0</div><div class="l">محاولة اختبار</div></div>
       <div class="stat"><div class="n" data-count="${qz.avgPercent ?? 0}" data-suffix="%">0%</div><div class="l">متوسط النتائج</div></div>
       <div class="stat"><div class="n" data-count="${qz.bestPercent ?? 0}" data-suffix="%">0%</div><div class="l">أفضل نتيجة</div></div>
     </div>
@@ -1099,10 +1110,10 @@ async function viewProgress() {
         <a class="prog-row" href="#/subject/${p.id}" style="--c:${esc(p.color || '#0e6b50')}">
           <span class="prog-icon">${esc(p.icon || '📘')}</span>
           <span class="prog-main">
-            <span class="prog-top"><b>${esc(p.name)}</b><span class="muted">${p.done} / ${p.total} درس</span></span>
+            <span class="prog-top"><b>${esc(p.name)}</b><span class="muted">${num(p.done)} من ${num(p.total)} درس</span></span>
             <span class="progress"><span class="progress-fill" data-w="${p.percent}"></span></span>
           </span>
-          <span class="prog-pct">${p.percent}%</span>
+          <span class="prog-pct ${p.percent > 0 ? 'on' : ''}">${p.percent}%</span>
         </a>`
             )
             .join('')}</div>`

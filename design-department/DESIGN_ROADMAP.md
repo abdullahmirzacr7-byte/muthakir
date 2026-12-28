@@ -49,6 +49,6 @@
 ## المرحلة 5 — Quality
 - [x] T5.1 فحص نحوي `node --check` لكل JS + صفر أخطاء في وحدة تحكم المتصفح.
 - [x] T5.2 مجموعات الاختبار الخمس (smoke/content/quiz/users/insights).
-- [ ] T5.3 نقد بصري مستقل (وكيل فرعي) ثم إصلاح الملاحظات وإعادة اللقطات.
+- [x] T5.3 نقد بصري مستقل (وكيلان × 7 لقطات) ثم إصلاح 19 ملاحظة صحيحة (الدورة 2، انظر QUALITY_REPORT §5).
 - [x] T5.4 توثيق: DESIGN_SYSTEM/COLOR/TYPO/MOTION/UX/RESPONSIVE/CHANGELOG/QUALITY.
 - [x] T5.5 رفع عامل الخدمة v3 + تحديث قائمة الأصول + commit.

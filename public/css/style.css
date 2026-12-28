@@ -105,13 +105,15 @@ pre { font-family: var(--font-mono); }
 
 .section-title {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: baseline;
+  justify-content: flex-start;
   gap: var(--sp-3);
   margin: var(--sp-8) 0 var(--sp-4);
   flex-wrap: wrap;
 }
 .section-title:first-child { margin-top: 0; }
+.section-title > span { order: 2; }
+.section-title > .btn, .section-title > button, .section-title > a.btn { margin-inline-start: auto; order: 3; }
 .section-title h2 {
   display: flex; align-items: center; gap: 10px;
   font-size: var(--fs-lg); font-weight: 700;
@@ -177,7 +179,7 @@ pre { font-family: var(--font-mono); }
 .btn-block { width: 100%; }
 
 .icon-btn {
-  width: 38px; height: 38px; padding: 0;
+  width: 40px; height: 40px; padding: 0;
   display: inline-grid; place-items: center;
   border: 1px solid var(--line);
   border-radius: 11px;
@@ -301,7 +303,7 @@ html:not([data-theme="dark"]) .theme-btn::before { content: "🌙"; }
   color: var(--muted);
 }
 .empty .empty-ic .ic { width: 22px; height: 22px; }
-.empty strong { display: block; color: var(--ink-2); font-weight: 600; margin-bottom: 2px; }
+.empty strong { display: block; color: var(--ink); font-weight: 600; font-size: var(--fs-base); margin-bottom: 2px; }
 .empty .btn { margin-top: var(--sp-4); }
 
 /* ---------------- شارات وحبوب ---------------- */
@@ -545,7 +547,7 @@ td b { color: var(--ink); }
 .auth-shell {
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 }
 
 .brand-panel {
@@ -586,16 +588,18 @@ td b { color: var(--ink); }
 .brand-copy { position: relative; max-width: 540px; }
 .brand-copy h1 {
   color: #f6fffb;
-  font-size: clamp(2rem, 3.5vw, 3.1rem);
-  line-height: 1.3;
+  font-size: clamp(1.85rem, 3vw, 2.55rem);
+  line-height: 1.35;
   font-weight: 700;
   margin: 0 0 var(--sp-4);
 }
 .brand-copy h1 em {
   font-style: normal;
   color: #a7f3d4;
-  background: linear-gradient(180deg, transparent 74%, rgba(60, 197, 148, .30) 74%, rgba(60, 197, 148, .30) 93%, transparent 93%);
-  padding-bottom: 2px;
+  text-decoration: underline;
+  text-decoration-color: rgba(60, 197, 148, .6);
+  text-decoration-thickness: .09em;
+  text-underline-offset: .18em;
 }
 .brand-copy > p {
   color: rgba(234, 250, 243, .74);
@@ -624,10 +628,10 @@ td b { color: var(--ink); }
 
 .brand-foot {
   position: relative;
-  color: rgba(234, 250, 243, .52);
+  color: rgba(234, 250, 243, .62);
   font-size: var(--fs-xs);
   line-height: 2;
-  display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;
+  display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center;
 }
 .brand-foot a { color: rgba(234, 250, 243, .82); text-decoration-color: rgba(234, 250, 243, .3); font-weight: 500; }
 .brand-foot a:hover { color: #fff; }
@@ -733,7 +737,7 @@ td b { color: var(--ink); }
 }
 .site-nav a:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); text-decoration: none; }
 
-.site-main { max-width: 1040px; margin: 0 auto; padding: var(--sp-8) var(--gutter) var(--sp-16); }
+.site-main { max-width: 1040px; margin: 0 auto; padding: var(--sp-6) var(--gutter) var(--sp-16); }
 @media (max-width: 680px) {
   .site-head-inner { padding-block: 10px; row-gap: 4px; }
   .site-nav { order: 3; flex-basis: 100%; margin-inline-start: -8px; overflow-x: auto; scrollbar-width: none; }
