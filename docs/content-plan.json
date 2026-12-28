@@ -1,102 +1,102 @@
 {
- "generatedAt": "2026-12-28T20:19:04.116Z",
+ "generatedAt": "2026-12-28T20:58:26.106Z",
  "total": 239,
  "summary": [
   {
    "stageCode": "s1",
    "stageName": "الأول الابتدائي",
    "total": 10,
-   "done": 4,
-   "ready": 1,
-   "noToc": 5
+   "done": 8,
+   "ready": 0,
+   "noToc": 2
   },
   {
    "stageCode": "s2",
    "stageName": "الثاني الابتدائي",
    "total": 10,
-   "done": 0,
-   "ready": 5,
-   "noToc": 5
+   "done": 4,
+   "ready": 4,
+   "noToc": 2
   },
   {
    "stageCode": "s3",
    "stageName": "الثالث الابتدائي",
    "total": 10,
    "done": 0,
-   "ready": 5,
-   "noToc": 5
+   "ready": 8,
+   "noToc": 2
   },
   {
    "stageCode": "s4",
    "stageName": "الرابع الابتدائي",
    "total": 16,
    "done": 0,
-   "ready": 7,
-   "noToc": 9
+   "ready": 10,
+   "noToc": 6
   },
   {
    "stageCode": "s5",
    "stageName": "الخامس الابتدائي",
    "total": 18,
    "done": 0,
-   "ready": 7,
-   "noToc": 11
+   "ready": 10,
+   "noToc": 8
   },
   {
    "stageCode": "s6",
    "stageName": "السادس الابتدائي",
    "total": 18,
    "done": 0,
-   "ready": 6,
-   "noToc": 12
+   "ready": 9,
+   "noToc": 9
   },
   {
    "stageCode": "m1",
    "stageName": "الأول المتوسط",
    "total": 16,
    "done": 0,
-   "ready": 8,
-   "noToc": 8
+   "ready": 12,
+   "noToc": 4
   },
   {
    "stageCode": "m2",
    "stageName": "الثاني المتوسط",
    "total": 17,
    "done": 0,
-   "ready": 7,
-   "noToc": 10
+   "ready": 12,
+   "noToc": 5
   },
   {
    "stageCode": "m3",
    "stageName": "الثالث المتوسط",
    "total": 18,
    "done": 0,
-   "ready": 10,
-   "noToc": 8
+   "ready": 12,
+   "noToc": 6
   },
   {
    "stageCode": "t1",
    "stageName": "الأول الثانوي",
    "total": 18,
    "done": 8,
-   "ready": 0,
-   "noToc": 10
+   "ready": 5,
+   "noToc": 5
   },
   {
    "stageCode": "t2",
    "stageName": "الثاني الثانوي",
    "total": 38,
    "done": 11,
-   "ready": 0,
-   "noToc": 27
+   "ready": 3,
+   "noToc": 24
   },
   {
    "stageCode": "t3",
    "stageName": "الثالث الثانوي",
    "total": 50,
    "done": 0,
-   "ready": 0,
-   "noToc": 50
+   "ready": 8,
+   "noToc": 42
   }
  ],
  "entries": [
@@ -127,7 +127,7 @@
    "tocOk": true,
    "units": 6,
    "lessons": 41,
-   "doneFile": "scripts/content/s1-f1-الرياضيات-ف1-part-1-3.json",
+   "doneFile": "scripts/content/s1-f1-الرياضيات-ف1.json",
    "status": "done"
   },
   {
@@ -169,11 +169,11 @@
    "displayName": "اللغة الإنجليزية (ف1)",
    "targetFile": "scripts/content/s1-f1-اللغه-الانجليزيه-ف1.json",
    "kottbyName": "الانجليزي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
-   "doneFile": null,
-   "status": "no-toc"
+   "tocOk": true,
+   "units": 5,
+   "lessons": 10,
+   "doneFile": "scripts/content/s1-f1-اللغه-الانجليزيه-ف1.json",
+   "status": "done"
   },
   {
    "stageCode": "s1",
@@ -185,10 +185,10 @@
    "targetFile": "scripts/content/s1-f2-لغتي-ف2.json",
    "kottbyName": "لغتي",
    "tocOk": true,
-   "units": 1,
-   "lessons": 1,
-   "doneFile": null,
-   "status": "ready"
+   "units": 5,
+   "lessons": 5,
+   "doneFile": "scripts/content/s1-f2-لغتي-ف2.json",
+   "status": "done"
   },
   {
    "stageCode": "s1",
@@ -199,11 +199,11 @@
    "displayName": "الرياضيات (ف2)",
    "targetFile": "scripts/content/s1-f2-الرياضيات-ف2.json",
    "kottbyName": "الرياضيات",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
-   "doneFile": null,
-   "status": "no-toc"
+   "tocOk": true,
+   "units": 7,
+   "lessons": 7,
+   "doneFile": "scripts/content/s1-f2-الرياضيات-ف2.json",
+   "status": "done"
   },
   {
    "stageCode": "s1",
@@ -214,11 +214,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/s1-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
-   "doneFile": null,
-   "status": "no-toc"
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
+   "doneFile": "scripts/content/s1-f2-العلوم-ف2.json",
+   "status": "done"
   },
   {
    "stageCode": "s1",
@@ -261,9 +261,9 @@
    "kottbyName": "لغتي",
    "tocOk": true,
    "units": 4,
-   "lessons": 8,
-   "doneFile": null,
-   "status": "ready"
+   "lessons": 4,
+   "doneFile": "scripts/content/s2-f1-لغتي-ف1.json",
+   "status": "done"
   },
   {
    "stageCode": "s2",
@@ -277,8 +277,8 @@
    "tocOk": true,
    "units": 6,
    "lessons": 51,
-   "doneFile": null,
-   "status": "ready"
+   "doneFile": "scripts/content/s2-f1-الرياضيات-ف1.json",
+   "status": "done"
   },
   {
    "stageCode": "s2",
@@ -292,8 +292,8 @@
    "tocOk": true,
    "units": 2,
    "lessons": 16,
-   "doneFile": null,
-   "status": "ready"
+   "doneFile": "scripts/content/s2-f1-الدراسات-الاسلاميه-ف1.json",
+   "status": "done"
   },
   {
    "stageCode": "s2",
@@ -305,8 +305,8 @@
    "targetFile": "scripts/content/s2-f1-العلوم-ف1.json",
    "kottbyName": "العلوم",
    "tocOk": true,
-   "units": 6,
-   "lessons": 12,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -319,11 +319,11 @@
    "displayName": "اللغة الإنجليزية (ف1)",
    "targetFile": "scripts/content/s2-f1-اللغه-الانجليزيه-ف1.json",
    "kottbyName": "الانجليزي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
-   "doneFile": null,
-   "status": "no-toc"
+   "tocOk": true,
+   "units": 5,
+   "lessons": 10,
+   "doneFile": "scripts/content/s2-f1-اللغه-الانجليزيه-ف1.json",
+   "status": "done"
   },
   {
    "stageCode": "s2",
@@ -334,11 +334,11 @@
    "displayName": "لغتي (ف2)",
    "targetFile": "scripts/content/s2-f2-لغتي-ف2.json",
    "kottbyName": "لغتي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s2",
@@ -379,11 +379,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/s2-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 6,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s2",
@@ -411,7 +411,7 @@
    "kottbyName": "لغتي",
    "tocOk": true,
    "units": 4,
-   "lessons": 8,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -455,8 +455,8 @@
    "targetFile": "scripts/content/s3-f1-العلوم-ف1.json",
    "kottbyName": "العلوم",
    "tocOk": true,
-   "units": 6,
-   "lessons": 12,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -469,11 +469,11 @@
    "displayName": "اللغة الإنجليزية (ف1)",
    "targetFile": "scripts/content/s3-f1-اللغه-الانجليزيه-ف1.json",
    "kottbyName": "الانجليزي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 12,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s3",
@@ -484,11 +484,11 @@
    "displayName": "لغتي (ف2)",
    "targetFile": "scripts/content/s3-f2-لغتي-ف2.json",
    "kottbyName": "لغتي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s3",
@@ -529,11 +529,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/s3-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 6,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s3",
@@ -651,7 +651,7 @@
    "kottbyName": "الانجليزي",
    "tocOk": true,
    "units": 4,
-   "lessons": 4,
+   "lessons": 8,
    "doneFile": null,
    "status": "ready"
   },
@@ -709,11 +709,11 @@
    "displayName": "الدراسات الاجتماعية (ف2)",
    "targetFile": "scripts/content/s4-f2-الدراسات-الاجتماعيه-ف2.json",
    "kottbyName": "الدراسات الاجتماعية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s4",
@@ -724,11 +724,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/s4-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s4",
@@ -784,11 +784,11 @@
    "displayName": "المهارات الرقمية (ف2)",
    "targetFile": "scripts/content/s4-f2-المهارات-الرقميه-ف2.json",
    "kottbyName": "المهارات الرقمية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s5",
@@ -830,8 +830,8 @@
    "targetFile": "scripts/content/s5-f1-العلوم-ف1.json",
    "kottbyName": "العلوم",
    "tocOk": true,
-   "units": 6,
-   "lessons": 12,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -906,7 +906,7 @@
    "kottbyName": "الانجليزي",
    "tocOk": true,
    "units": 4,
-   "lessons": 4,
+   "lessons": 8,
    "doneFile": null,
    "status": "ready"
   },
@@ -964,11 +964,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/s5-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 6,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s5",
@@ -979,11 +979,11 @@
    "displayName": "الدراسات الاجتماعية (ف2)",
    "targetFile": "scripts/content/s5-f2-الدراسات-الاجتماعيه-ف2.json",
    "kottbyName": "الدراسات الاجتماعية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s5",
@@ -1054,11 +1054,11 @@
    "displayName": "المهارات الرقمية (ف2)",
    "targetFile": "scripts/content/s5-f2-المهارات-الرقميه-ف2.json",
    "kottbyName": "المهارات الرقمية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s6",
@@ -1100,8 +1100,8 @@
    "targetFile": "scripts/content/s6-f1-العلوم-ف1.json",
    "kottbyName": "العلوم",
    "tocOk": true,
-   "units": 6,
-   "lessons": 12,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -1234,11 +1234,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/s6-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 6,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s6",
@@ -1249,11 +1249,11 @@
    "displayName": "الدراسات الاجتماعية (ف2)",
    "targetFile": "scripts/content/s6-f2-الدراسات-الاجتماعيه-ف2.json",
    "kottbyName": "الدراسات الاجتماعية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s6",
@@ -1309,11 +1309,11 @@
    "displayName": "المهارات الرقمية (ف2)",
    "targetFile": "scripts/content/s6-f2-المهارات-الرقميه-ف2.json",
    "kottbyName": "المهارات الرقمية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "s6",
@@ -1414,11 +1414,11 @@
    "displayName": "اللغة الإنجليزية (ف1)",
    "targetFile": "scripts/content/m1-f1-اللغه-الانجليزيه-ف1.json",
    "kottbyName": "الانجليزي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 8,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m1",
@@ -1430,8 +1430,8 @@
    "targetFile": "scripts/content/m1-f1-المهارات-الرقميه-ف1.json",
    "kottbyName": "المهارات الرقمية",
    "tocOk": true,
-   "units": 2,
-   "lessons": 6,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -1460,8 +1460,8 @@
    "targetFile": "scripts/content/m1-f2-لغتي-ف2.json",
    "kottbyName": "لغتي",
    "tocOk": true,
-   "units": 1,
-   "lessons": 4,
+   "units": 3,
+   "lessons": 3,
    "doneFile": null,
    "status": "ready"
   },
@@ -1489,11 +1489,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/m1-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 7,
+   "lessons": 7,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m1",
@@ -1504,11 +1504,11 @@
    "displayName": "الدراسات الاجتماعية (ف2)",
    "targetFile": "scripts/content/m1-f2-الدراسات-الاجتماعيه-ف2.json",
    "kottbyName": "الدراسات الاجتماعية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m1",
@@ -1549,11 +1549,11 @@
    "displayName": "المهارات الرقمية (ف2)",
    "targetFile": "scripts/content/m1-f2-المهارات-الرقميه-ف2.json",
    "kottbyName": "المهارات الرقمية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m1",
@@ -1610,8 +1610,8 @@
    "targetFile": "scripts/content/m2-f1-العلوم-ف1.json",
    "kottbyName": "العلوم",
    "tocOk": true,
-   "units": 6,
-   "lessons": 13,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
    "status": "ready"
   },
@@ -1669,11 +1669,11 @@
    "displayName": "اللغة الإنجليزية (ف1)",
    "targetFile": "scripts/content/m2-f1-اللغه-الانجليزيه-ف1.json",
    "kottbyName": "الانجليزي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 10,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m2",
@@ -1714,11 +1714,11 @@
    "displayName": "لغتي (ف2)",
    "targetFile": "scripts/content/m2-f2-لغتي-ف2.json",
    "kottbyName": "لغتي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 3,
+   "lessons": 3,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m2",
@@ -1744,11 +1744,11 @@
    "displayName": "العلوم (ف2)",
    "targetFile": "scripts/content/m2-f2-العلوم-ف2.json",
    "kottbyName": "العلوم",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 6,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m2",
@@ -1759,11 +1759,11 @@
    "displayName": "الدراسات الاجتماعية (ف2)",
    "targetFile": "scripts/content/m2-f2-الدراسات-الاجتماعيه-ف2.json",
    "kottbyName": "الدراسات الاجتماعية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m2",
@@ -1819,11 +1819,11 @@
    "displayName": "المهارات الرقمية (ف2)",
    "targetFile": "scripts/content/m2-f2-المهارات-الرقميه-ف2.json",
    "kottbyName": "المهارات الرقمية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m3",
@@ -1924,11 +1924,11 @@
    "displayName": "اللغة الإنجليزية (ف1)",
    "targetFile": "scripts/content/m3-f1-اللغه-الانجليزيه-ف1.json",
    "kottbyName": "الانجليزي",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 2,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m3",
@@ -2001,7 +2001,7 @@
    "kottbyName": "العلوم",
    "tocOk": true,
    "units": 6,
-   "lessons": 13,
+   "lessons": 6,
    "doneFile": null,
    "status": "ready"
   },
@@ -2074,11 +2074,11 @@
    "displayName": "المهارات الرقمية (ف2)",
    "targetFile": "scripts/content/m3-f2-المهارات-الرقميه-ف2.json",
    "kottbyName": "المهارات الرقمية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 3,
+   "lessons": 3,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "m3",
@@ -2104,9 +2104,9 @@
    "displayName": "الكفايات اللغوية 1-1",
    "targetFile": "scripts/content/t1-f1-الكفايات-اللغويه-1-1.json",
    "kottbyName": "الكفايات اللغوية 1-1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": "scripts/content/t1-lgtyy-1.json",
    "status": "done"
   },
@@ -2119,9 +2119,9 @@
    "displayName": "الرياضيات 1-1",
    "targetFile": "scripts/content/t1-f1-الرياضيات-1-1.json",
    "kottbyName": "الرياضيات 1-1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 29,
    "doneFile": "scripts/content/t1-math-1-1.json",
    "status": "done"
   },
@@ -2134,9 +2134,9 @@
    "displayName": "الكيمياء 1",
    "targetFile": "scripts/content/t1-f1-الكيمياء-1.json",
    "kottbyName": "الكيمياء 1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 18,
    "doneFile": "scripts/content/t1-chem-1.json",
    "status": "done"
   },
@@ -2149,9 +2149,9 @@
    "displayName": "الاحياء 1",
    "targetFile": "scripts/content/t1-f1-الاحياء-1.json",
    "kottbyName": "الاحياء 1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 8,
+   "lessons": 20,
    "doneFile": "scripts/content/t1-bio-1.json",
    "status": "done"
   },
@@ -2164,9 +2164,9 @@
    "displayName": "القرآن الكريم وتفسيره (ف1)",
    "targetFile": "scripts/content/t1-f1-القران-الكريم-وتفسيره-ف1.json",
    "kottbyName": "القرآن الكريم وتفسيره",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 10,
+   "lessons": 25,
    "doneFile": "scripts/content/t1-quran-1.json",
    "status": "done"
   },
@@ -2194,9 +2194,9 @@
    "displayName": "التقنية الرقمية 1",
    "targetFile": "scripts/content/t1-f1-التقنيه-الرقميه-1.json",
    "kottbyName": "التقنية الرقمية 1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 17,
    "doneFile": "scripts/content/t1-taq-1.json",
    "status": "done"
   },
@@ -2209,9 +2209,9 @@
    "displayName": "التفكير الناقد (ف1)",
    "targetFile": "scripts/content/t1-f1-التفكير-الناقد-ف1.json",
    "kottbyName": "التفكير الناقد",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 2,
+   "lessons": 16,
    "doneFile": "scripts/content/t1-nagd-1.json",
    "status": "done"
   },
@@ -2224,11 +2224,11 @@
    "displayName": "الكفايات اللغوية 1-2",
    "targetFile": "scripts/content/t1-f2-الكفايات-اللغويه-1-2.json",
    "kottbyName": "الكفايات اللغوية 1-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t1",
@@ -2239,11 +2239,11 @@
    "displayName": "الرياضيات 2-1",
    "targetFile": "scripts/content/t1-f2-الرياضيات-2-1.json",
    "kottbyName": "الرياضيات 2-1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t1",
@@ -2254,11 +2254,11 @@
    "displayName": "الفيزياء 1",
    "targetFile": "scripts/content/t1-f2-الفيزياء-1.json",
    "kottbyName": "الفيزياء 1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t1",
@@ -2269,11 +2269,11 @@
    "displayName": "الدراسات الاجتماعية (ف2)",
    "targetFile": "scripts/content/t1-f2-الدراسات-الاجتماعيه-ف2.json",
    "kottbyName": "الدراسات الاجتماعية",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t1",
@@ -2359,11 +2359,11 @@
    "displayName": "علم البيئة (ف2)",
    "targetFile": "scripts/content/t1-f2-علم-البيئه-ف2.json",
    "kottbyName": "علم البيئة",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 3,
+   "lessons": 3,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t2",
@@ -2374,9 +2374,9 @@
    "displayName": "الكفايات اللغوية 2-1",
    "targetFile": "scripts/content/t2-f1-الكفايات-اللغويه-2-1.json",
    "kottbyName": "الكفايات اللغوية 2-1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 5,
    "doneFile": "scripts/content/t2-lgtyy-2-1.json",
    "status": "done"
   },
@@ -2389,9 +2389,9 @@
    "displayName": "الرياضيات 1-2",
    "targetFile": "scripts/content/t2-f1-الرياضيات-1-2.json",
    "kottbyName": "الرياضيات 1-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 32,
    "doneFile": "scripts/content/t2-math-1-2.json",
    "status": "done"
   },
@@ -2404,9 +2404,9 @@
    "displayName": "الكيمياء 1-2",
    "targetFile": "scripts/content/t2-f1-الكيمياء-1-2.json",
    "kottbyName": "الكيمياء 1-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 7,
+   "lessons": 28,
    "doneFile": "scripts/content/t2-chem-1-2.json",
    "status": "done"
   },
@@ -2419,9 +2419,9 @@
    "displayName": "الاحياء 1-2",
    "targetFile": "scripts/content/t2-f1-الاحياء-1-2.json",
    "kottbyName": "الاحياء 1-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 9,
+   "lessons": 20,
    "doneFile": "scripts/content/t2-bio-1-2.json",
    "status": "done"
   },
@@ -2434,9 +2434,9 @@
    "displayName": "الفيزياء 2",
    "targetFile": "scripts/content/t2-f1-الفيزياء-2.json",
    "kottbyName": "الفيزياء 2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": "scripts/content/t2-phys-2.json",
    "status": "done"
   },
@@ -2449,9 +2449,9 @@
    "displayName": "التاريخ (ف1)",
    "targetFile": "scripts/content/t2-f1-التاريخ-ف1.json",
    "kottbyName": "التاريخ",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 37,
    "doneFile": "scripts/content/t2-tar-1.json",
    "status": "done"
   },
@@ -2479,9 +2479,9 @@
    "displayName": "التقنية الرقمية 2",
    "targetFile": "scripts/content/t2-f1-التقنيه-الرقميه-2.json",
    "kottbyName": "التقنية الرقمية 2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 3,
+   "lessons": 9,
    "doneFile": "scripts/content/t2-taq-2.json",
    "status": "done"
   },
@@ -2659,11 +2659,11 @@
    "displayName": "الرياضيات 2-2",
    "targetFile": "scripts/content/t2-f2-الرياضيات-2-2.json",
    "kottbyName": "الرياضيات 2-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t2",
@@ -2674,11 +2674,11 @@
    "displayName": "الكيمياء 2-2",
    "targetFile": "scripts/content/t2-f2-الكيمياء-2-2.json",
    "kottbyName": "الكيمياء 2-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t2",
@@ -2689,11 +2689,11 @@
    "displayName": "الأحياء 2-2",
    "targetFile": "scripts/content/t2-f2-الاحياء-2-2.json",
    "kottbyName": "الأحياء 2-2",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 4,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t2",
@@ -2779,9 +2779,9 @@
    "displayName": "التوحيد 1",
    "targetFile": "scripts/content/t2-f2-التوحيد-1.json",
    "kottbyName": "التوحيد 1",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 7,
+   "lessons": 25,
    "doneFile": "scripts/content/t2-toh-1.json",
    "status": "done"
   },
@@ -2944,11 +2944,11 @@
    "displayName": "الرياضيات 1-3",
    "targetFile": "scripts/content/t3-f1-الرياضيات-1-3.json",
    "kottbyName": "الرياضيات 1-3",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 26,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -2959,11 +2959,11 @@
    "displayName": "الفيزياء 1-3",
    "targetFile": "scripts/content/t3-f1-الفيزياء-1-3.json",
    "kottbyName": "الفيزياء 1-3",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 9,
+   "lessons": 22,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -2974,11 +2974,11 @@
    "displayName": "الكيمياء 3",
    "targetFile": "scripts/content/t3-f1-الكيمياء-3.json",
    "kottbyName": "الكيمياء 3",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 4,
+   "lessons": 13,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -3004,11 +3004,11 @@
    "displayName": "التقنية الرقمية 3",
    "targetFile": "scripts/content/t3-f1-التقنيه-الرقميه-3.json",
    "kottbyName": "التقنية الرقمية 3",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 3,
+   "lessons": 9,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -3049,11 +3049,11 @@
    "displayName": "الجغرافيا (ف1)",
    "targetFile": "scripts/content/t3-f1-الجغرافيا-ف1.json",
    "kottbyName": "الجغرافيا",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 8,
+   "lessons": 35,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -3109,11 +3109,11 @@
    "displayName": "علوم الأرض والفضاء (ف1)",
    "targetFile": "scripts/content/t3-f1-علوم-الارض-والفضاء-ف1.json",
    "kottbyName": "علوم الأرض والفضاء",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 6,
+   "lessons": 19,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -3319,11 +3319,11 @@
    "displayName": "البحث ومصادر المعلومات (ف1)",
    "targetFile": "scripts/content/t3-f1-البحث-ومصادر-المعلومات-ف1.json",
    "kottbyName": "البحث ومصادر المعلومات",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 5,
+   "lessons": 24,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",
@@ -3379,11 +3379,11 @@
    "displayName": "الفيزياء 2-3",
    "targetFile": "scripts/content/t3-f2-الفيزياء-2-3.json",
    "kottbyName": "الفيزياء 2-3",
-   "tocOk": false,
-   "units": 0,
-   "lessons": 0,
+   "tocOk": true,
+   "units": 1,
+   "lessons": 1,
    "doneFile": null,
-   "status": "no-toc"
+   "status": "ready"
   },
   {
    "stageCode": "t3",

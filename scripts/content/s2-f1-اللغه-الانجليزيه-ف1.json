@@ -1,0 +1,2601 @@
+{
+ "subject": {
+  "name": "اللغة الإنجليزية (ف1)",
+  "stage": "الثاني الابتدائي",
+  "icon": "📘",
+  "color": "#0e6b50",
+  "description": "الانجليزي (ف1) — الثاني الابتدائي مسارات، الفصل الدراسي الأول (5 وحدات): ملخصات واختبارات."
+ },
+ "units": [
+  {
+   "title": "الوحدة الأولى: Unit1 Feelings",
+   "description": "المشاعر: كلمات الشعور والاستماع في جمل قصيرة، والحروف Aa–Ee وأصواتها وكتابتها، مع نموذج مراجعة واختبار شهري.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": true,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**المشاعر** كلمات إنجليزية نعبّر بها عن حالنا، ونتعلّم في هذا الدرس أن نسمعها ونفهمها ونقولها في جمل قصيرة تبدأ بكلمة I am.\n\n## كلمات الدرس\n| الكلمة | المعنى | جملة |\n|---|---|---|\n| happy | سعيد | I am happy. |\n| sad | حزين | She is sad. |\n| angry | غاضب | He is angry. |\n| tired | متعب | I am tired. |\n| hungry | جائع | Are you hungry? |\n| thirsty | عطشان | I am thirsty. |\n| scared | خائف | The cat is scared. |\n| sleepy | نعسان | I am sleepy. |\n\n## خطوات الاستماع\n1. أنصت إلى الكلمة كاملة ثم أعيدها بصوت واضح.\n2. أصل الكلمة بالصورة التي تدل على معناها.\n3. أستعمل I am مع نفسي، وHe is أو She is مع الشخص الغائب.\n4. أجيب عن السؤال Are you hungry? بكلمة Yes, I am. أو No, I am not.\n\n## تنبيه مهم\n- لا أقول I hungry بلا am؛ الصواب I am hungry.\n- لا أخلط بين hungry (جائع) وبين angry (غاضب)؛ فلكل كلمة معناها.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"كلمات المشاعر\",\"items\":[{\"title\":\"happy — سعيد\",\"text\":\"أقول: I am happy\"},{\"title\":\"sad — حزين\",\"text\":\"أقول: She is sad\"},{\"title\":\"angry — غاضب\",\"text\":\"أقول: He is angry\"},{\"title\":\"tired — متعب\",\"text\":\"أقول: I am tired\"},{\"title\":\"hungry — جائع\",\"text\":\"أقول: I am hungry\"},{\"title\":\"thirsty — عطشان\",\"text\":\"أقول: I am thirsty\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: اختيار الكلمة المناسبة\nأمامي صورة ولد يشعر بالجوع، والخيارات: happy / hungry / sleepy.\nالجوع يدل على كلمة hungry.\nالجملة الصحيحة: I am hungry = **أنا جائع**\n### مثال 2: الإجابة عن سؤال\nالسؤال: Are you thirsty?\nأنا عطشان، فالإجابة المثبتة هي Yes, I am.\nالإجابة الكاملة = **Yes, I am.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما معنى كلمة happy بالعربية؟",
+        "options": [
+         "حزين",
+         "جائع",
+         "متعب",
+         "سعيد"
+        ],
+        "answer": 3,
+        "explanation": "happy تعني سعيد، ونقول: I am happy.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أكمل الجملة: I ___ thirsty. (أنا عطشان)",
+        "options": [
+         "is",
+         "are",
+         "am",
+         "be"
+        ],
+        "answer": 2,
+        "explanation": "مع I نستعمل am، فالجملة الصحيحة: I am thirsty.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة scared تعني خائف.",
+        "answer": true,
+        "explanation": "scared تعني خائف، ونقول: The cat is scared.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "ما معنى كلمة sleepy بالعربية؟",
+        "answer": "نعسان|نعس",
+        "explanation": "sleepy تعني نعسان، ونقول: I am sleepy.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلّم في هذا الدرس الحروف الإنجليزية الأولى Aa وBb وCc وDd وEe، ونسمع صوت كل حرف في أول الكلمة، ثم نكتب الحرف الكبير والصغير على السطر.\n\n## الحروف وكلماتها\n| الحرف | الكلمة | المعنى | الصوت |\n|---|---|---|---|\n| Aa | apple | تفاحة | a |\n| Bb | ball | كرة | b |\n| Cc | cat | قطة | k |\n| Dd | dog | كلب | d |\n| Ee | egg | بيضة | e |\n\n## خطوات الكتابة\n1. أنظر إلى الحرف الكبير ثم إلى الحرف الصغير بجانبه.\n2. أبدأ الكتابة من أعلى السطر وأتحرك ببطء.\n3. أكتب الحرف الصغير بين السطرين.\n4. أقرأ الكلمة بصوت واضح وأربط الحرف بصوته.\n\n## تنبيه مهم\n- حرف Cc في كلمة cat يُنطق k وليس «سي».\n- لا أخلط بين b وd؛ فالعصا الطويلة في b على اليسار، وفي d على اليمين.\n- الحرف Ee حرف صوتي، وكلمته egg تبدأ به.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"flow\",\"title\":\"طريقة كتابة الحرف\",\"steps\":[{\"title\":\"ألاحظ\",\"text\":\"أنظر إلى الحرف الكبير والصغير\"},{\"title\":\"أقلّد\",\"text\":\"أكتب الحرف فوق النموذج بإصبعي\"},{\"title\":\"أكتب\",\"text\":\"أكتب الحرف على السطر ببطء\"},{\"title\":\"أقرأ\",\"text\":\"أنطق صوت الحرف وأقرأ الكلمة\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: الحرف الأول في الكلمة\nالكلمة dog، أول حرف فيها هو d، وصوته d.\nأصل الحرف بالكلمة: d + og = **dog — كلب**\n### مثال 2: ترتيب الحروف\nالحروف معكوسة: E, D, C, B, A.\nأرتبها حسب الترتيب الأبجدي: A, B, C, D, E = **A B C D E**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما الحرف الأول في كلمة ball؟",
+        "options": [
+         "d",
+         "b",
+         "p",
+         "c"
+        ],
+        "answer": 1,
+        "explanation": "كلمة ball تبدأ بالحرف b، وصوته b.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "كلمة cat تبدأ بالحرف:",
+        "options": [
+         "k",
+         "s",
+         "c",
+         "e"
+        ],
+        "answer": 2,
+        "explanation": "كلمة cat تبدأ بالحرف Cc، ويُنطق k.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "حرف Aa حرف صوتي.",
+        "answer": true,
+        "explanation": "A حرف صوتي، وكلمته apple تبدأ به.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير D.",
+        "answer": "d",
+        "explanation": "الحرف الكبير D يُكتب صغيرًا d كما في كلمة dog.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثانية: Things we Wear",
+   "description": "الملابس: مفردات ما نلبسه وجمل I wear وShe wears، والحروف Ff–Jj وأصواتها وكتابتها، مع نموذج مراجعة واختبار شهري.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**الملابس** كلمات إنجليزية نسمّي بها ما نلبسه كل يوم، ونتعلّم في هذا الدرس أن نسمعها ونقولها في جمل قصيرة تبدأ بكلمة I wear.\n\n## كلمات الدرس\n| الكلمة | المعنى | جملة |\n|---|---|---|\n| shirt | قميص | I wear a shirt. |\n| trousers | بنطال | My trousers are new. |\n| shoes | حذاء | I wear shoes. |\n| socks | جوارب | My socks are white. |\n| hat | قبعة | I wear a hat. |\n| jacket | سترة | It is cold. I wear a jacket. |\n| dress | فستان | She wears a dress. |\n| skirt | تنورة | She wears a skirt. |\n\n## خطوات الاستماع\n1. أنصت إلى الكلمة ثم أشير إلى الصورة المناسبة لها.\n2. أستعمل I wear مع نفسي، وHe wears أو She wears مع غيره.\n3. أستعمل a قبل الاسم المفرد مثل a hat، ولا أستعملها مع الجمع.\n4. أسأل بصيغة What are you wearing? وأجيب: I am wearing a shirt.\n\n## تنبيه مهم\n- trousers وshoes وsocks أسماء جمع؛ فلا أقول a shoes، بل shoes.\n- لا أقول She wear a dress؛ الصواب She wears a dress.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"compare\",\"title\":\"مفرد أم جمع؟\",\"left\":{\"title\":\"مفرد (معه a)\",\"points\":[\"a shirt\",\"a hat\",\"a jacket\",\"a dress\",\"a skirt\"]},\"right\":{\"title\":\"جمع (بلا a)\",\"points\":[\"trousers\",\"shoes\",\"socks\"]}}\n```\n\n## أمثلة مشروحة\n### مثال 1: اختيار اللباس المناسب\nالجو بارد جدًا، والخيارات: a hat / a jacket / socks.\nالسترة هي المناسبة للبرد.\nالجملة: I wear a jacket = **أنا ألبس سترة**\n### مثال 2: السؤال عن اللباس\nالسؤال: What are you wearing?\nأنا ألبس قميصًا، فالإجابة: I am wearing a shirt.\nالإجابة الكاملة = **I am wearing a shirt.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «قميص»؟",
+        "options": [
+         "shoes",
+         "hat",
+         "socks",
+         "shirt"
+        ],
+        "answer": 3,
+        "explanation": "shirt تعني قميص، ونقول: I wear a shirt.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أكمل: She ___ a dress.",
+        "options": [
+         "wears",
+         "wear",
+         "wearing",
+         "is wear"
+        ],
+        "answer": 0,
+        "explanation": "مع She نضيف s للفعل، فالصواب: She wears a dress.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "نقول: a shoes للتعبير عن حذاء واحد.",
+        "answer": false,
+        "explanation": "shoes اسم جمع، فلا نضع قبله a، بل نقول: shoes.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "ما معنى كلمة jacket بالعربية؟",
+        "answer": "سترة|جاكيت|معطف",
+        "explanation": "jacket تعني سترة، ونقول: I wear a jacket.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلّم في هذا الدرس الحروف Ff وGg وHh وIi وJj، ونسمع صوت كل حرف في أول الكلمة، ثم نكتب كلماتها ونقرؤها قراءة صحيحة.\n\n## الحروف وكلماتها\n| الحرف | الكلمة | المعنى | الصوت |\n|---|---|---|---|\n| Ff | fish | سمكة | f |\n| Gg | goat | ماعز | g |\n| Hh | hat | قبعة | h |\n| Ii | igloo | بيت من الجليد | i |\n| Jj | jam | مربى | j |\n\n## خطوات الكتابة\n1. أستمع إلى الكلمة وأرددها مرتين.\n2. أحدد الحرف الأول فيها.\n3. أكتب الحرف الكبير ثم الصغير على السطر.\n4. أكتب الكلمة كاملة وأقرؤها.\n\n## تنبيه مهم\n- حرف Gg في كلمة goat يُنطق g كاملة وليس «جي».\n- لا أخلط بين g وj؛ فالحرف g في goat والحرف j في jam.\n- الحرف Ii حرف صوتي، وكلمته igloo تبدأ به.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف وكلمات\",\"items\":[{\"title\":\"Ff — fish\",\"text\":\"سمكة، صوتها f\"},{\"title\":\"Gg — goat\",\"text\":\"ماعز، صوتها g\"},{\"title\":\"Hh — hat\",\"text\":\"قبعة، صوتها h\"},{\"title\":\"Ii — igloo\",\"text\":\"بيت من الجليد، صوتها i\"},{\"title\":\"Jj — jam\",\"text\":\"مربى، صوتها j\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: مطابقة الحرف بالكلمة\nالكلمة jam، أول حرف فيها هو j، وصوته j.\nالحرف المناسب: j + am = **jam — مربى**\n### مثال 2: الحرف الناقص\nالكلمة: _oat ومعناها ماعز.\nالحرف الناقص في أولها هو g = **goat**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تبدأ بحرف Gg؟",
+        "options": [
+         "fish",
+         "goat",
+         "hat",
+         "jam"
+        ],
+        "answer": 1,
+        "explanation": "goat تبدأ بالحرف Gg، وصوته g.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "ما الحرف الأول في كلمة igloo؟",
+        "options": [
+         "e",
+         "a",
+         "i",
+         "o"
+        ],
+        "answer": 2,
+        "explanation": "igloo تبدأ بالحرف Ii، وهو حرف صوتي.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة jam تبدأ بالحرف Jj.",
+        "answer": true,
+        "explanation": "jam تبدأ بالحرف Jj، وصوته j.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير F.",
+        "answer": "f",
+        "explanation": "الحرف الكبير F يُكتب صغيرًا f كما في كلمة fish.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثالثة: Things we do",
+   "description": "الأفعال اليومية: ما نفعله كل يوم مع can، والحروف Kk–Oo وأصواتها وكتابتها، مع نموذج مراجعة واختبار شهري.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**الأفعال** كلمات إنجليزية تخبر عمّا نفعله كل يوم، ونتعلّم في هذا الدرس أن نسمعها ونقولها في جمل قصيرة تبدأ بالضمير I.\n\n## كلمات الدرس\n| الكلمة | المعنى | جملة |\n|---|---|---|\n| read | يقرأ | I read a book. |\n| write | يكتب | I write my name. |\n| play | يلعب | I play football. |\n| run | يركض | I run in the park. |\n| jump | يقفز | I can jump. |\n| swim | يسبح | I can swim. |\n| eat | يأكل | I eat an apple. |\n| drink | يشرب | I drink water. |\n\n## خطوات الاستماع\n1. أنصت إلى الفعل ثم أمثّله بيدي.\n2. أصل الفعل بالصورة التي تدل عليه.\n3. أستعمل الفعل مع I كما هو: I read, I play.\n4. أستعمل can للتعبير عن القدرة، ثم أضع الفعل بعده مباشرة.\n\n## تنبيه مهم\n- لا أقول I can to swim؛ بعد can يأتي الفعل مباشرة.\n- لا أقول I reading؛ الصواب I read.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"أفعال أفعلها كل يوم\",\"items\":[{\"title\":\"read — يقرأ\",\"text\":\"I read a book\"},{\"title\":\"write — يكتب\",\"text\":\"I write my name\"},{\"title\":\"play — يلعب\",\"text\":\"I play football\"},{\"title\":\"run — يركض\",\"text\":\"I run in the park\"},{\"title\":\"jump — يقفز\",\"text\":\"I can jump\"},{\"title\":\"swim — يسبح\",\"text\":\"I can swim\"},{\"title\":\"eat — يأكل\",\"text\":\"I eat an apple\"},{\"title\":\"drink — يشرب\",\"text\":\"I drink water\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: الفعل من الصورة\nأرى ولدًا في الماء يسبح.\nالفعل المناسب: swim.\nالجملة: I can swim = **أستطيع السباحة**\n### مثال 2: ترتيب كلمات الجملة\nالكلمات: water / I / drink\nالترتيب الصحيح: I drink water = **أشرب الماء**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «يسبح»؟",
+        "options": [
+         "run",
+         "jump",
+         "read",
+         "swim"
+        ],
+        "answer": 3,
+        "explanation": "swim تعني يسبح، ونقول: I can swim.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أكمل: I ___ a book. (أنا أقرأ كتابًا)",
+        "options": [
+         "read",
+         "drink",
+         "run",
+         "jump"
+        ],
+        "answer": 0,
+        "explanation": "قراءة الكتاب فعلها read، فالجملة: I read a book.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "الجملة I can to swim. صحيحة.",
+        "answer": false,
+        "explanation": "بعد can يأتي الفعل بلا to، فالصواب: I can swim.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "ما معنى كلمة write بالعربية؟",
+        "answer": "يكتب|أكتب|كتب",
+        "explanation": "write تعني يكتب، ونقول: I write my name.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلّم في هذا الدرس الحروف Kk وLl وMm وNn وOo، ونسمع صوت كل حرف في أول الكلمة، ثم نكتب كلماتها ونقرؤها.\n\n## الحروف وكلماتها\n| الحرف | الكلمة | المعنى | الصوت |\n|---|---|---|---|\n| Kk | kite | طائرة ورقية | k |\n| Ll | lion | أسد | l |\n| Mm | moon | قمر | m |\n| Nn | nose | أنف | n |\n| Oo | orange | برتقالة | o |\n\n## خطوات الكتابة\n1. أنصت إلى الكلمة ثم أرددها.\n2. أحدد الحرف الأول فيها.\n3. أكتب الحرف الكبير والصغير على السطر.\n4. أكتب الكلمة كاملة وأقرؤها.\n\n## تنبيه مهم\n- حرف Kk في kite يُنطق k وليس «كاي».\n- لا أخلط بين m وn؛ فالحرف m له سنامان والحرف n له سنام واحد.\n- الحرف Oo حرف صوتي، وكلمته orange تبدأ به.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف وكلمات\",\"items\":[{\"title\":\"Kk — kite\",\"text\":\"طائرة ورقية، صوتها k\"},{\"title\":\"Ll — lion\",\"text\":\"أسد، صوتها l\"},{\"title\":\"Mm — moon\",\"text\":\"قمر، صوتها m\"},{\"title\":\"Nn — nose\",\"text\":\"أنف، صوتها n\"},{\"title\":\"Oo — orange\",\"text\":\"برتقالة، صوتها o\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: الحرف الأول في الكلمة\nالكلمة kite، أول حرف فيها هو k، وصوته k.\nأصل الحرف بالكلمة: k + ite = **kite — طائرة ورقية**\n### مثال 2: الحرف الناقص\nالكلمة: _ose ومعناها أنف.\nالحرف الناقص في أولها هو n = **nose**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تبدأ بحرف Kk؟",
+        "options": [
+         "lion",
+         "kite",
+         "moon",
+         "nose"
+        ],
+        "answer": 1,
+        "explanation": "kite تبدأ بالحرف Kk، وصوته k.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "ما الحرف الأول في كلمة moon؟",
+        "options": [
+         "n",
+         "o",
+         "m",
+         "l"
+        ],
+        "answer": 2,
+        "explanation": "moon تبدأ بالحرف Mm، وصوته m.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة orange تبدأ بالحرف Oo.",
+        "answer": true,
+        "explanation": "orange تبدأ بالحرف Oo، وهو حرف صوتي.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير L.",
+        "answer": "l",
+        "explanation": "الحرف الكبير L يُكتب صغيرًا l كما في كلمة lion.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الرابعة: Beautiful Nature",
+   "description": "الطبيعة الجميلة: الشمس والقمر والسماء والبحر والجبل، والحروف Pp–Tt وأصواتها وكتابتها، مع نموذج مراجعة واختبار شهري.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**الطبيعة** حولنا كلمات إنجليزية جميلة نراها كل يوم، ونتعلّم في هذا الدرس أن نسمعها ونصفها بجمل قصيرة تبدأ بكلمة The.\n\n## كلمات الدرس\n| الكلمة | المعنى | جملة |\n|---|---|---|\n| sun | شمس | The sun is hot. |\n| moon | قمر | The moon is white. |\n| star | نجمة | I see a star. |\n| sky | السماء | The sky is blue. |\n| tree | شجرة | The tree is green. |\n| flower | زهرة | This is a red flower. |\n| sea | البحر | The sea is big. |\n| mountain | جبل | The mountain is high. |\n\n## خطوات الاستماع\n1. أنصت إلى الكلمة ثم أشير إلى الصورة المناسبة.\n2. أستمع إلى الجملة كاملة وأرددها بصوت واضح.\n3. أضع the قبل أسماء الأشياء المعروفة: the sun, the sea.\n4. أضع الصفة قبل الاسم: a red flower.\n\n## تنبيه مهم\n- لا أقول a sun؛ الصواب the sun.\n- الصفة تأتي قبل الاسم: a red flower، وليس a flower red.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"compare\",\"title\":\"في السماء أم على الأرض؟\",\"left\":{\"title\":\"في السماء\",\"points\":[\"the sun\",\"the moon\",\"the sky\",\"a star\"]},\"right\":{\"title\":\"على الأرض\",\"points\":[\"a tree\",\"a flower\",\"the sea\",\"a mountain\"]}}\n```\n\n## أمثلة مشروحة\n### مثال 1: وصف الزهرة\nأرى زهرة حمراء.\nنضع الصفة قبل الاسم: red flower.\nالجملة: This is a red flower = **هذه زهرة حمراء**\n### مثال 2: السؤال عن اللون\nالسؤال: What color is the sky?\nالسماء زرقاء.\nالإجابة: The sky is blue = **السماء زرقاء**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «شجرة»؟",
+        "options": [
+         "flower",
+         "star",
+         "sea",
+         "tree"
+        ],
+        "answer": 3,
+        "explanation": "tree تعني شجرة، ونقول: The tree is green.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أكمل: The sky ___ blue.",
+        "options": [
+         "am",
+         "are",
+         "is",
+         "be"
+        ],
+        "answer": 2,
+        "explanation": "مع The sky نستعمل is، فالجملة: The sky is blue.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة sun تعني «قمر».",
+        "answer": false,
+        "explanation": "sun تعني شمس، أما القمر فهو moon.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "ما معنى كلمة mountain بالعربية؟",
+        "answer": "جبل",
+        "explanation": "mountain تعني جبل، ونقول: The mountain is high.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلّم في هذا الدرس الحروف Pp وQq وRr وSs وTt، ونسمع صوت كل حرف في أول الكلمة، ثم نكتب كلماتها ونقرؤها.\n\n## الحروف وكلماتها\n| الحرف | الكلمة | المعنى | الصوت |\n|---|---|---|---|\n| Pp | pen | قلم | p |\n| Qq | queen | ملكة | q |\n| Rr | rabbit | أرنب | r |\n| Ss | sun | شمس | s |\n| Tt | tree | شجرة | t |\n\n## خطوات الكتابة\n1. أنصت إلى الكلمة ثم أرددها.\n2. أحدد الحرف الأول فيها.\n3. أكتب الحرف الكبير والصغير على السطر.\n4. أكتب الكلمة كاملة وأقرؤها.\n\n## تنبيه مهم\n- حرف Qq في queen يُنطق q وليس «كو».\n- لا أخلط بين p وq؛ فالحرف p في pen والحرف q في queen.\n- حرف Tt في tree يُنطق t.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف وكلمات\",\"items\":[{\"title\":\"Pp — pen\",\"text\":\"قلم، صوتها p\"},{\"title\":\"Qq — queen\",\"text\":\"ملكة، صوتها q\"},{\"title\":\"Rr — rabbit\",\"text\":\"أرنب، صوتها r\"},{\"title\":\"Ss — sun\",\"text\":\"شمس، صوتها s\"},{\"title\":\"Tt — tree\",\"text\":\"شجرة، صوتها t\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: الحرف الأول في الكلمة\nالكلمة sun، أول حرف فيها هو s، وصوته s.\nأصل الحرف بالكلمة: s + un = **sun — شمس**\n### مثال 2: الحرف الناقص\nالكلمة: _ueen ومعناها ملكة.\nالحرف الناقص في أولها هو q = **queen**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تبدأ بحرف Pp؟",
+        "options": [
+         "rabbit",
+         "pen",
+         "tree",
+         "sun"
+        ],
+        "answer": 1,
+        "explanation": "pen تبدأ بالحرف Pp، وصوته p.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "ما الحرف الأول في كلمة rabbit؟",
+        "options": [
+         "p",
+         "q",
+         "r",
+         "s"
+        ],
+        "answer": 2,
+        "explanation": "rabbit تبدأ بالحرف Rr، وصوته r.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة sun تبدأ بالحرف Ss.",
+        "answer": true,
+        "explanation": "sun تبدأ بالحرف Ss، وصوته s.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير T.",
+        "answer": "t",
+        "explanation": "الحرف الكبير T يُكتب صغيرًا t كما في كلمة tree.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الخامسة: Friends Actions Things",
+   "description": "الأصدقاء والأشخاص والأشياء: مفردات الدرس وجمل This is وHe وShe، والحروف Uu–Zz وأصواتها وكتابتها، مع نموذج مراجعة واختبار شهري.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**الأصدقاء والأشخاص والأشياء** كلمات إنجليزية نستعملها كل يوم في الصف والبيت، ونتعلّم في هذا الدرس أن نسمعها ونعرّف بها في جمل قصيرة تبدأ بكلمة This is.\n\n## كلمات الدرس\n| الكلمة | المعنى | جملة |\n|---|---|---|\n| friend | صديق | This is my friend. |\n| teacher | معلم | He is my teacher. |\n| boy | ولد | He is a boy. |\n| girl | فتاة | She is a girl. |\n| book | كتاب | This is my book. |\n| bag | حقيبة | My bag is new. |\n| pencil | قلم رصاص | I have a pencil. |\n| chair | كرسي | I sit on the chair. |\n\n## خطوات الاستماع\n1. أنصت إلى الكلمة ثم أشير إلى الشخص أو الشيء المناسب.\n2. أستعمل This is للتعريف بشيء قريب مني: This is my book.\n3. أستعمل He is للولد أو الرجل، وShe is للفتاة أو المرأة.\n4. أستعمل my للملك: my bag, my pencil.\n\n## تنبيه مهم\n- لا أقول This my friend؛ الصواب This is my friend.\n- لا أستعمل She للولد ولا He للفتاة.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"compare\",\"title\":\"أشخاص أم أشياء؟\",\"left\":{\"title\":\"أشخاص\",\"points\":[\"friend\",\"teacher\",\"boy\",\"girl\"]},\"right\":{\"title\":\"أشياء\",\"points\":[\"book\",\"bag\",\"pencil\",\"chair\"]}}\n```\n\n## أمثلة مشروحة\n### مثال 1: التعريف بصديق\nأشير إلى ولد بجانبي وأعرّف به.\nأبدأ بكلمة This is، ثم أضيف my friend.\nالجملة: This is my friend = **هذا صديقي**\n### مثال 2: اختيار الضمير\nأشير إلى فتاة في الصف.\nالضمير المناسب لها هو She.\nالجملة: She is a girl = **هي فتاة**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «صديق»؟",
+        "options": [
+         "teacher",
+         "chair",
+         "book",
+         "friend"
+        ],
+        "answer": 3,
+        "explanation": "friend تعني صديق، ونقول: This is my friend.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أكمل: This ___ my bag.",
+        "options": [
+         "is",
+         "are",
+         "am",
+         "be"
+        ],
+        "answer": 0,
+        "explanation": "مع This نستعمل is، فالجملة: This is my bag.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة chair تعني «كرسي».",
+        "answer": true,
+        "explanation": "chair تعني كرسي، ونقول: I sit on the chair.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "ما معنى كلمة pencil بالعربية؟",
+        "answer": "قلم رصاص|قلم",
+        "explanation": "pencil تعني قلم رصاص، ونقول: I have a pencil.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلّم في هذا الدرس الحروف الأخيرة Uu وVv وWw وXx وYy وZz، ونسمع صوت كل حرف، ثم نكتب كلماتها ونقرؤها، ونستعرض الحروف من Aa إلى Zz.\n\n## الحروف وكلماتها\n| الحرف | الكلمة | المعنى | الصوت |\n|---|---|---|---|\n| Uu | umbrella | مظلة | u |\n| Vv | van | شاحنة صغيرة | v |\n| Ww | water | ماء | w |\n| Xx | box | صندوق | x |\n| Yy | yellow | أصفر | y |\n| Zz | zebra | حمار وحشي | z |\n\n## خطوات الكتابة\n1. أنصت إلى الكلمة ثم أرددها.\n2. أحدد الحرف الأول فيها.\n3. أكتب الحرف الكبير والصغير على السطر.\n4. أقرأ الحروف من Aa إلى Zz بالترتيب.\n\n## تنبيه مهم\n- حرف Uu حرف صوتي، وكلمته umbrella تبدأ به.\n- لا أخلط بين Vv وWw؛ فالحرف v في van والحرف w في water.\n- حرف Xx يأتي في وسط الكلمة مثل box، ويُنطق ks.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"آخر حروف الأبجدية\",\"items\":[{\"title\":\"Uu — umbrella\",\"text\":\"مظلة، صوتها u\"},{\"title\":\"Vv — van\",\"text\":\"شاحنة صغيرة، صوتها v\"},{\"title\":\"Ww — water\",\"text\":\"ماء، صوتها w\"},{\"title\":\"Xx — box\",\"text\":\"صندوق، صوتها ks\"},{\"title\":\"Yy — yellow\",\"text\":\"أصفر، صوتها y\"},{\"title\":\"Zz — zebra\",\"text\":\"حمار وحشي، صوتها z\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: الحرف الأول في الكلمة\nالكلمة water، أول حرف فيها هو w، وصوته w.\nأصل الحرف بالكلمة: w + ater = **water — ماء**\n### مثال 2: الحرف الأخير في الأبجدية\nترتيب الحروف: U, V, W, X, Y, Z.\nآخر حرف فيها هو Z، وكلمته zebra = **zebra — حمار وحشي**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تبدأ بحرف Vv؟",
+        "options": [
+         "umbrella",
+         "van",
+         "water",
+         "box"
+        ],
+        "answer": 1,
+        "explanation": "van تبدأ بالحرف Vv، وصوته v.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "ما الحرف الأول في كلمة zebra؟",
+        "options": [
+         "x",
+         "y",
+         "z",
+         "w"
+        ],
+        "answer": 2,
+        "explanation": "zebra تبدأ بالحرف Zz، وصوته z.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة water تبدأ بالحرف Ww.",
+        "answer": true,
+        "explanation": "water تبدأ بالحرف Ww، وصوته w.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير Y.",
+        "answer": "y",
+        "explanation": "الحرف الكبير Y يُكتب صغيرًا y كما في كلمة yellow.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "title": "الاختبار الشهري الأول — الانجليزي (ف1) (الوحدة الأولى: Unit1 Feelings)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات تدل على الشعور بالعطش؟",
+     "options": [
+      "hungry",
+      "sleepy",
+      "scared",
+      "thirsty"
+     ],
+     "answer": 3,
+     "explanation": "thirsty تعني عطشان، ونقول: I am thirsty.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة angry؟",
+     "options": [
+      "سعيد",
+      "خائف",
+      "غاضب",
+      "نعسان"
+     ],
+     "answer": 2,
+     "explanation": "angry تعني غاضب، ونقول: He is angry.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: She ___ tired. (هي متعبة)",
+     "options": [
+      "am",
+      "are",
+      "is",
+      "be"
+     ],
+     "answer": 2,
+     "explanation": "مع She نستعمل is، فالجملة: She is tired.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Dd؟",
+     "options": [
+      "cat",
+      "dog",
+      "egg",
+      "ball"
+     ],
+     "answer": 1,
+     "explanation": "dog تبدأ بالحرف Dd، وصوته d.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Bb؟",
+     "options": [
+      "apple",
+      "dog",
+      "egg",
+      "ball"
+     ],
+     "answer": 3,
+     "explanation": "ball تبدأ بالحرف Bb، وصوته b.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأول في كلمة egg؟",
+     "options": [
+      "a",
+      "e",
+      "i",
+      "c"
+     ],
+     "answer": 1,
+     "explanation": "egg تبدأ بالحرف Ee، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة تصف ولدًا غاضبًا؟",
+     "options": [
+      "He is angry.",
+      "She is happy.",
+      "I am sleepy.",
+      "They are apples."
+     ],
+     "answer": 0,
+     "explanation": "للولد نستعمل He، والغضب هو angry: He is angry.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة scared؟",
+     "options": [
+      "جائع",
+      "خائف",
+      "متعب",
+      "سعيد"
+     ],
+     "answer": 1,
+     "explanation": "scared تعني خائف، ونقول: The cat is scared.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الصغير للحرف الكبير C هو:",
+     "options": [
+      "e",
+      "a",
+      "d",
+      "c"
+     ],
+     "answer": 3,
+     "explanation": "الحرف الكبير C يُكتب صغيرًا c كما في كلمة cat.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «نعسان»؟",
+     "options": [
+      "sleepy",
+      "sad",
+      "angry",
+      "happy"
+     ],
+     "answer": 0,
+     "explanation": "sleepy تعني نعسان، ونقول: I am sleepy.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة happy تعني «حزين».",
+     "answer": false,
+     "explanation": "happy تعني سعيد، أما حزين فهي sad.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: I am thirsty. للتعبير عن العطش.",
+     "answer": true,
+     "explanation": "thirsty تعني عطشان، والجملة صحيحة مع am.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة apple تبدأ بالحرف Ee.",
+     "answer": false,
+     "explanation": "apple تبدأ بالحرف Aa، أما egg فتبدأ بالحرف Ee.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نكتب الحرف الكبير D على السطر مثل الحرف الصغير d.",
+     "answer": false,
+     "explanation": "للحرف الكبير D شكل يختلف عن الحرف الصغير d.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة tired تدل على الشعور بالتعب.",
+     "answer": true,
+     "explanation": "tired تعني متعب، ونقول: I am tired.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة hungry بالعربية؟",
+     "answer": "جائع|جوعان",
+     "explanation": "hungry تعني جائع، ونقول: I am hungry.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الكبير للحرف الصغير b.",
+     "answer": "B",
+     "explanation": "الحرف الصغير b يُكتب كبيرًا B كما في كلمة ball.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: Are you hungry? — Yes, I ___.",
+     "answer": "am",
+     "explanation": "الإجابة المثبتة عن السؤال هي: Yes, I am.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «سعيد»؟",
+     "answer": "happy",
+     "explanation": "سعيد هي happy، ونقول: I am happy.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة cat؟",
+     "answer": "c|C",
+     "explanation": "cat تبدأ بالحرف Cc، وصوته k.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الثاني — الانجليزي (ف1) (الوحدة الثانية: Things we Wear)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات نلبسها في القدمين؟",
+     "options": [
+      "hat",
+      "shoes",
+      "jacket",
+      "dress"
+     ],
+     "answer": 1,
+     "explanation": "shoes تعني حذاء ونلبسه في القدمين.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة dress؟",
+     "options": [
+      "فستان",
+      "بنطال",
+      "قبعة",
+      "جوارب"
+     ],
+     "answer": 0,
+     "explanation": "dress تعني فستان، ونقول: She wears a dress.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: It is cold. I wear a ___.",
+     "options": [
+      "jacket",
+      "dress",
+      "skirt",
+      "socks"
+     ],
+     "answer": 0,
+     "explanation": "السترة jacket هي المناسبة للجو البارد.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Jj؟",
+     "options": [
+      "jam",
+      "goat",
+      "hat",
+      "fish"
+     ],
+     "answer": 0,
+     "explanation": "jam تبدأ بالحرف Jj، وصوته j.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأول في كلمة goat؟",
+     "options": [
+      "j",
+      "g",
+      "f",
+      "h"
+     ],
+     "answer": 1,
+     "explanation": "goat تبدأ بالحرف Gg، وصوته g.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الصغير للحرف الكبير F هو:",
+     "options": [
+      "h",
+      "t",
+      "f",
+      "j"
+     ],
+     "answer": 2,
+     "explanation": "الحرف الكبير F يُكتب صغيرًا f كما في كلمة fish.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة تصف فتاة تلبس تنورة؟",
+     "options": [
+      "He wears a skirt.",
+      "She wear a skirt.",
+      "She wears a skirt.",
+      "She wearing skirt."
+     ],
+     "answer": 2,
+     "explanation": "مع She نضيف s للفعل، فالصواب: She wears a skirt.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة socks؟",
+     "options": [
+      "حذاء",
+      "قميص",
+      "قبعة",
+      "جوارب"
+     ],
+     "answer": 3,
+     "explanation": "socks تعني جوارب، ونقول: My socks are white.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «سترة»؟",
+     "options": [
+      "jacket",
+      "shirt",
+      "skirt",
+      "trousers"
+     ],
+     "answer": 0,
+     "explanation": "jacket تعني سترة، ونقول: I wear a jacket.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Ii؟",
+     "options": [
+      "jam",
+      "hat",
+      "igloo",
+      "fish"
+     ],
+     "answer": 2,
+     "explanation": "igloo تبدأ بالحرف Ii، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة shirt تعني «حذاء».",
+     "answer": false,
+     "explanation": "shirt تعني قميص، أما الحذاء فهو shoes.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الجملة I wear a hat. صحيحة.",
+     "answer": true,
+     "explanation": "hat اسم مفرد فيصح وضع a قبله: I wear a hat.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة fish تبدأ بحرف Hh.",
+     "answer": false,
+     "explanation": "fish تبدأ بالحرف Ff، أما Hh ففي كلمة hat.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نستعمل a مع كلمة trousers.",
+     "answer": false,
+     "explanation": "trousers اسم جمع، فلا نضع قبله a.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف Gg يأتي بعد الحرف Ff في الترتيب الأبجدي.",
+     "answer": true,
+     "explanation": "الترتيب: E ثم F ثم G، فالحرف Gg يأتي بعد Ff.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «قبعة»؟",
+     "answer": "hat",
+     "explanation": "القبعة هي hat، ونقول: I wear a hat.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: My socks ___ white.",
+     "answer": "are",
+     "explanation": "socks اسم جمع، فنستعمل معه are: My socks are white.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة hat؟",
+     "answer": "h|H",
+     "explanation": "hat تبدأ بالحرف Hh، وصوته h.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة trousers بالعربية؟",
+     "answer": "بنطال|بنطلون",
+     "explanation": "trousers تعني بنطال، ونقول: My trousers are new.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الكبير للحرف الصغير j.",
+     "answer": "J",
+     "explanation": "الحرف الصغير j يُكتب كبيرًا J كما في كلمة jam.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الثالث — الانجليزي (ف1) (الوحدة الثالثة: Things we do)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات تعني «يركض»؟",
+     "options": [
+      "run",
+      "swim",
+      "eat",
+      "write"
+     ],
+     "answer": 0,
+     "explanation": "run تعني يركض، ونقول: I run in the park.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة eat؟",
+     "options": [
+      "يشرب",
+      "يلعب",
+      "يقرأ",
+      "يأكل"
+     ],
+     "answer": 3,
+     "explanation": "eat تعني يأكل، ونقول: I eat an apple.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: I ___ football. (ألعب كرة القدم)",
+     "options": [
+      "play",
+      "read",
+      "drink",
+      "jump"
+     ],
+     "answer": 0,
+     "explanation": "لعب كرة القدم فعله play، فالجملة: I play football.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Mm؟",
+     "options": [
+      "nose",
+      "moon",
+      "kite",
+      "orange"
+     ],
+     "answer": 1,
+     "explanation": "moon تبدأ بالحرف Mm، وصوته m.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأول في كلمة lion؟",
+     "options": [
+      "n",
+      "k",
+      "m",
+      "l"
+     ],
+     "answer": 3,
+     "explanation": "lion تبدأ بالحرف Ll، وصوته l.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الصغير للحرف الكبير O هو:",
+     "options": [
+      "o",
+      "n",
+      "m",
+      "k"
+     ],
+     "answer": 0,
+     "explanation": "الحرف الكبير O هو نفسه شكله الصغير o.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة تصف قدرة على السباحة؟",
+     "options": [
+      "I can swim.",
+      "I can to swim.",
+      "I swim can.",
+      "I can swimming."
+     ],
+     "answer": 0,
+     "explanation": "بعد can يأتي الفعل مباشرة، فالصواب: I can swim.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة nose؟",
+     "options": [
+      "قمر",
+      "أسد",
+      "برتقالة",
+      "أنف"
+     ],
+     "answer": 3,
+     "explanation": "nose تعني أنف، وتبدأ بالحرف Nn.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «يكتب»؟",
+     "options": [
+      "write",
+      "read",
+      "play",
+      "run"
+     ],
+     "answer": 0,
+     "explanation": "write تعني يكتب، ونقول: I write my name.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات تبدأ بحرف Kk؟",
+     "options": [
+      "lion",
+      "moon",
+      "nose",
+      "kite"
+     ],
+     "answer": 3,
+     "explanation": "kite تبدأ بالحرف Kk، وصوته k.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة swim تعني «يقفز».",
+     "answer": false,
+     "explanation": "swim تعني يسبح، أما يقفز فهي jump.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الجملة I can jump. صحيحة.",
+     "answer": true,
+     "explanation": "الفعل جاء بعد can مباشرة، فالجملة صحيحة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة nose تبدأ بالحرف Mm.",
+     "answer": false,
+     "explanation": "nose تبدأ بالحرف Nn، أما Mm ففي كلمة moon.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف Kk يأتي قبل الحرف Ll في الترتيب الأبجدي.",
+     "answer": true,
+     "explanation": "الترتيب: J ثم K ثم L، فالحرف Kk يأتي قبل Ll.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة orange تعني «أسد».",
+     "answer": false,
+     "explanation": "orange تعني برتقالة، أما الأسد فهو lion.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «يأكل»؟",
+     "answer": "eat",
+     "explanation": "يأكل هي eat، ونقول: I eat an apple.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: I ___ my name. (أكتب اسمي)",
+     "answer": "write",
+     "explanation": "كتابة الاسم فعلها write، فالجملة: I write my name.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة kite؟",
+     "answer": "k|K",
+     "explanation": "kite تبدأ بالحرف Kk، وصوته k.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة jump بالعربية؟",
+     "answer": "يقفز|قفز",
+     "explanation": "jump تعني يقفز، ونقول: I can jump.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الكبير للحرف الصغير n.",
+     "answer": "N",
+     "explanation": "الحرف الصغير n يُكتب كبيرًا N كما في كلمة nose.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الرابع — الانجليزي (ف1) (الوحدة الرابعة: Beautiful Nature)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات نراها في السماء ليلًا؟",
+     "options": [
+      "tree",
+      "moon",
+      "flower",
+      "sea"
+     ],
+     "answer": 1,
+     "explanation": "moon تعني قمر ونراه في السماء ليلًا.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة sea؟",
+     "options": [
+      "جبل",
+      "شمس",
+      "بحر",
+      "زهرة"
+     ],
+     "answer": 2,
+     "explanation": "sea تعني بحر، ونقول: The sea is big.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: The sun ___ hot.",
+     "options": [
+      "is",
+      "are",
+      "am",
+      "be"
+     ],
+     "answer": 0,
+     "explanation": "مع The sun نستعمل is، فالجملة: The sun is hot.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Rr؟",
+     "options": [
+      "pen",
+      "queen",
+      "rabbit",
+      "sun"
+     ],
+     "answer": 2,
+     "explanation": "rabbit تبدأ بالحرف Rr، وصوته r.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأول في كلمة tree؟",
+     "options": [
+      "s",
+      "t",
+      "p",
+      "q"
+     ],
+     "answer": 1,
+     "explanation": "tree تبدأ بالحرف Tt، وصوته t.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الصغير للحرف الكبير S هو:",
+     "options": [
+      "t",
+      "r",
+      "q",
+      "s"
+     ],
+     "answer": 3,
+     "explanation": "الحرف الكبير S يُكتب صغيرًا s كما في كلمة sun.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة تصف شجرة خضراء؟",
+     "options": [
+      "The tree is red.",
+      "The tree is green.",
+      "The tree are green.",
+      "The tree am green."
+     ],
+     "answer": 1,
+     "explanation": "مع The tree نستعمل is، واللون الأخضر green.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة mountain؟",
+     "options": [
+      "شمس",
+      "قمر",
+      "جبل",
+      "بحر"
+     ],
+     "answer": 2,
+     "explanation": "mountain تعني جبل، ونقول: The mountain is high.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «نجمة»؟",
+     "options": [
+      "sun",
+      "moon",
+      "sky",
+      "star"
+     ],
+     "answer": 3,
+     "explanation": "star تعني نجمة، ونقول: I see a star.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات تبدأ بحرف Pp؟",
+     "options": [
+      "queen",
+      "pen",
+      "rabbit",
+      "tree"
+     ],
+     "answer": 1,
+     "explanation": "pen تبدأ بالحرف Pp، وصوته p.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة flower تعني «شجرة».",
+     "answer": false,
+     "explanation": "flower تعني زهرة، أما الشجرة فهي tree.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الجملة The sky is blue. صحيحة.",
+     "answer": true,
+     "explanation": "مع The sky نستعمل is، والسماء لونها أزرق blue.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف الكبير للحرف p هو Q.",
+     "answer": false,
+     "explanation": "الحرف الكبير للحرف p هو P، أما Q فهو حرف آخر.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة tree تبدأ بالحرف Tt.",
+     "answer": true,
+     "explanation": "tree تبدأ بالحرف Tt، وصوته t.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: a moon للتعبير عن القمر.",
+     "answer": false,
+     "explanation": "الصواب: the moon، فنستعمل the مع القمر.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «شمس»؟",
+     "answer": "sun",
+     "explanation": "الشمس هي sun، ونقول: The sun is hot.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: I see a ___. (أرى نجمة)",
+     "answer": "star",
+     "explanation": "النجمة هي star، فالجملة: I see a star.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة flower؟",
+     "answer": "f|F",
+     "explanation": "flower تبدأ بالحرف Ff، وصوته f.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة tree بالعربية؟",
+     "answer": "شجرة",
+     "explanation": "tree تعني شجرة، ونقول: The tree is green.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الكبير للحرف الصغير r.",
+     "answer": "R",
+     "explanation": "الحرف الصغير r يُكتب كبيرًا R كما في كلمة rabbit.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الخامس — الانجليزي (ف1) (الوحدة الخامسة: Friends Actions Things)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات تعني «كتاب»؟",
+     "options": [
+      "bag",
+      "chair",
+      "pencil",
+      "book"
+     ],
+     "answer": 3,
+     "explanation": "book تعني كتاب، ونقول: This is my book.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة teacher؟",
+     "options": [
+      "طالب",
+      "صديق",
+      "فتاة",
+      "معلم"
+     ],
+     "answer": 3,
+     "explanation": "teacher تعني معلم، ونقول: He is my teacher.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: He ___ my friend.",
+     "options": [
+      "are",
+      "is",
+      "am",
+      "be"
+     ],
+     "answer": 1,
+     "explanation": "مع He نستعمل is، فالجملة: He is my friend.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات تبدأ بحرف Uu؟",
+     "options": [
+      "van",
+      "water",
+      "box",
+      "umbrella"
+     ],
+     "answer": 3,
+     "explanation": "umbrella تبدأ بالحرف Uu، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأول في كلمة van؟",
+     "options": [
+      "w",
+      "u",
+      "z",
+      "v"
+     ],
+     "answer": 3,
+     "explanation": "van تبدأ بالحرف Vv، وصوته v.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الصغير للحرف الكبير Z هو:",
+     "options": [
+      "y",
+      "x",
+      "w",
+      "z"
+     ],
+     "answer": 3,
+     "explanation": "الحرف الكبير Z يُكتب صغيرًا z كما في كلمة zebra.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة تصف ولدًا؟",
+     "options": [
+      "She is a boy.",
+      "He is a boy.",
+      "He are a boy.",
+      "He am a boy."
+     ],
+     "answer": 1,
+     "explanation": "للولد نستعمل He مع is، فالصواب: He is a boy.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة student؟",
+     "options": [
+      "معلم",
+      "صديق",
+      "طالب",
+      "كرسي"
+     ],
+     "answer": 2,
+     "explanation": "student تعني طالب، والجمع students.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «أصفر»؟",
+     "options": [
+      "yellow",
+      "water",
+      "zebra",
+      "box"
+     ],
+     "answer": 0,
+     "explanation": "yellow تعني أصفر، ونقول: The sun is yellow.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه الكلمات فيها حرف Xx؟",
+     "options": [
+      "box",
+      "van",
+      "water",
+      "yellow"
+     ],
+     "answer": 0,
+     "explanation": "box فيها حرف Xx، ويُنطق ks.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة pencil تعني «قلم رصاص».",
+     "answer": true,
+     "explanation": "pencil تعني قلم رصاص، ونقول: I have a pencil.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة water تعني «ماء».",
+     "answer": true,
+     "explanation": "water تعني ماء، وتبدأ بالحرف Ww.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة zebra تبدأ بالحرف Ss.",
+     "answer": false,
+     "explanation": "zebra تبدأ بالحرف Zz، أما Ss ففي كلمة sun.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: She is a boy.",
+     "answer": false,
+     "explanation": "الولد نستعمل معه He، فالصواب: He is a boy.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة chair تعني «طاولة».",
+     "answer": false,
+     "explanation": "chair تعني كرسي، أما الطاولة فهي table.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «صديق»؟",
+     "answer": "friend",
+     "explanation": "الصديق هو friend، ونقول: This is my friend.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: This is my ___. (هذه حقيبتي)",
+     "answer": "bag",
+     "explanation": "الحقيبة هي bag، فالجملة: This is my bag.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة water؟",
+     "answer": "w|W",
+     "explanation": "water تبدأ بالحرف Ww، وصوته w.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة zebra بالعربية؟",
+     "answer": "حمار وحشي|حمار وحشية",
+     "explanation": "zebra تعني حمار وحشي، وتبدأ بالحرف Zz.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الكبير للحرف الصغير v.",
+     "answer": "V",
+     "explanation": "الحرف الصغير v يُكتب كبيرًا V كما في كلمة van.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 1 — الانجليزي (ف1) (الوحدة الأولى: Unit1 Feelings)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة معناها «غاضب»؟",
+     "options": [
+      "happy",
+      "sad",
+      "angry",
+      "tired"
+     ],
+     "answer": 2,
+     "explanation": "angry تعني غاضب، ونقول: He is angry.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة صحيحة للتعبير عن الجوع؟",
+     "options": [
+      "I hungry.",
+      "I am hungry.",
+      "I is hungry.",
+      "I are hungry."
+     ],
+     "answer": 1,
+     "explanation": "مع I نستعمل am، فالصواب: I am hungry.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الأول في كلمة dog هو:",
+     "options": [
+      "b",
+      "p",
+      "d",
+      "g"
+     ],
+     "answer": 2,
+     "explanation": "dog تبدأ بالحرف Dd، وصوته d.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الكلمة egg تبدأ بالحرف:",
+     "options": [
+      "E",
+      "A",
+      "I",
+      "O"
+     ],
+     "answer": 0,
+     "explanation": "egg تبدأ بالحرف Ee، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة tired؟",
+     "options": [
+      "جائع",
+      "خائف",
+      "سعيد",
+      "متعب"
+     ],
+     "answer": 3,
+     "explanation": "tired تعني متعب، ونقول: I am tired.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة thirsty تعني عطشان.",
+     "answer": true,
+     "explanation": "thirsty تعني عطشان، ونقول: I am thirsty.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "حرف Cc في كلمة cat يُنطق «سي».",
+     "answer": false,
+     "explanation": "C في cat يُنطق k، فالكلمة تُنطق «كات».",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: He are angry.",
+     "answer": false,
+     "explanation": "مع He نستعمل is، فالصواب: He is angry.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ترجم إلى العربية: sad",
+     "answer": "حزين|حزينة",
+     "explanation": "sad تعني حزين، ونقول: She is sad.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة apple؟",
+     "answer": "a|A",
+     "explanation": "apple تبدأ بالحرف Aa، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: I ___ happy. (أنا سعيد)",
+     "answer": "am",
+     "explanation": "مع I نستعمل am، فالجملة: I am happy.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «بيضة»؟",
+     "answer": "egg",
+     "explanation": "البيضة هي egg، وتبدأ بالحرف Ee.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 2 — الانجليزي (ف1) (الوحدة الثانية: Things we Wear)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «حذاء»؟",
+     "options": [
+      "shoes",
+      "socks",
+      "trousers",
+      "skirt"
+     ],
+     "answer": 0,
+     "explanation": "shoes تعني حذاء، ونقول: I wear shoes.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة hat؟",
+     "options": [
+      "سترة",
+      "تنورة",
+      "فستان",
+      "قبعة"
+     ],
+     "answer": 3,
+     "explanation": "hat تعني قبعة، ونقول: I wear a hat.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة صحيحة؟",
+     "options": [
+      "She wear a dress.",
+      "She wears a dress.",
+      "She wearing a dress.",
+      "She to wear a dress."
+     ],
+     "answer": 1,
+     "explanation": "مع She نضيف s للفعل، فالصواب: She wears a dress.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Hh؟",
+     "options": [
+      "goat",
+      "fish",
+      "hat",
+      "jam"
+     ],
+     "answer": 2,
+     "explanation": "hat تبدأ بالحرف Hh، وصوته h.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الأول في كلمة fish هو:",
+     "options": [
+      "f",
+      "h",
+      "g",
+      "j"
+     ],
+     "answer": 0,
+     "explanation": "fish تبدأ بالحرف Ff، وصوته f.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة trousers من أسماء الجمع فلا نضع قبلها a.",
+     "answer": true,
+     "explanation": "trousers اسم جمع، فنقول: trousers بلا a.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة goat تعني «سمكة».",
+     "answer": false,
+     "explanation": "goat تعني ماعز، أما السمكة فهي fish.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف الكبير للحرف g هو J.",
+     "answer": false,
+     "explanation": "الحرف الكبير للحرف g هو G، أما J فهو حرف آخر.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «جوارب»؟",
+     "answer": "socks",
+     "explanation": "الجوارب هي socks، ونقول: My socks are white.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة jacket؟",
+     "answer": "j|J",
+     "explanation": "jacket تبدأ بالحرف Jj، وصوته j.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: I ___ a shirt. (أنا ألبس قميصًا)",
+     "answer": "wear",
+     "explanation": "الفعل المناسب هو wear، فالجملة: I wear a shirt.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة skirt بالعربية؟",
+     "answer": "تنورة",
+     "explanation": "skirt تعني تنورة، ونقول: She wears a skirt.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 3 — الانجليزي (ف1) (الوحدة الثالثة: Things we do)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «يقفز»؟",
+     "options": [
+      "jump",
+      "drink",
+      "read",
+      "write"
+     ],
+     "answer": 0,
+     "explanation": "jump تعني يقفز، ونقول: I can jump.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة drink؟",
+     "options": [
+      "يأكل",
+      "يشرب",
+      "يركض",
+      "يكتب"
+     ],
+     "answer": 1,
+     "explanation": "drink تعني يشرب، ونقول: I drink water.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: I can ___ (أستطيع السباحة)",
+     "options": [
+      "to swim",
+      "swimming",
+      "swim",
+      "swims"
+     ],
+     "answer": 2,
+     "explanation": "بعد can يأتي الفعل مباشرة بلا to، فالصواب: I can swim.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Nn؟",
+     "options": [
+      "kite",
+      "nose",
+      "moon",
+      "orange"
+     ],
+     "answer": 1,
+     "explanation": "nose تبدأ بالحرف Nn، وصوته n.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Ll هو:",
+     "options": [
+      "K",
+      "N",
+      "M",
+      "O"
+     ],
+     "answer": 2,
+     "explanation": "الترتيب: K ثم L ثم M، فالحرف التالي للحرف Ll هو Mm.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة kite تعني «طائرة ورقية».",
+     "answer": true,
+     "explanation": "kite تعني طائرة ورقية، وتبدأ بالحرف Kk.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: I eating an apple.",
+     "answer": false,
+     "explanation": "مع I نستعمل الفعل كما هو، فالصواب: I eat an apple.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة lion تبدأ بالحرف Mm.",
+     "answer": false,
+     "explanation": "lion تبدأ بالحرف Ll، أما Mm ففي كلمة moon.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «يقفز»؟",
+     "answer": "jump",
+     "explanation": "يقفز هي jump، ونقول: I can jump.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة orange؟",
+     "answer": "o|O",
+     "explanation": "orange تبدأ بالحرف Oo، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: I ___ water. (أشرب الماء)",
+     "answer": "drink",
+     "explanation": "شرب الماء فعله drink، فالجملة: I drink water.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة moon بالعربية؟",
+     "answer": "قمر",
+     "explanation": "moon تعني قمر، ونقول: The moon is white.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 4 — الانجليزي (ف1) (الوحدة الرابعة: Beautiful Nature)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «زهرة»؟",
+     "options": [
+      "flower",
+      "tree",
+      "sea",
+      "sky"
+     ],
+     "answer": 0,
+     "explanation": "flower تعني زهرة، ونقول: This is a red flower.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة star؟",
+     "options": [
+      "شمس",
+      "قمر",
+      "بحر",
+      "نجمة"
+     ],
+     "answer": 3,
+     "explanation": "star تعني نجمة، ونقول: I see a star.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: The sea ___ big.",
+     "options": [
+      "am",
+      "are",
+      "is",
+      "be"
+     ],
+     "answer": 2,
+     "explanation": "مع The sea نستعمل is، فالجملة: The sea is big.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Qq؟",
+     "options": [
+      "pen",
+      "queen",
+      "rabbit",
+      "sun"
+     ],
+     "answer": 1,
+     "explanation": "queen تبدأ بالحرف Qq، وصوته q.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Tt؟",
+     "options": [
+      "tree",
+      "sun",
+      "pen",
+      "rabbit"
+     ],
+     "answer": 0,
+     "explanation": "tree تبدأ بالحرف Tt، وصوته t.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة moon تعني «قمر».",
+     "answer": true,
+     "explanation": "moon تعني قمر، ونقول: The moon is white.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: a sun.",
+     "answer": false,
+     "explanation": "الصواب: the sun، فنستعمل the مع الشمس.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة queen تبدأ بالحرف Pp.",
+     "answer": false,
+     "explanation": "queen تبدأ بالحرف Qq، أما Pp ففي كلمة pen.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «بحر»؟",
+     "answer": "sea",
+     "explanation": "البحر هو sea، ونقول: The sea is big.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة pen؟",
+     "answer": "p|P",
+     "explanation": "pen تبدأ بالحرف Pp، وصوته p.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: The tree is ___. (الشجرة خضراء)",
+     "answer": "green",
+     "explanation": "اللون الأخضر هو green، فالجملة: The tree is green.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة sky بالعربية؟",
+     "answer": "السماء|سماء",
+     "explanation": "sky تعني السماء، ونقول: The sky is blue.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 5 — الانجليزي (ف1) (الوحدة الخامسة: Friends Actions Things)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «معلم»؟",
+     "options": [
+      "student",
+      "teacher",
+      "friend",
+      "boy"
+     ],
+     "answer": 1,
+     "explanation": "teacher تعني معلم، ونقول: He is my teacher.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة girl؟",
+     "options": [
+      "ولد",
+      "كتاب",
+      "فتاة",
+      "كرسي"
+     ],
+     "answer": 2,
+     "explanation": "girl تعني فتاة، ونقول: She is a girl.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: She is a ___ (هي فتاة)",
+     "options": [
+      "boy",
+      "girl",
+      "book",
+      "pencil"
+     ],
+     "answer": 1,
+     "explanation": "مع She نستعمل girl، فالجملة: She is a girl.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تحتوي على حرف Xx؟",
+     "options": [
+      "box",
+      "van",
+      "water",
+      "zebra"
+     ],
+     "answer": 0,
+     "explanation": "box فيها حرف Xx، ويُنطق ks.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Ww هو:",
+     "options": [
+      "U",
+      "V",
+      "X",
+      "Y"
+     ],
+     "answer": 2,
+     "explanation": "الترتيب: W ثم X ثم Y، فالحرف التالي للحرف Ww هو Xx.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة book تعني «كتاب».",
+     "answer": true,
+     "explanation": "book تعني كتاب، ونقول: This is my book.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: He is a girl.",
+     "answer": false,
+     "explanation": "مع الفتاة نستعمل She، فالصواب: She is a girl.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة yellow تعني «أحمر».",
+     "answer": false,
+     "explanation": "yellow تعني أصفر، أما الأحمر فهو red.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الكلمة الإنجليزية التي تعني «حقيبة»؟",
+     "answer": "bag",
+     "explanation": "الحقيبة هي bag، ونقول: This is my bag.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة umbrella؟",
+     "answer": "u|U",
+     "explanation": "umbrella تبدأ بالحرف Uu، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: I sit on the ___ (أجلس على الكرسي)",
+     "answer": "chair",
+     "explanation": "الكرسي هو chair، فالجملة: I sit on the chair.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة yellow بالعربية؟",
+     "answer": "أصفر",
+     "explanation": "yellow تعني أصفر، ونقول: The sun is yellow.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار النهائي — الانجليزي (ف1) (الوحدات 1–5)",
+   "category": "final",
+   "passScore": 60,
+   "timeLimitMin": 90,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «خائف»؟",
+     "options": [
+      "scared",
+      "sleepy",
+      "hungry",
+      "happy"
+     ],
+     "answer": 0,
+     "explanation": "scared تعني خائف، ونقول: The cat is scared.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «فستان»؟",
+     "options": [
+      "skirt",
+      "shirt",
+      "hat",
+      "dress"
+     ],
+     "answer": 3,
+     "explanation": "dress تعني فستان، ونقول: She wears a dress.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «يقرأ»؟",
+     "options": [
+      "write",
+      "drink",
+      "run",
+      "read"
+     ],
+     "answer": 3,
+     "explanation": "read تعني يقرأ، ونقول: I read a book.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «جبل»؟",
+     "options": [
+      "sea",
+      "sky",
+      "mountain",
+      "tree"
+     ],
+     "answer": 2,
+     "explanation": "mountain تعني جبل، ونقول: The mountain is high.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «كرسي»؟",
+     "options": [
+      "desk",
+      "book",
+      "bag",
+      "chair"
+     ],
+     "answer": 3,
+     "explanation": "chair تعني كرسي، ونقول: I sit on the chair.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: He ___ angry. (هو غاضب)",
+     "options": [
+      "am",
+      "are",
+      "is",
+      "be"
+     ],
+     "answer": 2,
+     "explanation": "مع He نستعمل is، فالجملة: He is angry.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: I ___ socks. (أنا ألبس جوارب)",
+     "options": [
+      "wear",
+      "wears",
+      "wearing",
+      "to wear"
+     ],
+     "answer": 0,
+     "explanation": "مع I يأتي الفعل كما هو: I wear socks.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: I can ___ (أستطيع القفز)",
+     "options": [
+      "jump",
+      "jumps",
+      "to jump",
+      "jumping"
+     ],
+     "answer": 0,
+     "explanation": "بعد can يأتي الفعل مباشرة بلا to، فالصواب: I can jump.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: The flower ___ red.",
+     "options": [
+      "is",
+      "are",
+      "am",
+      "be"
+     ],
+     "answer": 0,
+     "explanation": "مع The flower نستعمل is، فالجملة: The flower is red.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: She ___ a student.",
+     "options": [
+      "is",
+      "are",
+      "am",
+      "be"
+     ],
+     "answer": 0,
+     "explanation": "مع She نستعمل is، فالجملة: She is a student.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Cc؟",
+     "options": [
+      "apple",
+      "ball",
+      "dog",
+      "cat"
+     ],
+     "answer": 3,
+     "explanation": "cat تبدأ بالحرف Cc، وصوته k.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Ff؟",
+     "options": [
+      "goat",
+      "fish",
+      "hat",
+      "jam"
+     ],
+     "answer": 1,
+     "explanation": "fish تبدأ بالحرف Ff، وصوته f.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Ll؟",
+     "options": [
+      "kite",
+      "moon",
+      "lion",
+      "nose"
+     ],
+     "answer": 2,
+     "explanation": "lion تبدأ بالحرف Ll، وصوته l.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Ss؟",
+     "options": [
+      "pen",
+      "queen",
+      "rabbit",
+      "sun"
+     ],
+     "answer": 3,
+     "explanation": "sun تبدأ بالحرف Ss، وصوته s.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تبدأ بحرف Ww؟",
+     "options": [
+      "umbrella",
+      "van",
+      "water",
+      "box"
+     ],
+     "answer": 2,
+     "explanation": "water تبدأ بالحرف Ww، وصوته w.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Bb هو:",
+     "options": [
+      "A",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 1,
+     "explanation": "الترتيب: A ثم B ثم C، فالحرف التالي للحرف Bb هو Cc.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Hh هو:",
+     "options": [
+      "F",
+      "G",
+      "I",
+      "J"
+     ],
+     "answer": 2,
+     "explanation": "الترتيب: G ثم H ثم I، فالحرف التالي للحرف Hh هو Ii.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Nn هو:",
+     "options": [
+      "M",
+      "L",
+      "O",
+      "P"
+     ],
+     "answer": 2,
+     "explanation": "الترتيب: M ثم N ثم O، فالحرف التالي للحرف Nn هو Oo.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Qq هو:",
+     "options": [
+      "P",
+      "R",
+      "S",
+      "T"
+     ],
+     "answer": 1,
+     "explanation": "الترتيب: P ثم Q ثم R، فالحرف التالي للحرف Qq هو Rr.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "الحرف الذي يأتي بعد الحرف Yy هو:",
+     "options": [
+      "W",
+      "X",
+      "Z",
+      "U"
+     ],
+     "answer": 2,
+     "explanation": "Yy هو الحرف قبل الأخير، وبعده Zz آخر الحروف.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة apple تبدأ بالحرف Aa.",
+     "answer": true,
+     "explanation": "apple تبدأ بالحرف Aa، وهو حرف صوتي.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة dress تعني «فستان».",
+     "answer": true,
+     "explanation": "dress تعني فستان، ونقول: She wears a dress.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة play تعني «ينام».",
+     "answer": false,
+     "explanation": "play تعني يلعب، أما ينام فهي sleep.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة sky تعني «السماء».",
+     "answer": true,
+     "explanation": "sky تعني السماء، ونقول: The sky is blue.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة chair تعني «حقيبة».",
+     "answer": false,
+     "explanation": "chair تعني كرسي، أما الحقيبة فهي bag.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة cat تبدأ بالحرف Dd.",
+     "answer": false,
+     "explanation": "cat تبدأ بالحرف Cc، أما Dd ففي كلمة dog.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: a trousers.",
+     "answer": false,
+     "explanation": "trousers اسم جمع، فلا نضع قبله a.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: I can swims.",
+     "answer": false,
+     "explanation": "بعد can يأتي الفعل بلا s، فالصواب: I can swim.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول: The sun are hot.",
+     "answer": false,
+     "explanation": "مع The sun نستعمل is، فالصواب: The sun is hot.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة pencil تبدأ بالحرف Bb.",
+     "answer": false,
+     "explanation": "pencil تبدأ بالحرف Pp، أما Bb ففي كلمة bag.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة thirsty بالعربية؟",
+     "answer": "عطشان|عطشانة",
+     "explanation": "thirsty تعني عطشان، ونقول: I am thirsty.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة shirt بالعربية؟",
+     "answer": "قميص",
+     "explanation": "shirt تعني قميص، ونقول: I wear a shirt.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة drink بالعربية؟",
+     "answer": "يشرب|شرب",
+     "explanation": "drink تعني يشرب، ونقول: I drink water.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة flower بالعربية؟",
+     "answer": "زهرة",
+     "explanation": "flower تعني زهرة، ونقول: This is a red flower.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما معنى كلمة friend بالعربية؟",
+     "answer": "صديق|صديقة",
+     "explanation": "friend تعني صديق، ونقول: This is my friend.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الصغير للحرف الكبير E.",
+     "answer": "e",
+     "explanation": "الحرف الكبير E يُكتب صغيرًا e كما في كلمة egg.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة fish؟",
+     "answer": "f|F",
+     "explanation": "fish تبدأ بالحرف Ff، وصوته f.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الكبير للحرف الصغير k.",
+     "answer": "K",
+     "explanation": "الحرف الصغير k يُكتب كبيرًا K كما في كلمة kite.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة queen؟",
+     "answer": "q|Q",
+     "explanation": "queen تبدأ بالحرف Qq، وصوته q.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الحرف الصغير للحرف الكبير U.",
+     "answer": "u",
+     "explanation": "الحرف الكبير U يُكتب صغيرًا u كما في كلمة umbrella.",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}

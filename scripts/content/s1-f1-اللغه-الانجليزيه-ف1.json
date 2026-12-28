@@ -1,0 +1,2601 @@
+{
+ "subject": {
+  "name": "اللغة الإنجليزية (ف1)",
+  "stage": "الأول الابتدائي",
+  "icon": "📘",
+  "color": "#0e6b50",
+  "description": "الانجليزي (ف1) — الأول الابتدائي مسارات، الفصل الدراسي الأول (5 وحدات): ملخصات واختبارات."
+ },
+ "units": [
+  {
+   "title": "الوحدة الأولى: my Friends",
+   "description": "نتعلم كلمات التعارف والصداقة، والحروف Aa إلى Ee مع أصواتها وكتابتها.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": true,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**الاستماع** أول مهارة نتعلمها في اللغة الإنجليزية؛ نسمع الكلمة، ثم نفهم معناها من الصورة، ثم نكررها بصوت واضح. وفي هذه الوحدة نتعلم كلمات **التعارف والصداقة** التي نستعملها عند لقاء صديق جديد: التحية، والسؤال عن الاسم، والوداع.\n\n## أهم الكلمات\n| الكلمة | المعنى | مثال |\n|---|---|---|\n| hello | مرحبًا | Hello, I am Sara. |\n| hi | أهلًا | Hi, my friend. |\n| goodbye | إلى اللقاء | Goodbye, Ali. |\n| friend | صديق | Ali is my friend. |\n| name | اسم | My name is Omar. |\n| thank you | شكرًا | Thank you, teacher. |\n\n## خطوات الاستماع الصحيح\n1. أنصت إلى الكلمة كاملة دون أن أتكلم.\n2. أنظر إلى صورة الكلمة لأربط الصوت بالمعنى.\n3. أكرر الكلمة ثلاث مرات بصوت واضح.\n4. أضع الكلمة في جملة قصيرة مثل: This is my friend.\n\n## تنبيه مهم\n- عند اللقاء نقول hello، وعند المغادرة نقول goodbye، ولا نبدل بينهما.\n- نكتب الضمير I (أنا) بحرف كبير دائمًا، حتى في وسط الجملة.\n- الاسم في الإنجليزية يبدأ بحرف كبير: Sara, Ali.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"flow\",\"title\":\"خطوات الاستماع الصحيح\",\"steps\":[{\"title\":\"أنصت\",\"text\":\"أسمع الكلمة بهدوء دون كلام\"},{\"title\":\"أربط\",\"text\":\"أنظر إلى الصورة وأفهم المعنى\"},{\"title\":\"أكرر\",\"text\":\"أقول الكلمة ثلاث مرات\"},{\"title\":\"أوظف\",\"text\":\"أستعمل الكلمة في جملة قصيرة\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: التعريف بالنفس\nطالب يقابل صديقًا جديدًا في أول يوم دراسي.\nيبدأ بالتحية: Hello.\nثم يذكر اسمه: My name is Fahad.\nالنتيجة = **Hello, my name is Fahad.**\n### مثال 2: الرد على صديق\nصديق يقول: Hi, I am Sara.\nنرد بالتحية ثم نعرف بأنفسنا.\nالنتيجة = **Hi, Sara. My name is Nasser.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما الكلمة الإنجليزية التي نقولها عند لقاء صديق جديد؟",
+        "options": [
+         "goodbye",
+         "name",
+         "friend",
+         "hello"
+        ],
+        "answer": 3,
+        "explanation": "hello تعني مرحبًا وتُقال عند اللقاء.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "اختر المعنى العربي الصحيح لكلمة friend.",
+        "options": [
+         "مدرسة",
+         "ساعة",
+         "صديق",
+         "باب"
+        ],
+        "answer": 2,
+        "explanation": "friend تعني صديق، ومثالها: Ali is my friend.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "نقول goodbye عند الوداع لا عند اللقاء.",
+        "answer": true,
+        "explanation": "goodbye تعني إلى اللقاء وتُقال عند المغادرة.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الكلمة الإنجليزية التي تعني «شكرًا».",
+        "answer": "thank you|thanks",
+        "explanation": "thank you تعني شكرًا وتُقال بعد المعروف.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلم في هذا الدرس أول خمسة حروف من الأبجدية الإنجليزية: **A, B, C, D, E**. ولكل حرف شكلان: حرف كبير (Capital) وحرف صغير (Small)، ولكل حرف صوت في أول الكلمة يساعدنا على القراءة والكتابة.\n\n## الحروف وكلماتها\n| الحرف الكبير | الحرف الصغير | الكلمة | المعنى |\n|---|---|---|---|\n| A | a | apple | تفاحة |\n| B | b | ball | كرة |\n| C | c | cat | قطة |\n| D | d | dog | كلب |\n| E | e | egg | بيضة |\n\n## خطوات الكتابة الصحيحة\n1. أجلس مستقيمًا وأمسك القلم بأصابعي الثلاث.\n2. أكتب الحرف الكبير أولًا ثم الصغير بجواره: Aa.\n3. أتحرك من الأعلى إلى الأسفل ومن اليسار إلى اليمين.\n4. أنطق الحرف مع كلمته: a – apple.\n\n## أصوات الحروف\n- الحرف A يبدأ به صوت apple، والحرف E يبدأ به صوت egg.\n- الحرف B يخرج من الشفتين في ball.\n- الحرف C يبدأ به صوت cat، والحرف D يبدأ به صوت dog.\n\n## تنبيه مهم\n- لا نخلط بين a و d؛ فالدائرة في a على اليسار وفي d على اليمين.\n- الحرف الكبير يُستعمل في أول الجملة وفي أول الاسم: Ali, Apple.\n- نكتب الحروف متقاربة على السطر ولا نترك فراغًا داخل الكلمة.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف الوحدة الأولى\",\"items\":[{\"title\":\"A a\",\"text\":\"apple — تفاحة\"},{\"title\":\"B b\",\"text\":\"ball — كرة\"},{\"title\":\"C c\",\"text\":\"cat — قطة\"},{\"title\":\"D d\",\"text\":\"dog — كلب\"},{\"title\":\"E e\",\"text\":\"egg — بيضة\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: كتابة الحرف B\nأكتب الحرف الكبير خطًا مستقيمًا ثم دائرتين صغيرتين على يمينه.\nثم أكتب الحرف الصغير خطًا ثم دائرة.\nالنتيجة = **B b — ball**\n### مثال 2: قراءة كلمة cat\nأنطق الحرف الأول: c.\nثم الحرف الثاني: a.\nثم الحرف الثالث: t.\nأجمع الأصوات: c-a-t.\nالنتيجة = **cat — قطة**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما الحرف الأول في كلمة ball؟",
+        "options": [
+         "A",
+         "B",
+         "C",
+         "D"
+        ],
+        "answer": 1,
+        "explanation": "كلمة ball تبدأ بالحرف B.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أي كلمة تبدأ بصوت الحرف E؟",
+        "options": [
+         "dog",
+         "cat",
+         "egg",
+         "ball"
+        ],
+        "answer": 2,
+        "explanation": "egg تبدأ بالحرف E، أما البقية فتبدأ بحروف أخرى.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "لكل حرف إنجليزي شكل كبير وشكل صغير.",
+        "answer": true,
+        "explanation": "مثل A كبير و a صغير.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير D.",
+        "answer": "d",
+        "explanation": "الحرف الكبير D يقابله الحرف الصغير d.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثانية: my Body",
+   "description": "نتعرف على أعضاء الجسم بالإنجليزية، والحروف Ff إلى Jj مع أصواتها وكتابتها.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\nنتعلم في هذه الوحدة أسماء **أعضاء الجسم** بالإنجليزية. ونتعلمها بالاستماع والتكرار مع الإشارة إلى العضو نفسه، فيثبت اللفظ ويقترن بالمعنى، ثم نستعملها في جمل قصيرة مثل This is my nose.\n\n## أهم الكلمات\n| الكلمة | المعنى | مثال |\n|---|---|---|\n| head | رأس | This is my head. |\n| eye | عين | I have two eyes. |\n| ear | أذن | This is my ear. |\n| nose | أنف | Touch your nose. |\n| mouth | فم | Open your mouth. |\n| hand | يد | Clap your hands. |\n| leg | رجل | This is my leg. |\n\n## كيف أحفظ أسماء الأعضاء\n1. ألمس العضو وأنطق اسمه بصوت واضح.\n2. أشير إلى صورته وأكرر الكلمة مرتين.\n3. أقول جملة قصيرة: This is my nose.\n4. أذكر العدد: I have two eyes.\n\n## تنبيه مهم\n- نضيف s للجمع: eye تصبح eyes، وhand تصبح hands.\n- لا نخلط بين ear (أذن) و eye (عين)؛ لكل منهما صوت وشكل مختلف.\n- نقول I have two eyes، ولا نقول I have two eye.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"أعضاء الجسم\",\"items\":[{\"title\":\"head\",\"text\":\"الرأس: ألمسه وأقول اسمه\"},{\"title\":\"eye\",\"text\":\"العين: عندي عينان\"},{\"title\":\"nose\",\"text\":\"الأنف: أشم به\"},{\"title\":\"hand\",\"text\":\"اليد: أصفق بها\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: أسماء أعضاء الوجه\nأنظر إلى المرآة وأسمي أعضاء وجهي بالترتيب.\nالعين: This is my eye.\nالأنف: This is my nose.\nالفم: This is my mouth.\nالنتيجة = **This is my face.**\n### مثال 2: العد في الجسم\nأرفع يدي وأنطق: This is my hand.\nأرفع يدي الثانية وأنطق: This is my hand.\nالنتيجة = **I have two hands.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما معنى كلمة nose بالعربية؟",
+        "options": [
+         "يد",
+         "أنف",
+         "رأس",
+         "رجل"
+        ],
+        "answer": 1,
+        "explanation": "nose تعني أنف، ونقول: Touch your nose.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «أذن»؟",
+        "options": [
+         "eye",
+         "hand",
+         "ear",
+         "mouth"
+        ],
+        "answer": 2,
+        "explanation": "ear تعني أذن، أما eye فتعني عين.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة hand تعني قدم.",
+        "answer": false,
+        "explanation": "hand تعني يد، والقدم foot.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الكلمة الإنجليزية التي تعني «عين».",
+        "answer": "eye",
+        "explanation": "eye تعني عين وجمعها eyes.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنواصل رحلتنا في الأبجدية، ونتعلم اليوم خمسة حروف جديدة: **F, G, H, I, J**. نسمع صوت الحرف في أول الكلمة، ونكتبه بشكليه الكبير والصغير، ثم نقرأ كلماته.\n\n## حروف الوحدة وكلماتها\n| الحرف | صغيره | الكلمة | المعنى |\n|---|---|---|---|\n| F | f | fish | سمكة |\n| G | g | goat | ماعز |\n| H | h | hat | قبعة |\n| I | i | igloo | بيت من ثلج |\n| J | j | jam | مربى |\n\n## أتحقق من تعلمي\n1. أنطق الحرف بصوته في أول الكلمة: f – fish.\n2. أبحث في الصورة عن الشيء الذي يبدأ بهذا الصوت.\n3. أكتب الحرف الكبير ثم الصغير بجواره: Ff.\n4. أقرأ الكلمة كاملة وأذكر معناها بالعربية.\n\n## تنبيه مهم\n- الحرف I حين يكون ضميرًا يُكتب كبيرًا: I am Ali.\n- لا نخلط بين j و g؛ صوت j في jam وصوت g في goat.\n- الحرف g ينزل تحت السطر عند كتابته، ونحرص ألا يلمس الكلمات المجاورة.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف الوحدة الثانية\",\"items\":[{\"title\":\"F f\",\"text\":\"fish — سمكة\"},{\"title\":\"G g\",\"text\":\"goat — ماعز\"},{\"title\":\"H h\",\"text\":\"hat — قبعة\"},{\"title\":\"I i\",\"text\":\"igloo — بيت من ثلج\"},{\"title\":\"J j\",\"text\":\"jam — مربى\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: صوت الحرف F\nأنظر إلى صورة السمكة وأنطق: fish.\nأسمع صوت f في أول الكلمة.\nأكتب الحرف: F كبير و f صغير.\nالنتيجة = **F f — fish**\n### مثال 2: كتابة كلمة hat\nأنطق الحروف واحدًا واحدًا: h، ثم a، ثم t.\nأجمعها: h-a-t.\nأكتبها على السطر من اليسار إلى اليمين.\nالنتيجة = **hat — قبعة**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تبدأ بصوت الحرف J؟",
+        "options": [
+         "fish",
+         "hat",
+         "jam",
+         "goat"
+        ],
+        "answer": 2,
+        "explanation": "jam تبدأ بالحرف J، أما البقية فتبدأ بحروف أخرى.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "كلمة goat تبدأ بأي حرف؟",
+        "options": [
+         "G",
+         "F",
+         "H",
+         "J"
+        ],
+        "answer": 0,
+        "explanation": "goat تبدأ بالحرف G.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة hat تعني سمكة.",
+        "answer": false,
+        "explanation": "hat تعني قبعة، والسمكة fish.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير F.",
+        "answer": "f",
+        "explanation": "F كبير و f صغير.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الثالثة: my Family",
+   "description": "نتعلم أسماء أفراد الأسرة، والحروف Kk إلى Oo مع أصواتها وكتابتها.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\n**الأسرة** هي أقرب الناس إلينا، وفي هذا الدرس نتعلم أسماء أفرادها بالإنجليزية، ونستمع إلى الكلمات ونرددها، ثم نقدم أفراد أسرتنا في جمل قصيرة.\n\n## أهم الكلمات\n| الكلمة | المعنى | مثال |\n|---|---|---|\n| family | أسرة | This is my family. |\n| father | أب | This is my father. |\n| mother | أم | This is my mother. |\n| brother | أخ | Ali is my brother. |\n| sister | أخت | Sara is my sister. |\n| grandfather | جد | This is my grandfather. |\n| grandmother | جدة | I love my grandmother. |\n\n## أقدم أسرتي\n1. أفتح الصورة وأشير إلى الشخص.\n2. أسميه بالإنجليزية: This is my mother.\n3. أكرر الجملة كاملة بصوت واضح.\n4. أختم بجملة الحب: I love my family.\n\n## تنبيه مهم\n- لا نخلط بين brother (أخ) وsister (أخت).\n- نقول This is my father للمفرد، وللجمع نقول They are my family.\n- كلمة family مفرد، ومعناها أسرة، ولا تُجمع بإضافة s في هذا الدرس.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"compare\",\"title\":\"أفراد الأسرة\",\"left\":{\"title\":\"الذكور\",\"points\":[\"father — أب\",\"brother — أخ\",\"grandfather — جد\"]},\"right\":{\"title\":\"الإناث\",\"points\":[\"mother — أم\",\"sister — أخت\",\"grandmother — جدة\"]}}\n```\n\n## أمثلة مشروحة\n### مثال 1: تقديم الأب\nأحمل صورة أسرتي وأشير إلى أبي.\nأنطق الكلمة: father.\nأضعها في جملة: This is my father.\nالنتيجة = **This is my father.**\n### مثال 2: تقديم الأخت\nأشير إلى أختي وأنطق: sister.\nأقول: This is my sister.\nالنتيجة = **This is my sister, Sara.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما الكلمة الإنجليزية التي تعني «أم»؟",
+        "options": [
+         "father",
+         "sister",
+         "brother",
+         "mother"
+        ],
+        "answer": 3,
+        "explanation": "mother تعني أم، ونقول: This is my mother.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "من هو brother في الأسرة؟",
+        "options": [
+         "الجد",
+         "الأب",
+         "الأخ",
+         "الجدة"
+        ],
+        "answer": 2,
+        "explanation": "brother تعني أخ.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة family تعني أسرة.",
+        "answer": true,
+        "explanation": "family تعني أسرة، ومثالها: This is my family.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الكلمة الإنجليزية التي تعني «جدة».",
+        "answer": "grandmother",
+        "explanation": "grandmother تعني جدة.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنتعلم اليوم خمسة حروف جديدة هي: **K, L, M, N, O**، ونتدرب على سماع أصواتها في أول الكلمة، وعلى كتابتها بالشكلين الكبير والصغير، ثم نقرأ كلماتها قراءة صحيحة.\n\n## حروف الوحدة وكلماتها\n| الحرف | صغيره | الكلمة | المعنى |\n|---|---|---|---|\n| K | k | kite | طائرة ورقية |\n| L | l | lion | أسد |\n| M | m | milk | حليب |\n| N | n | nose | أنف |\n| O | o | orange | برتقالة |\n\n## أقرأ وأكتب\n1. أسمع صوت الحرف في أول الكلمة: k – kite.\n2. أنطق الحروف مسرّعة ثم بطيئة.\n3. أكتب الحرف الكبير ثم الصغير: Kk.\n4. أقرأ الكلمة وأشير إلى صورتها.\n\n## تنبيه مهم\n- كلمة nouse خطأ، والصحيح nose، وقد تعلمناها في الوحدة الثانية.\n- لا نخلط بين l و k عند الكتابة؛ فالحرف l خط مستقيم قصير، والحرف k له ذراعان.\n- حرف O نكتبه دائرة مغلقة، ولا نترك فيه فتحة.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف الوحدة الثالثة\",\"items\":[{\"title\":\"K k\",\"text\":\"kite — طائرة ورقية\"},{\"title\":\"L l\",\"text\":\"lion — أسد\"},{\"title\":\"M m\",\"text\":\"milk — حليب\"},{\"title\":\"N n\",\"text\":\"nose — أنف\"},{\"title\":\"O o\",\"text\":\"orange — برتقالة\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: صوت الحرف M\nأشرب الحليب وأنطق: milk.\nأسمع صوت m في أول الكلمة.\nأكتب الحرف: M كبير و m صغير.\nالنتيجة = **M m — milk**\n### مثال 2: ترتيب حروف كلمة lion\nالحرف الأول: l.\nالحرف الثاني: i.\nالحرف الثالث: o.\nالحرف الرابع: n.\nالنتيجة = **lion — أسد**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «أسد»؟",
+        "options": [
+         "kite",
+         "milk",
+         "orange",
+         "lion"
+        ],
+        "answer": 3,
+        "explanation": "lion تعني أسد وتبدأ بالحرف L.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "ما الحرف الذي يبدأ به صوت كلمة orange؟",
+        "options": [
+         "A",
+         "E",
+         "O",
+         "K"
+        ],
+        "answer": 2,
+        "explanation": "orange تبدأ بالحرف O.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة kite تعني حليبًا.",
+        "answer": false,
+        "explanation": "kite تعني طائرة ورقية، والحليب milk.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير K.",
+        "answer": "k",
+        "explanation": "K كبير و k صغير.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الرابعة: How Old Are You",
+   "description": "نتعلم الأعداد من 1 إلى 10 وسؤال العمر، والحروف Pp إلى Tt مع أصواتها.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\nنتعلم في هذه الوحدة الأعداد من **1 إلى 10**، ونتعلم سؤال **العمر** بالإنجليزية: How old are you، وكيف نجيب عليه: I am six years old. ونستمع إلى كلمات عيد الميلاد المرتبطة بالعمر مثل cake و candle.\n\n## الأعداد من 1 إلى 10\n| العدد | الكلمة | العدد | الكلمة |\n|---|---|---|---|\n| 1 | one | 6 | six |\n| 2 | two | 7 | seven |\n| 3 | three | 8 | eight |\n| 4 | four | 9 | nine |\n| 5 | five | 10 | ten |\n\n## كلمات مفيدة\n| الكلمة | المعنى | مثال |\n|---|---|---|\n| How old are you | كم عمرك | How old are you? |\n| years old | سنة من العمر | I am six years old. |\n| birthday | عيد الميلاد | Happy birthday! |\n| cake | كعكة | This is my cake. |\n\n## حوار العمر\n1. أسأل صاحبي: How old are you?\n2. يجيب: I am six years old.\n3. أرد: Happy birthday!\n4. أعدّ الشموع على الكعكة: one, two, three.\n\n## تنبيه مهم\n- نقول I am six years old ولا نقول I have six years.\n- العدد يسبق كلمة years، ثم نضيف old في النهاية.\n- نعدّ الأشياء بالترتيب: one ثم two ثم three، ولا نقفز عددًا.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"flow\",\"title\":\"حوار العمر\",\"steps\":[{\"title\":\"السؤال\",\"text\":\"How old are you?\"},{\"title\":\"الجواب\",\"text\":\"I am six years old.\"},{\"title\":\"التهنئة\",\"text\":\"Happy birthday!\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: عدد الشموع\nأنظر إلى الكعكة وأعدّ الشموع.\nأنطق العدد الأول: one.\nثم الثاني: two.\nثم الثالث: three.\nالنتيجة = **three candles**\n### مثال 2: الجواب عن العمر\nيسألني صديقي: How old are you?\nأنا عمري سبع سنوات.\nأقول: I am seven years old.\nالنتيجة = **I am seven years old.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ماذا نسأل لنعرف عمر صديقنا؟",
+        "options": [
+         "What is your name?",
+         "How old are you?",
+         "Where is my bag?",
+         "What is this?"
+        ],
+        "answer": 1,
+        "explanation": "How old are you تعني كم عمرك، والإجابة عنها I am six years old.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "ما العدد الذي يأتي بعد five؟",
+        "options": [
+         "four",
+         "seven",
+         "six",
+         "ten"
+        ],
+        "answer": 2,
+        "explanation": "الترتيب: one, two, three, four, five, six.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة cake تعني كعكة.",
+        "answer": true,
+        "explanation": "cake تعني كعكة، ونقول: This is my cake.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب العدد 8 بالإنجليزية.",
+        "answer": "eight",
+        "explanation": "العدد 8 يكتب eight.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنصل اليوم إلى خمسة حروف جديدة: **P, Q, R, S, T**. ولكل حرف صوت في أول الكلمة، وشكلان كبير وصغير، وسنتدرب على كتابتها ثم على قراءة كلماتها.\n\n## حروف الوحدة وكلماتها\n| الحرف | صغيره | الكلمة | المعنى |\n|---|---|---|---|\n| P | p | pen | قلم |\n| Q | q | queen | ملكة |\n| R | r | rabbit | أرنب |\n| S | s | sun | شمس |\n| T | t | tree | شجرة |\n\n## تدريب على القراءة والكتابة\n1. أنطق الحرف بصوته: p – pen.\n2. أكرر الكلمة مع الإشارة إلى الصورة.\n3. أكتب الحرف الكبير ثم الصغير: Pp.\n4. أكتب الكلمة كاملة على السطر، ثم أقرأها.\n\n## تنبيه مهم\n- الحرف Q لا يأتي في الإنجليزية إلا ومعه حرف u: queen, quick.\n- لا نخلط بين p و q؛ فذيل p ينزل عن السطر وذيل q ينزل عن السطر في الجهة المقابلة.\n- الحرف S قد يبدو مثل الرقم 5، والفرق أن حرف S منحني من الأعلى.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"حروف الوحدة الرابعة\",\"items\":[{\"title\":\"P p\",\"text\":\"pen — قلم\"},{\"title\":\"Q q\",\"text\":\"queen — ملكة\"},{\"title\":\"R r\",\"text\":\"rabbit — أرنب\"},{\"title\":\"S s\",\"text\":\"sun — شمس\"},{\"title\":\"T t\",\"text\":\"tree — شجرة\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: صوت الحرف T\nأنظر إلى صورة الشجرة وأنطق: tree.\nأسمع صوت t في أول الكلمة.\nأكتب: T كبير و t صغير.\nالنتيجة = **T t — tree**\n### مثال 2: تركيب كلمة sun\nالحرف الأول: s.\nالحرف الثاني: u.\nالحرف الثالث: n.\nأقرأ الكلمة معًا.\nالنتيجة = **sun — شمس**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «شمس»؟",
+        "options": [
+         "pen",
+         "tree",
+         "sun",
+         "rabbit"
+        ],
+        "answer": 2,
+        "explanation": "sun تعني شمس وتبدأ بالحرف S.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "كلمة queen تبدأ بالحرف...",
+        "options": [
+         "P",
+         "Q",
+         "R",
+         "S"
+        ],
+        "answer": 1,
+        "explanation": "queen تبدأ بالحرف Q وتأتي بعده u.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة rabbit تعني أرنب.",
+        "answer": true,
+        "explanation": "rabbit تعني أرنب.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير T.",
+        "answer": "t",
+        "explanation": "T كبير و t صغير.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "الوحدة الخامسة: Whats This That",
+   "description": "نتعلم أسماء الأدوات الدراسية مع this و that، والحروف Uu إلى Zz.",
+   "lessons": [
+    {
+     "title": "المفردات والاستماع",
+     "isFree": false,
+     "content": "# المفردات والاستماع\n## الفكرة الأساسية\nنتعلم في هذه الوحدة أسماء **الأدوات الدراسية** في الصف، ونتعلم كيف نسأل عن شيء قريب منا فنقول: What's this، وعن شيء بعيد فنقول: What's that. والفرق بين this و that هو **القرب والبعد** فقط.\n\n## أدوات الصف\n| الكلمة | المعنى | مثال |\n|---|---|---|\n| book | كتاب | This is my book. |\n| pen | قلم | This is a pen. |\n| pencil | قلم رصاص | That is a pencil. |\n| ruler | مسطرة | This is my ruler. |\n| bag | حقيبة | This is my bag. |\n| desk | مكتب | That is a desk. |\n| chair | كرسي | This is a chair. |\n| door | باب | That is the door. |\n\n## this أم that؟\n1. this للشيء **القريب** مني: This is a book.\n2. that للشيء **البعيد** عني: That is a door.\n3. السؤال عن القريب: What's this?\n4. السؤال عن البعيد: What's that?\n\n## تنبيه مهم\n- نضع a قبل اسم الشيء المفرد: a pen, a bag.\n- لا نكتب What's this? بلا علامة استفهام، فهي جملة سؤال.\n- كلمة pen تعلمناها في الوحدة الرابعة، وهي هنا من أدوات الصف أيضًا.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"compare\",\"title\":\"this و that\",\"left\":{\"title\":\"this — قريب\",\"points\":[\"This is a book.\",\"This is my bag.\",\"What is this?\"]},\"right\":{\"title\":\"that — بعيد\",\"points\":[\"That is a door.\",\"That is a desk.\",\"What is that?\"]}}\n```\n\n## أمثلة مشروحة\n### مثال 1: السؤال عن كتاب قريب\nأمسك كتابي بيدي وأنظر إليه.\nأسأل: What's this?\nأجيب: It's a book.\nالنتيجة = **What's this? It's a book.**\n### مثال 2: السؤال عن باب بعيد\nأنظر إلى باب الصف من بعيد.\nأسأل: What's that?\nأجيب: That's a door.\nالنتيجة = **What's that? That's a door.**",
+     "quiz": {
+      "title": "اختبار درس: المفردات والاستماع",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "ما الكلمة الإنجليزية التي تعني «مسطرة»؟",
+        "options": [
+         "ruler",
+         "chair",
+         "door",
+         "bag"
+        ],
+        "answer": 0,
+        "explanation": "ruler تعني مسطرة.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "أي جملة نستعملها للسؤال عن شيء بعيد؟",
+        "options": [
+         "This is a pen.",
+         "What's this?",
+         "What's that?",
+         "It's a bag."
+        ],
+        "answer": 2,
+        "explanation": "نسأل عن البعيد بقولنا What's that.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "نقول This is my bag للشيء القريب منا.",
+        "answer": true,
+        "explanation": "this للقريب وthat للبعيد.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الكلمة الإنجليزية التي تعني «باب».",
+        "answer": "door",
+        "explanation": "door تعني باب.",
+        "points": 1
+       }
+      ]
+     }
+    },
+    {
+     "title": "الحروف والأصوات والكتابة",
+     "isFree": false,
+     "content": "# الحروف والأصوات والكتابة\n## الفكرة الأساسية\nنختم الأبجدية الإنجليزية بستة حروف هي: **U, V, W, X, Y, Z**. وبها نكون قد تعلمنا الحروف الستة والعشرين كلها، ونتدرب اليوم على أصواتها وكتابتها وقراءة كلماتها.\n\n## حروف الوحدة وكلماتها\n| الحرف | صغيره | الكلمة | المعنى |\n|---|---|---|---|\n| U | u | umbrella | مظلة |\n| V | v | van | شاحنة صغيرة |\n| W | w | window | نافذة |\n| X | x | box | صندوق |\n| Y | y | yellow | أصفر |\n| Z | z | zebra | حمار وحشي |\n\n## أقرأ وأكتب\n1. أنطق الحرف بصوته في الكلمة: v – van.\n2. ألاحظ أن صوت x يقع في وسط الكلمة أو آخرها مثل box.\n3. أكتب الحرف الكبير ثم الصغير: Uu.\n4. أقرأ الكلمة وأكتبها مرة أخرى من الذاكرة.\n\n## تنبيه مهم\n- صوت X ليس في أول كلمة box، بل في وسطها؛ فانتبه لموضعه.\n- الحرف W له صوت واحد ولا نكرره مرتين عند القراءة: window.\n- الحرف Z في الإنجليزية يُقرأ زايًا في zebra، ونكتبه بخط متعرج.\n\n## مخطط الدرس\n```diagram\n{\"type\":\"cards\",\"title\":\"آخر حروف الأبجدية\",\"items\":[{\"title\":\"U u\",\"text\":\"umbrella — مظلة\"},{\"title\":\"V v\",\"text\":\"van — شاحنة صغيرة\"},{\"title\":\"W w\",\"text\":\"window — نافذة\"},{\"title\":\"X x\",\"text\":\"box — صندوق\"},{\"title\":\"Y y\",\"text\":\"yellow — أصفر\"},{\"title\":\"Z z\",\"text\":\"zebra — حمار وحشي\"}]}\n```\n\n## أمثلة مشروحة\n### مثال 1: صوت الحرف Z\nأنظر إلى صورة الحمار الوحشي وأنطق: zebra.\nأسمع صوت z في أول الكلمة.\nأكتب الحرف: Z كبير و z صغير.\nالنتيجة = **Z z — zebra**\n### مثال 2: موضع صوت X\nأنطق اسم الصندوق: box.\nأسمع صوت x في وسط الكلمة.\nأكتب الحروف بالترتيب: b ثم o ثم x.\nالنتيجة = **box — صندوق**",
+     "quiz": {
+      "title": "اختبار درس: الحروف والأصوات والكتابة",
+      "questions": [
+       {
+        "type": "mcq",
+        "text": "أي كلمة تعني «نافذة»؟",
+        "options": [
+         "window",
+         "umbrella",
+         "van",
+         "box"
+        ],
+        "answer": 0,
+        "explanation": "window تعني نافذة وتبدأ بالحرف W.",
+        "points": 1
+       },
+       {
+        "type": "mcq",
+        "text": "في أي موضع جاء صوت الحرف X في كلمة box؟",
+        "options": [
+         "في أول الكلمة",
+         "قبل الكلمة",
+         "لا يوجد فيها",
+         "في وسط الكلمة"
+        ],
+        "answer": 3,
+        "explanation": "حروف box هي b ثم o ثم x، فصوت x في الوسط.",
+        "points": 1
+       },
+       {
+        "type": "truefalse",
+        "text": "كلمة yellow تعني أصفر.",
+        "answer": true,
+        "explanation": "yellow تعني أصفر.",
+        "points": 1
+       },
+       {
+        "type": "short",
+        "text": "اكتب الحرف الصغير للحرف الكبير Z.",
+        "answer": "z",
+        "explanation": "Z كبير و z صغير.",
+        "points": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "exams": [
+  {
+   "title": "الاختبار الشهري الأول — الانجليزي (ف1) (الوحدة الأولى: my Friends)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أكمل التحية: Hello, my ____ is Khalid.",
+     "options": [
+      "name",
+      "ball",
+      "cat",
+      "dog"
+     ],
+     "answer": 0,
+     "explanation": "نقول My name is Khalid أي اسمي خالد.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة hi؟",
+     "options": [
+      "إلى اللقاء",
+      "قلم",
+      "باب",
+      "أهلًا"
+     ],
+     "answer": 3,
+     "explanation": "hi تعني أهلًا وهي تحية قصيرة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة نستخدمها لشكر المعلمة؟",
+     "options": [
+      "goodbye",
+      "hello",
+      "thank you",
+      "hi"
+     ],
+     "answer": 2,
+     "explanation": "thank you تعني شكرًا.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كلمة egg تبدأ بالحرف...",
+     "options": [
+      "D",
+      "B",
+      "E",
+      "A"
+     ],
+     "answer": 2,
+     "explanation": "egg تبدأ بالحرف E.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الثالث في كلمة cat؟",
+     "options": [
+      "c",
+      "a",
+      "e",
+      "t"
+     ],
+     "answer": 3,
+     "explanation": "حروف cat هي c ثم a ثم t.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «تفاحة»؟",
+     "options": [
+      "ball",
+      "apple",
+      "egg",
+      "cat"
+     ],
+     "answer": 1,
+     "explanation": "apple تعني تفاحة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كلمة ball تبدأ بصوت الحرف...",
+     "options": [
+      "B",
+      "A",
+      "C",
+      "E"
+     ],
+     "answer": 0,
+     "explanation": "ball تبدأ بالحرف B.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة صحيحة لتعريف نفسك؟",
+     "options": [
+      "My name Ali.",
+      "Name my is Ali.",
+      "I name Ali.",
+      "My name is Ali."
+     ],
+     "answer": 3,
+     "explanation": "الترتيب الصحيح: My name is Ali.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف B؟",
+     "options": [
+      "d",
+      "b",
+      "p",
+      "q"
+     ],
+     "answer": 1,
+     "explanation": "B كبير و b صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "في كلمة goodbye ما أول حرف؟",
+     "options": [
+      "B",
+      "D",
+      "G",
+      "O"
+     ],
+     "answer": 2,
+     "explanation": "أول حرف في goodbye هو G.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة teacher تعني صديق.",
+     "answer": false,
+     "explanation": "teacher تعني معلم، أما الصديق فfriend.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نكتب الحرف الأول من الاسم بحرف كبير.",
+     "answer": true,
+     "explanation": "مثل Ali و Sara.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة apple تبدأ بالحرف B.",
+     "answer": false,
+     "explanation": "apple تبدأ بالحرف A.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف a هو الحرف الكبير للحرف A.",
+     "answer": false,
+     "explanation": "a هو الحرف الصغير، والحرف الكبير هو A.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول hello عند وداع صديقنا في نهاية اليوم.",
+     "answer": false,
+     "explanation": "عند الوداع نقول goodbye.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الناقصة في: Hi, my ____ is Sara.",
+     "answer": "name",
+     "explanation": "الكلمة الناقصة اسم، والإنجليزية لها name.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير d؟",
+     "answer": "D",
+     "explanation": "d صغير و D كبير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «قطة».",
+     "answer": "cat",
+     "explanation": "cat تعني قطة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة goodbye.",
+     "answer": "إلى اللقاء|الى اللقاء",
+     "explanation": "goodbye تعني إلى اللقاء.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة egg؟",
+     "answer": "e|E",
+     "explanation": "egg تبدأ بالحرف E.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الثاني — الانجليزي (ف1) (الوحدة الثانية: my Body)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي عضو من الجسم نسمع به؟",
+     "options": [
+      "اليد",
+      "الأنف",
+      "الرأس",
+      "الأذن"
+     ],
+     "answer": 3,
+     "explanation": "نسمع بالأذن، وear تعني أذن.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة leg؟",
+     "options": [
+      "ذراع",
+      "عين",
+      "فم",
+      "رجل"
+     ],
+     "answer": 3,
+     "explanation": "leg تعني رجل.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: This is my ____. (رأس)",
+     "options": [
+      "hand",
+      "head",
+      "hat",
+      "ear"
+     ],
+     "answer": 1,
+     "explanation": "الرأس head، والجملة This is my head.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة hand؟",
+     "options": [
+      "قدم",
+      "أذن",
+      "عين",
+      "يد"
+     ],
+     "answer": 3,
+     "explanation": "hand تعني يد وجمعها hands.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كلمة igloo تبدأ بالحرف...",
+     "options": [
+      "F",
+      "G",
+      "H",
+      "I"
+     ],
+     "answer": 3,
+     "explanation": "igloo تبدأ بالحرف I.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأخير في كلمة fish؟",
+     "options": [
+      "f",
+      "i",
+      "s",
+      "h"
+     ],
+     "answer": 3,
+     "explanation": "حروف fish هي f ثم i ثم s ثم h.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بصوت الحرف G؟",
+     "options": [
+      "goat",
+      "fish",
+      "hat",
+      "jam"
+     ],
+     "answer": 0,
+     "explanation": "goat تبدأ بالحرف G.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة مكتوبة كتابة صحيحة؟",
+     "options": [
+      "This is my head.",
+      "This my head.",
+      "This is head my.",
+      "This is my heads."
+     ],
+     "answer": 0,
+     "explanation": "الترتيب الصحيح: This is my head.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كم عينًا يملك الإنسان كما تعلمنا في الدرس؟",
+     "options": [
+      "one",
+      "two",
+      "three",
+      "four"
+     ],
+     "answer": 1,
+     "explanation": "لنا عينان: two eyes.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف J؟",
+     "options": [
+      "g",
+      "i",
+      "j",
+      "y"
+     ],
+     "answer": 2,
+     "explanation": "J كبير و j صغير.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة eyes تعني عينين.",
+     "answer": true,
+     "explanation": "eye عين، وإضافة s تجعلها جمعًا.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة mouth تعني أنف.",
+     "answer": false,
+     "explanation": "mouth تعني فم، والأنف nose.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول I have two hand بلا حرف s.",
+     "answer": false,
+     "explanation": "الصحيح I have two hands.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة nose تبدأ بالحرف N.",
+     "answer": true,
+     "explanation": "nose تبدأ بالحرف N.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة fish تعني قبعة.",
+     "answer": false,
+     "explanation": "fish تعني سمكة، والقبعة hat.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة head.",
+     "answer": "رأس",
+     "explanation": "head تعني رأس.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة jam؟",
+     "answer": "j|J",
+     "explanation": "jam تبدأ بالحرف J.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «قبعة».",
+     "answer": "hat",
+     "explanation": "hat تعني قبعة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير i؟",
+     "answer": "I",
+     "explanation": "i صغير و I كبير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: This is my ____. (أنف)",
+     "answer": "nose",
+     "explanation": "الأنف nose، والجملة This is my nose.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الثالث — الانجليزي (ف1) (الوحدة الثالثة: my Family)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «أب»؟",
+     "options": [
+      "mother",
+      "father",
+      "brother",
+      "sister"
+     ],
+     "answer": 1,
+     "explanation": "father تعني أب.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة grandmother؟",
+     "options": [
+      "جد",
+      "أخت",
+      "جدة",
+      "أم"
+     ],
+     "answer": 2,
+     "explanation": "grandmother تعني جدة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: Ali is my ____. (أخ)",
+     "options": [
+      "sister",
+      "mother",
+      "father",
+      "brother"
+     ],
+     "answer": 3,
+     "explanation": "الأخ brother، والجملة Ali is my brother.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بصوت الحرف M؟",
+     "options": [
+      "kite",
+      "lion",
+      "milk",
+      "nose"
+     ],
+     "answer": 2,
+     "explanation": "milk تبدأ بالحرف M.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأخير في كلمة orange؟",
+     "options": [
+      "o",
+      "r",
+      "g",
+      "e"
+     ],
+     "answer": 3,
+     "explanation": "حروف orange تنتهي بالحرف e.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «طائرة ورقية»؟",
+     "options": [
+      "kite",
+      "lion",
+      "milk",
+      "orange"
+     ],
+     "answer": 0,
+     "explanation": "kite تعني طائرة ورقية.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الذي يبدأ به صوت كلمة lion؟",
+     "options": [
+      "K",
+      "L",
+      "M",
+      "N"
+     ],
+     "answer": 1,
+     "explanation": "lion تبدأ بالحرف L.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة نكتبها عند تقديم أسرتنا؟",
+     "options": [
+      "This my family.",
+      "This is family my.",
+      "This is my families.",
+      "This is my family."
+     ],
+     "answer": 3,
+     "explanation": "الترتيب الصحيح: This is my family.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف O؟",
+     "options": [
+      "a",
+      "e",
+      "o",
+      "u"
+     ],
+     "answer": 2,
+     "explanation": "O كبير و o صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة brother؟",
+     "options": [
+      "أخت",
+      "جد",
+      "أب",
+      "أخ"
+     ],
+     "answer": 3,
+     "explanation": "brother تعني أخ.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة sister تعني أخًا.",
+     "answer": false,
+     "explanation": "sister تعني أخت، والأخ brother.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الجدة بالإنجليزية grandfather.",
+     "answer": false,
+     "explanation": "الجدة grandmother، والجد grandfather.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة nose تعني أنف.",
+     "answer": true,
+     "explanation": "nose تعني أنف، وتعلمناها في وحدة الجسم أيضًا.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة kite تعني أسدًا.",
+     "answer": false,
+     "explanation": "kite تعني طائرة ورقية، والأسد lion.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نكتب كلمة family بحرف كبير دائمًا حتى في وسط الجملة.",
+     "answer": false,
+     "explanation": "تُكتب صغيرة إلا إذا جاءت في أول الجملة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «أخت».",
+     "answer": "sister",
+     "explanation": "sister تعني أخت.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة father.",
+     "answer": "أب",
+     "explanation": "father تعني أب.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة nose؟",
+     "answer": "n|N",
+     "explanation": "nose تبدأ بالحرف N.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير k؟",
+     "answer": "K",
+     "explanation": "k صغير و K كبير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: This is my ____. (جد)",
+     "answer": "grandfather",
+     "explanation": "الجد grandfather، والجملة This is my grandfather.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الرابع — الانجليزي (ف1) (الوحدة الرابعة: How Old Are You)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "ما العدد الذي يأتي قبل seven؟",
+     "options": [
+      "five",
+      "eight",
+      "six",
+      "nine"
+     ],
+     "answer": 2,
+     "explanation": "الترتيب: five ثم six ثم seven.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة six؟",
+     "options": [
+      "ستة",
+      "سبعة",
+      "تسعة",
+      "عشرة"
+     ],
+     "answer": 0,
+     "explanation": "six هي العدد 6.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: I am ____ years old. (العمر 5)",
+     "options": [
+      "four",
+      "five",
+      "six",
+      "ten"
+     ],
+     "answer": 1,
+     "explanation": "العدد 5 هو five.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما العبارة التي نقولها في عيد الميلاد؟",
+     "options": [
+      "Goodbye!",
+      "Happy birthday!",
+      "Thank you!",
+      "Good morning!"
+     ],
+     "answer": 1,
+     "explanation": "Happy birthday تعني عيد ميلاد سعيد.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما العدد الأول في العد من 1 إلى 10؟",
+     "options": [
+      "ten",
+      "two",
+      "one",
+      "five"
+     ],
+     "answer": 2,
+     "explanation": "نبدأ العد بالعدد one.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الذي يبدأ به صوت كلمة tree؟",
+     "options": [
+      "P",
+      "Q",
+      "S",
+      "T"
+     ],
+     "answer": 3,
+     "explanation": "tree تبدأ بالحرف T.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بصوت الحرف S؟",
+     "options": [
+      "sun",
+      "pen",
+      "queen",
+      "tree"
+     ],
+     "answer": 0,
+     "explanation": "sun تبدأ بالحرف S.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما العدد الذي يأتي بين five و seven؟",
+     "options": [
+      "four",
+      "eight",
+      "six",
+      "ten"
+     ],
+     "answer": 2,
+     "explanation": "بين 5 و 7 يأتي العدد 6 وهو six.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف P؟",
+     "options": [
+      "q",
+      "p",
+      "b",
+      "d"
+     ],
+     "answer": 1,
+     "explanation": "P كبير و p صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة صحيحة للتعبير عن العمر؟",
+     "options": [
+      "I am eight years old.",
+      "I have eight old.",
+      "I eight years.",
+      "My eight years old."
+     ],
+     "answer": 0,
+     "explanation": "الصحيح: I am eight years old.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة nine تعني تسعة.",
+     "answer": true,
+     "explanation": "nine هي العدد 9.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول I am ten years عند التعبير عن عمر عشر سنوات.",
+     "answer": false,
+     "explanation": "الصحيح I am ten years old مع كلمة old في النهاية.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة birthday تعني كعكة.",
+     "answer": false,
+     "explanation": "birthday تعني عيد الميلاد، والكعكة cake.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة sun تعني قمرًا.",
+     "answer": false,
+     "explanation": "sun تعني شمس.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "حرف R يأتي قبل حرف Q في الأبجدية.",
+     "answer": false,
+     "explanation": "الترتيب الصحيح: Q ثم R.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب العدد 7 بالإنجليزية.",
+     "answer": "seven",
+     "explanation": "العدد 7 يكتب seven.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة sun.",
+     "answer": "شمس",
+     "explanation": "sun تعني شمس.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة pen؟",
+     "answer": "p|P",
+     "explanation": "pen تبدأ بالحرف P.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: Today is my ____. (عيد ميلاد)",
+     "answer": "birthday",
+     "explanation": "عيد الميلاد birthday.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير r؟",
+     "answer": "R",
+     "explanation": "r صغير و R كبير.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار الشهري الخامس — الانجليزي (ف1) (الوحدة الخامسة: Whats This That)",
+   "category": "monthly",
+   "passScore": 50,
+   "timeLimitMin": 30,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة desk؟",
+     "options": [
+      "كرسي",
+      "باب",
+      "كتاب",
+      "مكتب"
+     ],
+     "answer": 3,
+     "explanation": "desk تعني مكتب.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: ____ is my bag. (نشير إلى حقيبتنا القريبة)",
+     "options": [
+      "That",
+      "This",
+      "What",
+      "Those"
+     ],
+     "answer": 1,
+     "explanation": "للقريب نستعمل This.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تعني «قلم رصاص»؟",
+     "options": [
+      "pen",
+      "ruler",
+      "book",
+      "pencil"
+     ],
+     "answer": 3,
+     "explanation": "pencil تعني قلم رصاص.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الذي تبدأ به كلمة box؟",
+     "options": [
+      "X",
+      "B",
+      "O",
+      "Z"
+     ],
+     "answer": 1,
+     "explanation": "box تبدأ بالحرف B وصوت x في وسطها.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بالحرف Y؟",
+     "options": [
+      "zebra",
+      "van",
+      "yellow",
+      "window"
+     ],
+     "answer": 2,
+     "explanation": "yellow تبدأ بالحرف Y.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف U؟",
+     "options": [
+      "u",
+      "v",
+      "n",
+      "w"
+     ],
+     "answer": 0,
+     "explanation": "U كبير و u صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة ruler؟",
+     "options": [
+      "حقيبة",
+      "قلم",
+      "نافذة",
+      "مسطرة"
+     ],
+     "answer": 3,
+     "explanation": "ruler تعني مسطرة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة صحيحة للإجابة عن What's this?",
+     "options": [
+      "It's a book.",
+      "It's book.",
+      "This book.",
+      "They are a book."
+     ],
+     "answer": 0,
+     "explanation": "نجيب: It's a book. أي إنه كتاب.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الكلمة الإنجليزية التي تعني «مظلة»؟",
+     "options": [
+      "window",
+      "umbrella",
+      "van",
+      "box"
+     ],
+     "answer": 1,
+     "explanation": "umbrella تعني مظلة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كم عدد حروف الأبجدية الإنجليزية؟",
+     "options": [
+      "24",
+      "25",
+      "26",
+      "28"
+     ],
+     "answer": 2,
+     "explanation": "عدد حروف الأبجدية الإنجليزية 26 حرفًا.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة window تعني نافذة.",
+     "answer": true,
+     "explanation": "window تعني نافذة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول This is a door عند الإشارة إلى باب بعيد.",
+     "answer": false,
+     "explanation": "البعيد نقول له That is a door.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة van تعني شاحنة صغيرة.",
+     "answer": true,
+     "explanation": "van تعني شاحنة صغيرة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "صوت الحرف X يقع في أول كلمة box.",
+     "answer": false,
+     "explanation": "صوت x في وسط box لا في أولها.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة door تعني نافذة.",
+     "answer": false,
+     "explanation": "door تعني باب، والنافذة window.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «مكتب».",
+     "answer": "desk",
+     "explanation": "desk تعني مكتب.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة bag.",
+     "answer": "حقيبة",
+     "explanation": "bag تعني حقيبة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة van؟",
+     "answer": "v|V",
+     "explanation": "van تبدأ بالحرف V.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير w؟",
+     "answer": "W",
+     "explanation": "w صغير و W كبير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل: That is a ____. (باب)",
+     "answer": "door",
+     "explanation": "الباب door، والجملة That is a door.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 1 — الانجليزي (ف1) (الوحدة الأولى: my Friends)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي تحية نستخدمها عند لقاء معلمنا في الصباح؟",
+     "options": [
+      "goodbye",
+      "hello",
+      "thank you",
+      "name"
+     ],
+     "answer": 1,
+     "explanation": "hello تحية اللقاء في أي وقت من اليوم.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الكلمة التي تعني «إلى اللقاء»؟",
+     "options": [
+      "hi",
+      "friend",
+      "goodbye",
+      "please"
+     ],
+     "answer": 2,
+     "explanation": "goodbye تعني إلى اللقاء وتُقال عند المغادرة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي حرف يبدأ به صوت كلمة dog؟",
+     "options": [
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 2,
+     "explanation": "كلمة dog تبدأ بالحرف D.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كلمة apple تبدأ بأي حرف؟",
+     "options": [
+      "A",
+      "E",
+      "C",
+      "B"
+     ],
+     "answer": 0,
+     "explanation": "apple تبدأ بالحرف A.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "في أي موضع نكتب حرف I كبيرًا؟",
+     "options": [
+      "في آخر الكلمة",
+      "في وسط الكلمة",
+      "في أول الاسم والجملة",
+      "لا نكتبه كبيرًا أبدًا"
+     ],
+     "answer": 2,
+     "explanation": "الحرف الكبير يُستعمل في أول الاسم وأول الجملة، وضمير I كبير دائمًا.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة friend تعني معلّم.",
+     "answer": false,
+     "explanation": "friend تعني صديق، أما المعلم فنقول له teacher.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف الصغير المقابل للحرف E هو e.",
+     "answer": true,
+     "explanation": "E كبير و e صغير.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول goodbye عند لقاء الصديق أول مرة.",
+     "answer": false,
+     "explanation": "عند اللقاء نقول hello، وgoodbye عند الوداع.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة name.",
+     "answer": "اسم",
+     "explanation": "name تعني اسم، ومثالها: My name is Omar.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير c؟",
+     "answer": "C",
+     "explanation": "c صغير و C كبير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «صديق».",
+     "answer": "friend",
+     "explanation": "friend تعني صديق.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «كرة».",
+     "answer": "ball",
+     "explanation": "ball تعني كرة وتبدأ بالحرف B.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 2 — الانجليزي (ف1) (الوحدة الثانية: my Body)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي عضو من أعضاء الجسم نشم به؟",
+     "options": [
+      "العين",
+      "الأذن",
+      "اليد",
+      "الأنف"
+     ],
+     "answer": 3,
+     "explanation": "نشم بالأنف، وnose تعني أنف.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة mouth؟",
+     "options": [
+      "رأس",
+      "رجل",
+      "فم",
+      "أذن"
+     ],
+     "answer": 2,
+     "explanation": "mouth تعني فم، ونقول: Open your mouth.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بصوت الحرف H؟",
+     "options": [
+      "goat",
+      "fish",
+      "hat",
+      "jam"
+     ],
+     "answer": 2,
+     "explanation": "hat تبدأ بالحرف H.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الذي تبدأ به كلمة fish؟",
+     "options": [
+      "F",
+      "G",
+      "H",
+      "I"
+     ],
+     "answer": 0,
+     "explanation": "fish تبدأ بالحرف F.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة صحيحة عن العينين؟",
+     "options": [
+      "I have two eye.",
+      "I have two eyes.",
+      "I have eye two.",
+      "I has two eyes."
+     ],
+     "answer": 1,
+     "explanation": "نضيف s للجمع: two eyes.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة igloo تعني بيتًا من الثلج.",
+     "answer": true,
+     "explanation": "igloo بيت يُبنى من كتل الثلج.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول This is my leg عند الإشارة إلى اليد.",
+     "answer": false,
+     "explanation": "leg تعني رجل، أما اليد فhand.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "حرف J يقع قبل حرف I في الأبجدية الإنجليزية.",
+     "answer": false,
+     "explanation": "الترتيب الصحيح: I ثم J.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «رأس».",
+     "answer": "head",
+     "explanation": "head تعني رأس.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة jam.",
+     "answer": "مربى",
+     "explanation": "jam تعني مربى.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الصغير المقابل للحرف G؟",
+     "answer": "g",
+     "explanation": "G كبير و g صغير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "أكمل الجملة: I have two ____. (أذنان)",
+     "answer": "ears",
+     "explanation": "الأذنان ears، ونضيف s للجمع.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 3 — الانجليزي (ف1) (الوحدة الثالثة: my Family)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "من هو grandfather في الأسرة؟",
+     "options": [
+      "الأخ",
+      "الأب",
+      "الجدة",
+      "الجد"
+     ],
+     "answer": 3,
+     "explanation": "grandfather تعني جد.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «أخت»؟",
+     "options": [
+      "sister",
+      "brother",
+      "mother",
+      "father"
+     ],
+     "answer": 0,
+     "explanation": "sister تعني أخت.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بالحرف L؟",
+     "options": [
+      "kite",
+      "lion",
+      "milk",
+      "nose"
+     ],
+     "answer": 1,
+     "explanation": "lion تبدأ بالحرف L.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: This is my ____. (أم)",
+     "options": [
+      "father",
+      "brother",
+      "mother",
+      "sister"
+     ],
+     "answer": 2,
+     "explanation": "الأم mother، والجملة This is my mother.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة orange؟",
+     "options": [
+      "حليب",
+      "طائرة ورقية",
+      "أسد",
+      "برتقالة"
+     ],
+     "answer": 3,
+     "explanation": "orange تعني برتقالة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة milk تعني أسدًا.",
+     "answer": false,
+     "explanation": "milk تعني حليب، والأسد lion.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول This is my brother عند الإشارة إلى أختنا.",
+     "answer": false,
+     "explanation": "الأخت sister، والأخ brother.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "حرف K يأتي بعد حرف L في الأبجدية الإنجليزية.",
+     "answer": false,
+     "explanation": "الترتيب الصحيح: K ثم L.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «أسرة».",
+     "answer": "family",
+     "explanation": "family تعني أسرة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة kite.",
+     "answer": "طائرة ورقية",
+     "explanation": "kite تعني طائرة ورقية.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة milk؟",
+     "answer": "m|M",
+     "explanation": "milk تبدأ بالحرف M.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير n؟",
+     "answer": "N",
+     "explanation": "n صغير و N كبير.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 4 — الانجليزي (ف1) (الوحدة الرابعة: How Old Are You)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "ما العدد الذي يأتي بعد eight؟",
+     "options": [
+      "seven",
+      "nine",
+      "ten",
+      "six"
+     ],
+     "answer": 1,
+     "explanation": "الترتيب: eight ثم nine ثم ten.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كيف نجيب عن سؤال How old are you إذا كان عمرنا ست سنوات؟",
+     "options": [
+      "I have six years.",
+      "My name is six.",
+      "I am old six.",
+      "I am six years old."
+     ],
+     "answer": 3,
+     "explanation": "الجواب الصحيح: I am six years old.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة تعني «عيد الميلاد»؟",
+     "options": [
+      "cake",
+      "candle",
+      "birthday",
+      "pen"
+     ],
+     "answer": 2,
+     "explanation": "birthday تعني عيد الميلاد.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بالحرف R؟",
+     "options": [
+      "pen",
+      "queen",
+      "rabbit",
+      "sun"
+     ],
+     "answer": 2,
+     "explanation": "rabbit تبدأ بالحرف R.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة tree؟",
+     "options": [
+      "شمس",
+      "قلم",
+      "ملكة",
+      "شجرة"
+     ],
+     "answer": 3,
+     "explanation": "tree تعني شجرة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة five تعني خمسة.",
+     "answer": true,
+     "explanation": "five هي العدد 5.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول I have six years للتعبير عن العمر.",
+     "answer": false,
+     "explanation": "الصحيح I am six years old.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة pen تعني ملكة.",
+     "answer": false,
+     "explanation": "pen تعني قلم، والملكة queen.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب العدد 10 بالإنجليزية.",
+     "answer": "ten",
+     "explanation": "العدد 10 يكتب ten.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما العدد الذي يأتي بعد three؟",
+     "answer": "four",
+     "explanation": "الترتيب: three ثم four.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة queen.",
+     "answer": "ملكة",
+     "explanation": "queen تعني ملكة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة rabbit؟",
+     "answer": "r|R",
+     "explanation": "rabbit تبدأ بالحرف R.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "نموذج مراجعة 5 — الانجليزي (ف1) (الوحدة الخامسة: Whats This That)",
+   "category": "review",
+   "passScore": 50,
+   "timeLimitMin": 20,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "ما الكلمة الإنجليزية التي تعني «كرسي»؟",
+     "options": [
+      "desk",
+      "chair",
+      "door",
+      "book"
+     ],
+     "answer": 1,
+     "explanation": "chair تعني كرسي.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "نسأل عن شيء قريب منا فنقول...",
+     "options": [
+      "What's this?",
+      "What's that?",
+      "This is a door.",
+      "That is a book."
+     ],
+     "answer": 0,
+     "explanation": "نسأل عن القريب بقولنا What's this.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تبدأ بصوت الحرف V؟",
+     "options": [
+      "umbrella",
+      "window",
+      "van",
+      "box"
+     ],
+     "answer": 2,
+     "explanation": "van تبدأ بالحرف V.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما معنى كلمة umbrella؟",
+     "options": [
+      "مظلة",
+      "نافذة",
+      "صندوق",
+      "أصفر"
+     ],
+     "answer": 0,
+     "explanation": "umbrella تعني مظلة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الذي يبدأ به صوت كلمة window؟",
+     "options": [
+      "V",
+      "W",
+      "U",
+      "Y"
+     ],
+     "answer": 1,
+     "explanation": "window تبدأ بالحرف W.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة bag تعني حقيبة.",
+     "answer": true,
+     "explanation": "bag تعني حقيبة.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول That is a chair للإشارة إلى كرسي بجانبنا مباشرة.",
+     "answer": false,
+     "explanation": "الكرسي القريب نقول له This is a chair.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "أول حرف في كلمة umbrella هو V.",
+     "answer": false,
+     "explanation": "umbrella تبدأ بالحرف U.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «كتاب».",
+     "answer": "book",
+     "explanation": "book تعني كتاب.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة pencil.",
+     "answer": "قلم رصاص",
+     "explanation": "pencil تعني قلم رصاص.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة window؟",
+     "answer": "w|W",
+     "explanation": "window تبدأ بالحرف W.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأخير في الأبجدية الإنجليزية؟",
+     "answer": "Z|z",
+     "explanation": "آخر الحروف الإنجليزية هو Z.",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "title": "الاختبار النهائي — الانجليزي (ف1) (الوحدات 1–5)",
+   "category": "final",
+   "passScore": 60,
+   "timeLimitMin": 90,
+   "questions": [
+    {
+     "type": "mcq",
+     "text": "أي عبارة نستخدمها عندما نغادر الصف في نهاية اليوم؟",
+     "options": [
+      "Hello, teacher.",
+      "Goodbye, teacher.",
+      "My name is Ali.",
+      "This is my friend."
+     ],
+     "answer": 1,
+     "explanation": "goodbye تعني إلى اللقاء وتُقال عند المغادرة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الكلمة الإنجليزية التي تعني «فم»؟",
+     "options": [
+      "nose",
+      "mouth",
+      "ear",
+      "hand"
+     ],
+     "answer": 1,
+     "explanation": "mouth تعني فم.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الكلمة الإنجليزية التي تعني «جد»؟",
+     "options": [
+      "grandmother",
+      "father",
+      "grandfather",
+      "brother"
+     ],
+     "answer": 2,
+     "explanation": "grandfather تعني جد.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "يسأل صديقك: How old are you? وعمرك 9 سنوات، فماذا تجيب؟",
+     "options": [
+      "I am nine years old.",
+      "I am eight years old.",
+      "I have nine years.",
+      "My name is nine."
+     ],
+     "answer": 0,
+     "explanation": "نقول I am nine years old للتعبير عن عمر 9 سنوات.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي جملة نستعملها للإشارة إلى كرسي بعيد عنا؟",
+     "options": [
+      "This is a chair.",
+      "That is a chair.",
+      "What's this?",
+      "It's a chair."
+     ],
+     "answer": 1,
+     "explanation": "للبعيد نستعمل That is a chair.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي حرف يبدأ به صوت كلمة apple؟",
+     "options": [
+      "B",
+      "C",
+      "A",
+      "D"
+     ],
+     "answer": 2,
+     "explanation": "apple تبدأ بالحرف A.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تعني «بيتًا من ثلج»؟",
+     "options": [
+      "igloo",
+      "hat",
+      "jam",
+      "goat"
+     ],
+     "answer": 0,
+     "explanation": "igloo تعني بيتًا من الثلج.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تعني «حليب»؟",
+     "options": [
+      "milk",
+      "kite",
+      "lion",
+      "orange"
+     ],
+     "answer": 0,
+     "explanation": "milk تعني حليب.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما العدد الذي يأتي قبل four؟",
+     "options": [
+      "five",
+      "three",
+      "two",
+      "six"
+     ],
+     "answer": 1,
+     "explanation": "الترتيب: one, two, three, four.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الكلمة الإنجليزية التي تعني «صندوق»؟",
+     "options": [
+      "box",
+      "book",
+      "bag",
+      "desk"
+     ],
+     "answer": 0,
+     "explanation": "box تعني صندوق.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كلمة thank you نقولها عندما...",
+     "options": [
+      "نودع صديقنا",
+      "نسأل عن الاسم",
+      "نشكر من قدم لنا معروفًا",
+      "نعد الأشياء"
+     ],
+     "answer": 2,
+     "explanation": "thank you تعني شكرًا وتُقال للشكر.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف H؟",
+     "options": [
+      "n",
+      "h",
+      "g",
+      "j"
+     ],
+     "answer": 1,
+     "explanation": "H كبير و h صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أكمل: This is my ____. (أخت)",
+     "options": [
+      "brother",
+      "sister",
+      "mother",
+      "father"
+     ],
+     "answer": 1,
+     "explanation": "الأخت sister، والجملة This is my sister.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "أي كلمة من هذه تعني «ملكة»؟",
+     "options": [
+      "queen",
+      "rabbit",
+      "sun",
+      "pen"
+     ],
+     "answer": 0,
+     "explanation": "queen تعني ملكة.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الذي يبدأ به صوت كلمة umbrella؟",
+     "options": [
+      "V",
+      "U",
+      "W",
+      "Y"
+     ],
+     "answer": 1,
+     "explanation": "umbrella تبدأ بالحرف U.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف E؟",
+     "options": [
+      "e",
+      "a",
+      "i",
+      "o"
+     ],
+     "answer": 0,
+     "explanation": "E كبير و e صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "كم يدًا للإنسان؟",
+     "options": [
+      "one",
+      "two",
+      "three",
+      "four"
+     ],
+     "answer": 1,
+     "explanation": "للإنسان يدان: two hands.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف M؟",
+     "options": [
+      "m",
+      "n",
+      "k",
+      "l"
+     ],
+     "answer": 0,
+     "explanation": "M كبير و m صغير.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الأخير في كلمة sun؟",
+     "options": [
+      "s",
+      "u",
+      "n",
+      "t"
+     ],
+     "answer": 2,
+     "explanation": "حروف sun هي s ثم u ثم n.",
+     "points": 1
+    },
+    {
+     "type": "mcq",
+     "text": "ما الحرف الصغير المقابل للحرف Z؟",
+     "options": [
+      "x",
+      "y",
+      "z",
+      "s"
+     ],
+     "answer": 2,
+     "explanation": "Z كبير و z صغير.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول Hello, I am Sara عند تعريف أنفسنا.",
+     "answer": true,
+     "explanation": "هذه طريقة صحيحة للتعريف بالنفس والتحية.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة ear تعني أذنًا.",
+     "answer": true,
+     "explanation": "ear تعني أذن.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة brother تعني أختًا.",
+     "answer": false,
+     "explanation": "brother تعني أخ، والأخت sister.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "نقول Happy birthday عند الوداع.",
+     "answer": false,
+     "explanation": "Happy birthday تعني عيد ميلاد سعيد، وتُقال في التهنئة لا في الوداع.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة pencil تعني مسطرة.",
+     "answer": false,
+     "explanation": "pencil تعني قلم رصاص، والمسطرة ruler.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "الحرف C يبدأ به صوت كلمة dog.",
+     "answer": false,
+     "explanation": "dog تبدأ بالحرف D، وC تبدأ بها cat.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة head تعني قدمًا.",
+     "answer": false,
+     "explanation": "head تعني رأس، أما القدم فfoot.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة grandmother تعني جدًا.",
+     "answer": false,
+     "explanation": "grandmother تعني جدة، والجد grandfather.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة queen تبدأ بالحرف K.",
+     "answer": false,
+     "explanation": "queen تبدأ بالحرف Q وتأتي بعده u.",
+     "points": 1
+    },
+    {
+     "type": "truefalse",
+     "text": "كلمة bag تعني بابًا.",
+     "answer": false,
+     "explanation": "bag تعني حقيبة، والباب door.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «تفاحة».",
+     "answer": "apple",
+     "explanation": "apple تعني تفاحة.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «أنف».",
+     "answer": "nose",
+     "explanation": "nose تعني أنف.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «طائرة ورقية».",
+     "answer": "kite",
+     "explanation": "kite تعني طائرة ورقية.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب العدد 2 بالإنجليزية.",
+     "answer": "two",
+     "explanation": "العدد 2 يكتب two.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب الكلمة الإنجليزية التي تعني «قلم».",
+     "answer": "pen",
+     "explanation": "pen تعني قلم.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب المعنى العربي لكلمة hello.",
+     "answer": "مرحبا|أهلا",
+     "explanation": "hello تعني مرحبًا وتُقال عند اللقاء.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة goat؟",
+     "answer": "g|G",
+     "explanation": "goat تبدأ بالحرف G.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الكبير المقابل للحرف الصغير o؟",
+     "answer": "O",
+     "explanation": "o صغير و O كبير.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "اكتب العدد 9 بالإنجليزية.",
+     "answer": "nine",
+     "explanation": "العدد 9 يكتب nine.",
+     "points": 1
+    },
+    {
+     "type": "short",
+     "text": "ما الحرف الأول في كلمة yellow؟",
+     "answer": "y|Y",
+     "explanation": "yellow تبدأ بالحرف Y.",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}

@@ -32,12 +32,19 @@ const toc = JSON.parse(fs.readFileSync(tocFile, 'utf8'));
 
 const cleanTitle = (t) => String(t || '').replace(/^(شرح|حل)\s+/, '').replace(/^درس\s+/, '').replace(/\s+/g, ' ').trim();
 const units = (toc.units || [])
-  .map((u) => ({ title: cleanTitle(u.title), lessons: (u.lessons || []).map(cleanTitle).filter((x) => x.length > 2) }))
+  .map((u) => ({ title: cleanTitle(u.title), lessons: (u.lessons || []).map(cleanTitle).filter((x) => x.length > 2), unitOnly: !!u.unitOnly }))
   .filter((u) => u.lessons.length > 0);
+const unitOnlyMode = units.length > 0 && units.every((u) => u.lessons.length === 1);
 
-// اسم المادة على المنصة: اسم كتبي حرفيًا إن حمل رقمًا (ثانوي)، وإلا مع لاحقة الفصل
-const hasCode = /\d/.test(toc.subject || subjArg);
-const displayName = hasCode ? (toc.subject || subjArg) : `${toc.subject || subjArg} (ف${sem})`;
+const ALIAS = { 'الانجليزي': 'اللغة الإنجليزية', 'الإنجليزي': 'اللغة الإنجليزية', 'الأنجليزي': 'اللغة الإنجليزية', 'الدراسات الاسلامية': 'الدراسات الإسلامية', 'تلاوة القرآن الكريم وتجويده': 'تلاوة القرآن وتجويده' };
+const canonicalName = (n) => {
+  for (const k of Object.keys(ALIAS)) if (normAr(k) === normAr(n)) return ALIAS[k];
+  return String(n || '').replace(/\s+/g, ' ').trim();
+};
+// اسم المادة على المنصة: اسم كتبي (بعد توحيد الأسماء) حرفيًا إن حمل رقمًا (ثانوي)، وإلا مع لاحقة الفصل
+const kottbyName = canonicalName(toc.subject || subjArg);
+const hasCode = /\d/.test(kottbyName);
+const displayName = hasCode ? kottbyName : `${kottbyName} (ف${sem})`;
 const slug = slugOf(displayName);
 const dir = path.join(GEN, stageCode, `f${sem}`, slug);
 fs.mkdirSync(dir, { recursive: true });
@@ -115,6 +122,10 @@ const SAMPLE = `# علامات الترقيم
 الجملة: قال المعلم العلم نور
 بعد القول نقطتان، والكلام المنقول يوضع بين تنصيصين = **قال المعلم: «العلم نور»**`;
 
+const unitOnlyNote = unitOnlyMode ? `
+> **بنية خاصة — دروس على مستوى الوحدة:** لا تتوفر أسماء دروس فرعية لهذه المادة في هذا الفصل، لذلك **لكل وحدة درس واحد شامل** بعنوان موضوع الوحدة. اجعل محتواه ملخصًا غنيًّا يغطي الوحدة كاملة (1600–3000 حرفًا): فكرة عامة، مفاهيم/قواعد مرقّمة، جدول واحد على الأقل، مثال محلول، ثم \`## تنبيه مهم\`، ثم \`## مخطط الدرس\` و\`## أمثلة مشروحة\`. واختبار الدرس (4 أسئلة) والمراجعة (12) والشهري (20) تغطي محاور الوحدة كلها. لا تخترع عناوين دروس فرعية ولا تقسم الدرس.
+` : '';
+
 const brief = `# مهمة وكيل المحتوى — ${displayName} (${stage.name} — الفصل ${sem === 1 ? 'الأول' : 'الثاني'})
 
 أنت وكيل تأليف محتوى لمنصة «مُذاكِر» التعليمية. ستؤلف محتوى مادة **${displayName}** لطلاب **${stage.name}** حسب منهج وزارة التعليم السعودية (مسارات)، بالعربية الفصحى وبأسلوب مبسّط يناسب عمر الطالب.
@@ -123,6 +134,7 @@ const brief = `# مهمة وكيل المحتوى — ${displayName} (${stage.na
 
 ## 1) مجلد عملك (اكتب فيه فقط)
 \`${dir.replace(/\\/g, '/')}\`
+${unitOnlyNote}
 
 لا تعدّل أي ملف في مستودع المشروع ولا تستعمل الإنترنت ولا أي أداة أخرى؛ كل ما تحتاجه في هذا الملف.
 
@@ -169,7 +181,7 @@ node ${REPO.replace(/\\/g, '/')}/scripts/studio/merge-subject.js "${dir.replace(
 
 ## 3) قواعد المحتوى (إلزامية)
 1. **العنوان حرفيًا من الفهرس** المرفق أدناه، وبنفس الترتيب، ولا تختلق دروسًا ولا تحذف درسًا. \`content\` يبدأ بـ \`# <عنوان الدرس>\`.
-2. **طول \`content\` بين 800 و2400 حرفًا** (المخطط والأمثلة المشروحة ضمنها): فكرة أساسية، قواعد/خطوات مرقّمة أو نقاطًا، جدول واحد على الأقل إن ناسب، مثال محلول، ثم \`## تنبيه مهم\` فيه أخطاء شائعة.
+2. **طول \`content\` ${unitOnlyMode ? 'بين 1600 و3000 حرفًا' : 'بين 800 و2400 حرفًا'}** (المخطط والأمثلة المشروحة ضمنها): فكرة أساسية، قواعد/خطوات مرقّمة أو نقاطًا، جدول واحد على الأقل إن ناسب، مثال محلول، ثم \`## تنبيه مهم\` فيه أخطاء شائعة.
 3. **في نهاية كل درس قسمان إلزاميان**:
    - \`## مخطط الدرس\` يتلوه كتلة \`\`\`diagram\` فيها **JSON صالح في سطر واحد** بأحد الأشكال: \`{"type":"flow","title":…,"steps":[{"title":…,"text":…},…]}\` أو \`{"type":"steps",…}\` أو \`{"type":"compare","title":…,"left":{"title":…,"points":[…]},"right":{"title":…,"points":[…]}}\` أو \`{"type":"cards","title":…,"items":[{"title":…,"text":…},…]}\` أو \`{"type":"cycle","title":…,"steps":[{"title":…,"text":…},…]}\` أو \`{"type":"timeline","title":…,"items":[{"title":…,"text":…},…]}\`.
    - \`## أمثلة مشروحة\` فيه مثالان: \`### مثال 1: <عنوان>\` و\`### مثال 2: <عنوان>\`، كل خطوة في سطر، وكل سطر حسابي/نتيجة ينتهي بـ \`= **النتيجة**\`.
