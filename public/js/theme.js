@@ -10,13 +10,19 @@
     else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
   } catch (e) {}
 
+  function label(dark) { return dark ? 'الوضع النهاري' : 'الوضع الليلي'; }
+
   function paint() {
     var dark = document.documentElement.dataset.theme === 'dark';
     var btns = document.querySelectorAll('[data-theme-toggle]');
     for (var i = 0; i < btns.length; i++) {
-      btns[i].textContent = dark ? '☀️' : '🌙';
-      btns[i].title = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+      // الأزرار ذات class="theme-btn" ترسم أيقونتها بـ CSS (::before)
+      if (!btns[i].classList.contains('theme-btn')) btns[i].textContent = dark ? '☀️' : '🌙';
+      btns[i].setAttribute('title', label(dark));
+      btns[i].setAttribute('aria-label', label(dark));
     }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b0f13' : '#0e6b50');
   }
 
   window.toggleTheme = function () {

@@ -6,10 +6,12 @@
   <title>مُذاكِر — حسابي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#0e6b50" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-180.png" />
   <script src="/js/theme.js"></script>
@@ -17,39 +19,81 @@
 </head>
 <body data-page="app">
 
-  <header class="topbar">
+  <a class="skip-link" href="#app">تخطَّ إلى المحتوى</a>
+
+  <!-- مكتبة الأيقونات (SVG sprite) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.2 12 3.5l8 6.7V20a1 1 0 0 1-1 1h-4.2v-6.5H9.2V21H5a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="4" rx="1.2"/><path d="M8 4.5H6.2A2.2 2.2 0 0 0 4 6.7V19a2.2 2.2 0 0 0 2.2 2.2h11.6A2.2 2.2 0 0 0 20 19V6.7a2.2 2.2 0 0 0-2.2-2.2H16"/><path d="M8.5 11h7M8.5 15.2h4.5"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3.5 12.7 8 17 9.7 12.7 11.4 11 16l-1.7-4.6L5 9.7 9.3 8z"/><path d="M18.2 14.2l.8 2.1 2 .8-2 .8-.8 2.1-.8-2.1-2-.8 2-.8z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16.6 16.6"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="11" width="15" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6.2A2.2 2.2 0 0 0 4 6.2v11.6A2.2 2.2 0 0 0 6.2 20H10"/><path d="M15 8l4 4-4 4M19 12H9"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M4.5 12H2.1M21.9 12h-2.4M6.7 6.7 5 5M19 19l-1.7-1.7M17.3 6.7 19 5M5 19l1.7-1.7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4l12-7.2z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></symbol>
+      <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5 6 4.5h12l2.5 9V19a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19z"/><path d="M3.5 13.5H8l1.2 3h5.6l1.2-3h4.5"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c3.2 2.6 5 5.4 5 8.6A5 5 0 0 1 7 11.6C7 9.6 8 7.8 9.5 6.4c.2 1.6.9 2.6 1.9 3.1C11.6 7.4 11.7 5.2 12 3z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a href="/app" class="brand-logo" style="text-decoration:none">
+      <a href="/app" class="brand-logo" aria-label="مُذاكِر — الرئيسية">
         <span class="mark">م</span>
         <span>مُذاكِر</span>
       </a>
       <div class="topbar-right">
-        <button class="btn btn-ghost btn-sm" data-theme-toggle type="button" title="الوضع الليلي">🌙</button>
         <span class="pill" id="planPill">…</span>
-        <a class="btn btn-ghost btn-sm hidden" id="adminLink" href="/admin">لوحة المدير</a>
-        <div class="user-chip">
+        <a class="icon-btn hidden" id="adminLink" href="/admin" title="لوحة المدير" aria-label="لوحة المدير">
+          <svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg>
+        </a>
+        <div class="user-chip" title="حسابي">
           <span class="avatar" id="chipAvatar">؟</span>
           <span class="name" id="chipName">…</span>
         </div>
-        <button class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
+        <button class="icon-btn theme-btn" data-theme-toggle type="button" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"></button>
+        <button class="icon-btn" id="logoutBtn" type="button" title="تسجيل الخروج" aria-label="تسجيل الخروج">
+          <svg class="ic" aria-hidden="true"><use href="#i-logout"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="page" id="app">
-    <div class="spinner" style="margin:60px auto"></div>
+  <main class="page">
+    <nav class="tabbar" id="tabbar" aria-label="أقسام المنصة">
+      <a href="#/" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>الرئيسية</a>
+      <a href="#/quizzes" data-nav="quizzes"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg>الاختبارات</a>
+      <a href="#/progress" data-nav="progress"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>تقدّمي</a>
+      <a href="#/results" data-nav="results"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>نتائجي</a>
+      <a href="#/materials" data-nav="materials"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>أوراق العمل</a>
+      <a href="#/assistant" data-nav="assistant"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>المساعد</a>
+      <a href="#/search" data-nav="search"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>بحث</a>
+    </nav>
+
+    <div id="app"><div class="spinner" style="margin:60px auto"></div></div>
   </main>
 
   <div class="modal-back hidden" id="modalBack">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <h3 id="modalTitle"></h3>
-        <button class="btn btn-ghost btn-sm" id="modalClose">✕</button>
+        <button class="btn btn-ghost btn-sm" id="modalClose" aria-label="إغلاق">✕</button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
 
+  <script src="/js/motion.js"></script>
   <script src="/js/app.js"></script>
 </body>
 </html>

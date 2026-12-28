@@ -6,10 +6,12 @@
   <title>مُذاكِر — لوحة المدير</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#0e6b50" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-180.png" />
   <script src="/js/theme.js"></script>
@@ -18,19 +20,19 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="/admin" class="brand-logo" style="text-decoration:none">
+      <a href="/admin" class="brand-logo">
         <span class="mark">م</span>
-        <span>مُذاكِر <span style="color:var(--muted);font-weight:500;font-size:.9rem">/ لوحة المدير</span></span>
+        <span>مُذاكِر <span class="brand-sub">/ لوحة المدير</span></span>
       </a>
       <div class="topbar-right">
-        <button class="btn btn-ghost btn-sm" data-theme-toggle type="button" title="الوضع الليلي">🌙</button>
         <a class="btn btn-ghost btn-sm" href="/app">حسابي</a>
+        <button class="icon-btn theme-btn" data-theme-toggle type="button" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"></button>
         <button class="btn btn-ghost btn-sm" id="logoutBtn">خروج</button>
       </div>
     </div>
   </header>
 
-  <main class="page">
+  <main class="page" id="main">
     <nav class="atabs" id="atabs">
       <button class="atab active" data-tab="overview">نظرة عامة</button>
       <button class="atab" data-tab="content">المحتوى</button>
@@ -51,7 +53,7 @@
       <div class="stat"><div class="n" id="stWeek">—</div><div class="l">جدد هذا الأسبوع</div></div>
     </div>
 
-    <div class="stats" id="stats2" style="margin-top:-10px">
+    <div class="stats" id="stats2">
       <div class="stat"><div class="n" id="stSubjects">—</div><div class="l">مواد منشورة</div></div>
       <div class="stat"><div class="n" id="stLessons">—</div><div class="l">دروس منشورة</div></div>
       <div class="stat"><div class="n" id="stQuestions">—</div><div class="l">سؤال في البنك</div></div>

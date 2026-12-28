@@ -7,96 +7,95 @@
   <meta name="description" content="مُذاكِر: تجربة مجانية 7 أيام لكل الميزات، ثم اشتراك مميز برمز تفعيل." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/style.css" />
-  <style>
-    .pr-wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 60px; }
-    .pr-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 34px; }
-    .pr-hero { text-align: center; margin-bottom: 30px; }
-    .pr-hero h1 { font-size: 2.1rem; margin: 0 0 8px; }
-    .pr-hero p { color: var(--ink-soft); margin: 0; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 34px; }
-    .plan { padding: 26px; display: flex; flex-direction: column; }
-    .plan h2 { margin: 0 0 4px; font-size: 1.25rem; }
-    .plan .price { font-size: 1.8rem; font-weight: 800; color: var(--brand-dark); margin: 8px 0 2px; }
-    .plan .price small { font-size: .85rem; font-weight: 600; color: var(--muted); }
-    .plan ul { list-style: none; padding: 0; margin: 16px 0 22px; flex: 1; }
-    .plan li { padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: .95rem; }
-    .plan li::before { content: "✓ "; color: var(--ok); font-weight: 800; }
-    .plan li.off { color: var(--muted); }
-    .plan li.off::before { content: "— "; color: var(--muted); }
-    .plan.pro { border: 2px solid var(--brand); position: relative; }
-    .plan.pro .tag { position: absolute; top: -12px; inset-inline-start: 20px; background: var(--brand); color: #fff; padding: 3px 12px; border-radius: 999px; font-size: .78rem; font-weight: 800; }
-    .steps3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 34px; }
-    .step3 { padding: 18px; }
-    .step3 .n { width: 30px; height: 30px; border-radius: 50%; background: #eef2ff; color: var(--brand-dark); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; }
-    .faq details { padding: 12px 16px; }
-    .faq details + details { border-top: 1px solid var(--line); }
-    .faq summary { font-weight: 800; cursor: pointer; }
-    .faq p { color: var(--ink-soft); margin: 8px 0 0; }
-    .pr-cta { text-align: center; margin-top: 28px; }
-  </style>
+  <link rel="stylesheet" href="/css/pages.css" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#0e6b50" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-180.png" />
   <script src="/js/theme.js"></script>
 </head>
 <body>
-  <div class="pr-wrap">
-    <div class="pr-top">
-      <a class="brand-logo" href="/" style="text-decoration:none">
+  <a class="skip-link" href="#plans">تخطَّ إلى الخطط</a>
+
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="brand-logo" href="/">
         <span class="mark">م</span>
         <span>مُذاكِر</span>
       </a>
-      <div class="row" style="gap:8px">
-        <button class="btn btn-ghost btn-sm" data-theme-toggle type="button" title="الوضع الليلي">🌙</button>
-        <a class="btn btn-primary btn-sm" href="/">تسجيل الدخول / إنشاء حساب</a>
+      <nav class="site-nav" aria-label="روابط عامة">
+        <a href="/pricing">الخطط والأسعار</a>
+        <a href="/terms">الشروط</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <div class="row">
+        <button class="icon-btn theme-btn" data-theme-toggle type="button" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"></button>
+        <a class="btn btn-primary btn-sm" href="/">ابدأ مجانًا</a>
       </div>
     </div>
+  </header>
 
+  <main class="site-main">
     <section class="pr-hero">
-      <h1>خطط بسيطة… ومراجعة بلا حدود</h1>
+      <span class="kicker">الخطط والاشتراك</span>
+      <h1>خطط بسيطة…<br><em>ومراجعة بلا حدود</em></h1>
       <p>جرّب كل شي مجانًا لمدة <b>٧ أيام</b> — وبعدها فعّل برمز اشتراك.</p>
     </section>
 
-    <div class="plans">
+    <div class="plans" id="plans">
       <article class="card plan">
-        <h2>🎁 التجربة المجانية</h2>
-        <div class="price">٧ أيام <small>مجانًا بالكامل</small></div>
+        <h2>التجربة المجانية</h2>
+        <p class="plan-sub">للتجربة الكاملة قبل الالتزام</p>
+        <div class="price">٧ أيام مجانًا<small>بكل الميزات</small></div>
         <ul>
-          <li>كل الدروس والمواد المنشورة</li>
-          <li>كل الاختبارات التدريبية والتصحيح الفوري</li>
-          <li>أوراق العمل والملفات والمشاريع</li>
-          <li>تتبّع تقدّمك ونتائجك</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>كل الدروس والمواد المنشورة</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>كل الاختبارات التدريبية والتصحيح الفوري</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>أوراق العمل والملفات والمشاريع</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>تتبّع تقدّمك ونتائجك</li>
         </ul>
         <a class="btn btn-ghost" href="/">ابدأ التجربة الآن</a>
-        <p class="muted" style="font-size:.82rem;margin:10px 0 0">بعد انتهاء الأيام السبعة تبقى الدروس المعلّمة «مجاني» متاحة.</p>
+        <p class="plan-note">بعد انتهاء الأيام السبعة تبقى الدروس المعلّمة «مجاني» متاحة.</p>
       </article>
 
       <article class="card plan pro">
         <span class="tag">الأكثر قيمة</span>
-        <h2>⭐ الاشتراك المميز</h2>
-        <div class="price">برمز تفعيل <small>الأسعار والمدد عند التواصل</small></div>
+        <h2>الاشتراك المميز</h2>
+        <p class="plan-sub">وصول كامل بدون حدود</p>
+        <div class="price">برمز تفعيل<small>الأسعار والمدد عند التواصل</small></div>
         <ul>
-          <li>كل المحتوى بلا حدود ودون انتظار</li>
-          <li>الاختبارات والمحتوى المعلّم «مميز»</li>
-          <li>تحميل أوراق العمل والملفات المميزة</li>
-          <li>المشاريع الكاملة بخطواتها</li>
-          <li>المساعد الذكي (DeepSeek) — متاح الآن</li>
-          <li>تحليل نقاط الضعف وتتبّع التقدّم</li>
-          <li>ميزات قادمة: بطاقات المراجعة</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>كل المحتوى بلا حدود ودون انتظار</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>الاختبارات والمحتوى المعلّم «مميز»</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>تحميل أوراق العمل والملفات المميزة</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>المشاريع الكاملة بخطواتها</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>المساعد الذكي (DeepSeek) — متاح الآن</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>تحليل نقاط الضعف وتتبّع التقدّم</li>
+          <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l4.8 4.8L19.5 6.8"/></svg>ميزات قادمة: بطاقات المراجعة</li>
         </ul>
         <a class="btn btn-primary" href="/">أنشئ حسابك ثم فعّل الرمز</a>
-        <p class="muted" style="font-size:.82rem;margin:10px 0 0">للحصول على رمز التفعيل تواصل واتساب: <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr" style="font-weight:800">0565985516</a></p>
+        <p class="plan-note">للحصول على رمز التفعيل تواصل واتساب: <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr">0565985516</a></p>
       </article>
     </div>
 
     <div class="section-title"><h2>كيف يشتغل الاشتراك؟</h2></div>
     <div class="steps3">
-      <div class="card step3"><div class="n">1</div><b>أنشئ حسابك مجانًا</b><p class="muted" style="margin:6px 0 0">تبدأ تجربتك (٧ أيام) تلقائيًا بكل الميزات.</p></div>
-      <div class="card step3"><div class="n">2</div><b>احصل على رمز التفعيل</b><p class="muted" style="margin:6px 0 0">تواصل واتساب <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr" style="font-weight:800">0565985516</a> — يوصلك رمز يبدأ بـ MZK-.</p></div>
-      <div class="card step3"><div class="n">3</div><b>فعّله من حسابك</b><p class="muted" style="margin:6px 0 0">زر «لدي رمز تفعيل» ← تستمر ميزاتك المميزة للمدة المحددة.</p></div>
+      <div class="card step3">
+        <div class="n">1</div>
+        <b>أنشئ حسابك مجانًا</b>
+        <p>تبدأ تجربتك (٧ أيام) تلقائيًا بكل الميزات.</p>
+      </div>
+      <div class="card step3">
+        <div class="n">2</div>
+        <b>احصل على رمز التفعيل</b>
+        <p>تواصل واتساب <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr">0565985516</a> — يوصلك رمز يبدأ بـ MZK-.</p>
+      </div>
+      <div class="card step3">
+        <div class="n">3</div>
+        <b>فعّله من حسابك</b>
+        <p>زر «لدي رمز تفعيل» ← تستمر ميزاتك المميزة للمدة المحددة.</p>
+      </div>
     </div>
 
     <div class="section-title"><h2>أسئلة شائعة</h2></div>
@@ -115,13 +114,18 @@
       </details>
     </div>
 
-    <div class="pr-cta">
-      <a class="btn btn-primary" href="/">ابدأ الآن مجانًا</a>
-      <p class="muted" style="margin-top:14px">للاستفسار والاشتراك (واتساب): <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr" style="font-weight:800">0565985516</a></p>
-      <p class="muted" style="font-size:.84rem;margin-top:10px">
-        <a href="/terms">شروط الاستخدام</a> · <a href="/privacy">سياسة الخصوصية</a>
-      </p>
-    </div>
-  </div>
+    <section class="cta-band">
+      <div>
+        <h2>ابدأ الآن مجانًا</h2>
+        <p>أنشئ حسابك في أقل من دقيقة، وتجربتك السبعة أيام تبدأ فورًا. للاستفسار والاشتراك واتساب: <a class="wa" href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr">0565985516</a></p>
+      </div>
+      <a class="btn btn-primary" href="/">إنشاء حساب مجاني</a>
+    </section>
+
+    <footer class="site-foot">
+      <span>© مُذاكِر — منصّة مراجعة واختبارات.</span>
+      <span><a href="/terms">شروط الاستخدام</a> · <a href="/privacy">سياسة الخصوصية</a></span>
+    </footer>
+  </main>
 </body>
 </html>

@@ -2,10 +2,13 @@
 
 /* عامل خدمة بسيط: تخزين الأصول الثابتة فقط — لا يُخزّن أي بيانات API أو صفحات محمية */
 
-const CACHE = 'muthakir-static-v2';
+const CACHE = 'muthakir-static-v3';
 const ASSETS = [
+  '/css/tokens.css',
   '/css/style.css',
+  '/css/pages.css',
   '/js/theme.js',
+  '/js/motion.js',
   '/js/app.js',
   '/js/lesson-content.js',
   '/js/admin.js',

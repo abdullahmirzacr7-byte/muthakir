@@ -5,13 +5,22 @@
    #/            الرئيسية (حالة الاشتراك + المواد)
    #/subject/:id المادة (الوحدات والدروس)
    #/lesson/:id  الدرس
+   #/quizzes     الاختبارات
+   #/quiz/:id    اختبار
+   #/results     نتائجي
+   #/progress    تقدمي
    #/materials   أوراق العمل · الملفات · المشاريع
+   #/search      البحث
+   #/assistant   المساعد الذكي
    ============================================================ */
 
 const $ = (s) => document.querySelector(s);
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* أيقونة من مكتبة SVG في app.html */
+const icon = (name, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
 const fmtDate = (iso) => {
   if (!iso) return '—';
@@ -22,12 +31,26 @@ const fmtDate = (iso) => {
   }
 };
 
+const fmtDay = (d) => {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+  } catch {
+    return '';
+  }
+};
+
 const fmtSize = (n) => {
   const b = Number(n) || 0;
   if (b < 1024) return `${b} بايت`;
   if (b < 1024 * 1024) return `${(b / 1024).toFixed(1)} كيلوبايت`;
   return `${(b / 1024 / 1024).toFixed(1)} ميجابايت`;
 };
+
+const readMinutes = (text) => Math.max(1, Math.round(String(text || '').length / 900));
+const minsLabel = (n) => (n === 1 ? 'دقيقة واحدة للقراءة' : n <= 10 ? `${n} دقائق للقراءة` : `${n} دقيقة للقراءة`);
+
+/* عزل اتجاه الأرقام المختلطة بالعربية (3% لا تُقلب إلى %3) */
+const num = (v) => `<bdi dir="ltr">${v}</bdi>`;
 
 let me = null;
 
@@ -55,10 +78,10 @@ async function api(url, opts = {}) {
 
 function statusInfo(st) {
   if (!st) return { cls: 'free', text: '…' };
-  if (st.isAdmin) return { cls: 'admin', text: '🛡️ مدير — وصول كامل' };
-  if (st.access === 'full') return { cls: 'pro', text: st.daysLeft ? `⭐ مميز — متبقٍ ${st.daysLeft} يوم` : '⭐ مميز — دائم' };
-  if (st.access === 'trial') return { cls: 'free', text: `🎁 تجربة مجانية — متبقٍ ${st.daysLeft} يوم` };
-  return { cls: 'soon', text: '🔒 انتهت التجربة — بحاجة لتفعيل' };
+  if (st.isAdmin) return { cls: 'admin', text: 'مدير — وصول كامل' };
+  if (st.access === 'full') return { cls: 'pro', text: st.daysLeft ? `مميز — متبقٍ ${st.daysLeft} يوم` : 'مميز — دائم' };
+  if (st.access === 'trial') return { cls: 'free', text: `تجربة مجانية — متبقٍ ${st.daysLeft} يوم` };
+  return { cls: 'soon', text: 'انتهت التجربة — بحاجة لتفعيل' };
 }
 
 function renderChrome() {
@@ -69,6 +92,7 @@ function renderChrome() {
   const pill = $('#planPill');
   pill.className = 'pill ' + si.cls;
   pill.textContent = si.text;
+  pill.title = si.text;
   $('#adminLink').classList.toggle('hidden', me.role !== 'admin');
 }
 
@@ -162,15 +186,15 @@ function materialCard(m) {
   if (m.description) body += `<p>${esc(m.description)}</p>`;
 
   if (m.locked) {
-    body += `<div class="lockline">🔒 هذا العنصر متاح للمشتركين المميّزين.</div>`;
+    body += `<div class="lockline">${icon('lock')} هذا العنصر متاح للمشتركين المميّزين.</div>`;
   } else {
     if (m.kind === 'project' && m.steps) {
       body += `<div class="steps">${renderContent(m.steps)}</div>`;
     }
     const actions = [];
     if (m.fileId) actions.push(`<a class="btn btn-primary btn-sm" href="/api/files/${m.fileId}" target="_blank" rel="noopener">⬇️ تحميل ${esc(m.fileName || 'الملف')}${m.fileSize ? ` (${fmtSize(m.fileSize)})` : ''}</a>`);
-    if (m.url) actions.push(`<a class="btn btn-ghost btn-sm" href="${esc(m.url)}" target="_blank" rel="noopener">🔗 فتح الرابط</a>`);
-    if (actions.length) body += `<div class="card-foot" style="flex-wrap:wrap">${actions.join('')}</div>`;
+    if (m.url) actions.push(`<a class="btn btn-ghost btn-sm" href="${esc(m.url)}" target="_blank" rel="noopener">فتح الرابط</a>`);
+    if (actions.length) body += `<div class="card-foot">${actions.join('')}</div>`;
   }
 
   return `
@@ -179,7 +203,7 @@ function materialCard(m) {
         <span class="mat-icon">${KIND_ICON[m.kind] || '📄'}</span>
         <div>
           <h3>${esc(m.title)}</h3>
-          <span class="mat-kind">${KIND_LABEL[m.kind] || m.kind}${m.isPro ? ' · ⭐ مميز' : ''}</span>
+          <span class="mat-kind">${KIND_LABEL[m.kind] || m.kind}${m.isPro ? ' · مميز' : ''}</span>
         </div>
       </div>
       ${body}
@@ -191,17 +215,17 @@ function materialCard(m) {
 function openRedeem() {
   $('#modalTitle').textContent = 'تفعيل رمز الاشتراك';
   $('#modalBody').innerHTML = `
-    <p class="muted" style="margin-bottom:14px">أدخل رمز التفعيل الذي حصلت عليه (يبدأ بـ MZK-).</p>
+    <p class="muted" style="margin-bottom:14px;font-size:.88rem">أدخل رمز التفعيل الذي حصلت عليه (يبدأ بـ MZK-).</p>
     <form id="redeemForm">
       <div class="field">
         <label for="redeemCode">رمز التفعيل</label>
-        <input id="redeemCode" name="code" placeholder="MZK-XXXX-XXXX-XXXX" autocomplete="off" required style="text-align:center;letter-spacing:2px;font-weight:700" />
+        <input id="redeemCode" name="code" placeholder="MZK-XXXX-XXXX-XXXX" autocomplete="off" required dir="ltr" style="text-align:center;letter-spacing:2px;font-weight:600" />
       </div>
       <div class="alert error hidden" id="redeemMsg"></div>
-      <button class="btn btn-primary" type="submit" style="width:100%">تفعيل</button>
+      <button class="btn btn-primary btn-block" type="submit">تفعيل</button>
     </form>`;
   $('#modalBack').classList.remove('hidden');
-  setTimeout(() => $('#redeemCode')?.focus(), 50);
+  setTimeout(() => $('#redeemCode')?.focus(), 60);
 
   $('#redeemForm').addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -234,6 +258,7 @@ function toast(text) {
     t = document.createElement('div');
     t.id = 'toast';
     t.className = 'toast';
+    t.setAttribute('role', 'status');
     document.body.appendChild(t);
   }
   t.textContent = text;
@@ -245,11 +270,12 @@ function toast(text) {
 /* ---------- عرض الصفحات ---------- */
 
 function bannerHtml(st) {
+  if (!st) return '';
   if (st.access === 'expired') {
     return `
       <div class="banner warn">
         <div>
-          <strong>⏳ انتهت فترتك المجانية</strong>
+          <strong>${icon('clock')}انتهت فترتك المجانية</strong>
           <span>يمكنك قراءة الدروس المجانية فقط. فعّل رمز الاشتراك لمتابعة كل المحتوى.</span>
         </div>
         <button class="btn btn-primary btn-sm" data-action="redeem">تفعيل رمز</button>
@@ -260,7 +286,7 @@ function bannerHtml(st) {
     return `
       <div class="banner ${soon ? 'warn' : 'info'}">
         <div>
-          <strong>${soon ? '⏰ تجربتك المجانية تنتهي قريبًا' : '🎁 فترتك المجانية فعّالة'}</strong>
+          <strong>${icon('clock')}${soon ? 'تجربتك المجانية تنتهي قريبًا' : 'فترتك المجانية فعّالة'}</strong>
           <span>متبقٍ لك <b>${st.daysLeft}</b> يومًا من الوصول الكامل لكل المحتوى${st.trialEndsAt ? ` (تنتهي في ${fmtDate(st.trialEndsAt)})` : ''}.</span>
         </div>
         <button class="btn btn-ghost btn-sm" data-action="redeem">لدي رمز تفعيل</button>
@@ -271,7 +297,7 @@ function bannerHtml(st) {
   return `
     <div class="banner ${soon ? 'warn' : 'ok'}">
       <div>
-        <strong>${soon ? '⏰ اشتراكك ينتهي قريبًا' : '⭐ اشتراكك المميّز فعّال'}</strong>
+        <strong>${icon('check')}${soon ? 'اشتراكك ينتهي قريبًا' : 'اشتراكك المميّز فعّال'}</strong>
         <span>${st.daysLeft ? `متبقٍ <b>${st.daysLeft}</b> يومًا${st.expiresAt ? ` — حتى ${fmtDate(st.expiresAt)}` : ''}` : 'وصول كامل دائم'}.</span>
       </div>
       <button class="btn btn-ghost btn-sm" data-action="redeem">تمديد برمز</button>
@@ -283,62 +309,96 @@ let stageFilter = '';
 async function viewHome() {
   const app = $('#app');
   const qs = stageFilter ? `?stage=${encodeURIComponent(stageFilter)}` : '';
-  const [overview, subj] = await Promise.all([api('/api/overview'), api('/api/subjects' + qs)]);
+  const [overview, subj, insights] = await Promise.all([
+    api('/api/overview'),
+    api('/api/subjects' + qs),
+    api('/api/me/insights').catch(() => null),
+  ]);
   me.status = overview.status;
   renderChrome();
 
   const { stats } = overview;
+  const donePct = stats.lessons ? Math.min(100, Math.round((stats.done / stats.lessons) * 100)) : 0;
+  const attempts = insights?.quizzes?.attempts || 0;
+  const avg = insights?.quizzes?.avgPercent;
+  const first = (me.name || '').trim().split(/\s+/)[0] || '';
+
+  // «أكمل من حيث توقفت»: أول مادة بدأت ولم تكتمل
+  const prog = (insights?.progress || []).filter((p) => p.total > 0);
+  const started = prog.find((p) => p.done > 0 && p.done < p.total) || null;
+
   app.innerHTML = `
-    <section class="hero" style="text-align:right">
-      <h1>أهلًا ${esc(me.name.split(' ')[0])} 👋</h1>
-      <p>جاهز للمذاكرة؟ اختر مادة وابدأ من أول درس.</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">${fmtDay(new Date())}</span>
+        <h1>أهلًا${first ? `، ${esc(first)}` : ''}</h1>
+        <p>جاهز للمذاكرة؟ اختر مادة وابدأ من أول درس، أو تابع من حيث توقفت.</p>
+      </div>
+      <div class="page-head-actions">
+        ${
+          started
+            ? `<a class="btn btn-primary" href="#/subject/${started.id}">${icon('arrow')}أكمل ${esc(started.name)}</a>`
+            : `<a class="btn btn-primary" href="#subjects">${icon('book')}اختر مادة</a>`
+        }
+        <a class="btn btn-ghost" href="#/progress">${icon('trend')}تقدّمي</a>
+      </div>
     </section>
 
     ${bannerHtml(overview.status)}
 
-    <div class="stats" style="margin-bottom:26px">
-      <div class="stat"><div class="n">${stats.subjects}</div><div class="l">مواد متاحة</div></div>
-      <div class="stat"><div class="n">${stats.lessons}</div><div class="l">دروس منشورة</div></div>
-      <div class="stat"><div class="n">${stats.done}</div><div class="l">دروس أكملتها</div></div>
+    <div class="stats">
+      <div class="stat primary">
+        <div class="n" data-count="${stats.done}">0</div>
+        <div class="l">دروس أكملتها من ${stats.lessons}</div>
+        <div class="spark"><i data-w="${donePct}"></i></div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="${stats.lessons}">0</div>
+        <div class="l">دروس منشورة</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="${stats.subjects}">0</div>
+        <div class="l">مادة متاحة</div>
+      </div>
+      <div class="stat">
+        <div class="n" data-count="${attempts}">0</div>
+        <div class="l">محاولة اختبار${avg === null || avg === undefined ? '' : ` · متوسط ${num(Math.round(avg) + '%')}`}</div>
+      </div>
     </div>
 
-    <div class="section-title">
+    <div class="section-title" id="subjects">
       <h2>المواد الدراسية</h2>
-      <span class="row" style="gap:8px;flex-wrap:wrap">
-        <a class="btn btn-ghost btn-sm" href="#/progress">📈 تقدمي</a>
-        <a class="btn btn-ghost btn-sm" href="#/quizzes">📝 الاختبارات</a>
-        <a class="btn btn-ghost btn-sm" href="#/results">📊 نتائجي</a>
-        <a class="btn btn-ghost btn-sm" href="#/search">🔍 بحث</a>
-        <a class="btn btn-ghost btn-sm" href="#/assistant">🤖 المساعد</a>
-        <a class="btn btn-ghost btn-sm" href="#/materials">📚 أوراق العمل</a>
-      </span>
+      <span>${subj.subjects.length} مادة${started ? '' : ' · اختر واحدة للبدء'}</span>
     </div>
 
     ${
       (subj.stages || []).length > 1
         ? `<div class="chips">${['', ...subj.stages]
-            .map((st) => `<button type="button" class="chip ${st === stageFilter ? 'active' : ''}" data-stage="${esc(st)}">${st ? esc(st) : 'كل المراحل'}</button>`)
+            .map((st) => `<button type="button" class="chip ${st === stageFilter ? 'active' : ''}" data-stage="${esc(st)}" aria-pressed="${st === stageFilter}">${st ? esc(st) : 'كل المراحل'}</button>`)
             .join('')}</div>`
         : ''
     }
 
     ${
       subj.subjects.length
-        ? `<div class="subjects-grid">${subj.subjects
+        ? `<div class="subjects-grid" data-stagger>${subj.subjects
             .map(
               (s) => `
-          <a class="card subj-card" href="#/subject/${s.id}" style="--c:${esc(s.color || '#4f46e5')}">
-            <div class="subj-icon">${esc(s.icon || '📘')}</div>
-            <div class="subj-body">
-              <h3>${esc(s.name)}</h3>
+          <a class="card subj-card" href="#/subject/${s.id}" style="--c:${esc(s.color || '#0e6b50')}">
+            <div class="subj-top">
+              <span class="subj-icon">${esc(s.icon || '📘')}</span>
               ${s.stage ? `<span class="subj-stage">${esc(s.stage)}</span>` : ''}
-              ${s.description ? `<p>${esc(s.description)}</p>` : ''}
+            </div>
+            <h3>${esc(s.name)}</h3>
+            ${s.description ? `<p>${esc(s.description)}</p>` : ''}
+            <div class="subj-foot">
               <span class="subj-meta">${s.unitsCount} وحدة · ${s.lessonsCount} درس</span>
+              <span class="subj-go">${icon('arrow')}</span>
             </div>
           </a>`
             )
             .join('')}</div>`
-        : `<div class="card empty">لا توجد مواد منشورة بعد — المدير يضيفها من لوحة التحكم قريبًا.</div>`
+        : `<div class="card empty"><div class="empty-ic">${icon('inbox')}</div><strong>لا توجد مواد منشورة بعد</strong><p>المدير يضيفها من لوحة التحكم قريبًا.</p></div>`
     }
   `;
 }
@@ -350,42 +410,80 @@ async function viewSubject(id) {
   renderChrome();
   const s = data.subject;
 
+  let total = 0;
+  let done = 0;
+  data.units.forEach((u) => u.lessons.forEach((l) => { total += 1; if (l.done) done += 1; }));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ كل المواد</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>${esc(s.icon || '📘')} ${esc(s.name)}</h1>
-      <p>${esc(s.description || '')}${s.stage ? ` · ${esc(s.stage)}` : ''}</p>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="#/">${icon('home')}الرئيسية</a><span class="sep">/</span>
+      <span>${esc(s.name)}</span>
+    </nav>
+
+    <section class="page-head" style="--c:${esc(s.color || '#0e6b50')}">
+      <div class="ph-main">
+        <span class="kicker">${esc(s.stage || 'مادة دراسية')}</span>
+        <h1><span class="ph-icon">${esc(s.icon || '📘')}</span>${esc(s.name)}</h1>
+        <p>${esc(s.description || '')}</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="btn btn-ghost" href="#/quizzes">${icon('quiz')}كل الاختبارات</a>
+      </div>
     </section>
 
     ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
+
+    ${
+      total
+        ? `<div class="subject-progress">
+            <span class="sp-label">تقدّمك في المادة</span>
+            <span class="bar"><i data-w="${pct}" style="--c:${esc(s.color || '#0e6b50')};background:var(--c)"></i></span>
+            <span class="sp-num">${done} / ${total} درس · ${num(pct + '%')}</span>
+          </div>`
+        : ''
+    }
 
     ${
       data.units.length
         ? data.units
             .map(
               (u) => `
-        <div class="section-title"><h2>${esc(u.title)}</h2><span>${u.lessons.length} درس</span></div>
-        ${u.description ? `<p class="muted" style="margin-bottom:10px">${esc(u.description)}</p>` : ''}
-        <div class="lessons-list">
-          ${u.lessons
-            .map(
-              (l) => `
-            <a class="lesson-row ${l.locked ? 'locked' : ''} ${l.done ? 'done' : ''}" href="${l.locked ? '#/' : '#/lesson/' + l.id}" ${l.locked ? 'data-locked="1"' : ''}>
-              <span class="lesson-state">${l.locked ? '🔒' : l.done ? '✅' : '▶️'}</span>
-              <span class="lesson-title">${esc(l.title)}</span>
-              <span class="lesson-tags">
-                ${l.isFree ? '<span class="badge free">مجاني</span>' : ''}
-                ${l.hasVideo ? '<span class="badge soon">فيديو</span>' : ''}
-              </span>
-            </a>`
-            )
-            .join('')}
-        </div>`
+        <section class="unit">
+          <div class="unit-head">
+            <h2>${esc(u.title)}</h2>
+            <span class="unit-meta">${u.lessons.length} ${u.lessons.length === 1 ? 'درس' : 'دروس'}</span>
+          </div>
+          ${u.description ? `<p class="unit-desc">${esc(u.description)}</p>` : ''}
+          <div class="lessons-list">
+            ${u.lessons
+              .map(
+                (l, i) => `
+              <a class="lesson-row ${l.done ? 'done' : ''} ${l.locked ? 'locked' : ''}" href="${l.locked ? '#' : '#/lesson/' + l.id}"
+                 ${l.locked ? 'data-locked="1" aria-disabled="true"' : ''}>
+                <span class="lesson-num">${i + 1}</span>
+                <span class="lesson-main"><span class="lesson-title">${esc(l.title)}</span></span>
+                <span class="lesson-tags">
+                  ${l.isFree ? '<span class="badge free">مجاني</span>' : ''}
+                  ${l.hasVideo ? '<span class="badge soon">فيديو</span>' : ''}
+                </span>
+                <span class="lesson-state">${l.locked ? icon('lock') : l.done ? icon('check') : icon('arrow')}</span>
+              </a>`
+              )
+              .join('')}
+          </div>
+        </section>`
             )
             .join('')
-        : '<div class="card empty">لا توجد وحدات بعد.</div>'
+        : `<div class="card empty"><div class="empty-ic">${icon('book')}</div><strong>لا توجد وحدات بعد</strong><p>سيُضاف محتوى هذه المادة قريبًا.</p></div>`
     }
   `;
+}
+
+function completeBtn(l, small) {
+  return `<button class="btn ${small ? 'btn-ghost btn-sm' : l.done ? 'btn-ghost' : 'btn-primary'}" data-action="complete" data-id="${l.id}" data-done="${l.done ? '1' : ''}">
+    ${l.done ? (small ? 'إلغاء الإكمال' : 'إلغاء علامة الإكمال') : (small ? 'أتممت الدرس' : 'أتممت الدرس ✓')}
+  </button>`;
 }
 
 async function viewLesson(id) {
@@ -398,9 +496,8 @@ async function viewLesson(id) {
       me.status = err.data.status;
       renderChrome();
       app.innerHTML = `
-        <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-        <div class="card paywall" style="margin-top:16px">
-          <div class="big-ic">🔒</div>
+        <div class="card paywall">
+          <div class="big-ic">${icon('lock')}</div>
           <h2>هذا الدرس للمشتركين</h2>
           <p>انتهت فترتك المجانية. فعّل رمز الاشتراك لمتابعة الدراسة.</p>
           <button class="btn btn-primary" data-action="redeem">تفعيل رمز الاشتراك</button>
@@ -419,19 +516,28 @@ async function viewLesson(id) {
     lessonQuizzes = (await api(`/api/quizzes?lesson_id=${l.id}`)).quizzes || [];
   } catch {}
 
-  app.innerHTML = `
-    <div class="row" style="gap:8px;flex-wrap:wrap">
-      <a class="btn btn-ghost btn-sm" href="#/subject/${l.subjectId}">→ ${esc(l.subjectName)}</a>
-      <span class="muted" style="align-self:center">/ ${esc(l.unitTitle)}</span>
-    </div>
+  const mins = readMinutes(l.content);
 
-    <article class="card lesson-card" style="margin-top:14px">
+  app.innerHTML = `
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="#/">${icon('home')}الرئيسية</a><span class="sep">/</span>
+      <a href="#/subject/${l.subjectId}">${esc(l.subjectName)}</a><span class="sep">/</span>
+      <span>${esc(l.unitTitle)}</span>
+    </nav>
+
+    <article class="card lesson-card">
       <div class="lesson-head">
         <h1>${esc(l.title)}</h1>
-        <div class="row" style="gap:6px">
+        <div class="lh-actions">
           ${l.isFree ? '<span class="badge free">مجاني</span>' : ''}
-          ${l.done ? '<span class="badge ok">مكتمل ✅</span>' : ''}
+          ${l.done ? `<span class="badge ok">${icon('check')}مكتمل</span>` : ''}
+          ${completeBtn(l, true)}
         </div>
+      </div>
+      <div class="lesson-meta">
+        <span>${icon('clock')}${minsLabel(mins)}</span>
+        ${l.isFree ? `<span class="dot"></span><span>متاح للجميع</span>` : ''}
+        ${lessonQuizzes.length ? `<span class="dot"></span><span>${lessonQuizzes.length} اختبار على الدرس</span>` : ''}
       </div>
       ${videoBlock(l.videoUrl)}
       <div class="lesson-content">${renderContent(l.content, { title: l.title })}</div>
@@ -439,28 +545,35 @@ async function viewLesson(id) {
 
     ${
       lessonQuizzes.length
-        ? `<div class="section-title"><h2>اختبار الدرس</h2></div>
-           <div class="grid">${lessonQuizzes.map(quizCard).join('')}</div>`
+        ? `<div class="section-title"><h2>اختبار الدرس</h2><span>${lessonQuizzes.length}</span></div>
+           <div class="quiz-grid" data-stagger>${lessonQuizzes.map(quizCard).join('')}</div>`
         : ''
     }
 
     ${
       data.materials.length
-        ? `<div class="section-title"><h2>مواد الدرس</h2></div>
-           <div class="grid">${data.materials.map(materialCard).join('')}</div>`
+        ? `<div class="section-title"><h2>مواد الدرس</h2><span>${data.materials.length}</span></div>
+           <div class="grid" data-stagger>${data.materials.map(materialCard).join('')}</div>`
         : ''
     }
 
+    <div class="pager">
+      ${
+        data.prev
+          ? `<a class="prev" href="#/lesson/${data.prev.id}"><span class="dir">${icon('back')}الدرس السابق</span><b>${esc(data.prev.title)}</b></a>`
+          : '<span class="ph"></span>'
+      }
+      ${
+        data.next
+          ? `<a class="next" href="#/lesson/${data.next.id}"><span class="dir">الدرس التالي${icon('arrow')}</span><b>${esc(data.next.title)}</b></a>`
+          : '<span class="ph"></span>'
+      }
+    </div>
+
     <div class="lesson-foot">
-      <div class="row" style="gap:8px;flex-wrap:wrap">
-        <button class="btn ${l.done ? 'btn-ghost' : 'btn-primary'}" data-action="complete" data-id="${l.id}" data-done="${l.done ? '1' : ''}">
-          ${l.done ? 'إلغاء علامة الإكمال' : 'أتممت الدرس ✓'}
-        </button>
-        <a class="btn btn-ghost" href="#/assistant/${l.id}">🤖 اسأل المساعد عن الدرس</a>
-      </div>
       <div class="row" style="gap:8px">
-        ${data.prev ? `<a class="btn btn-ghost btn-sm" href="#/lesson/${data.prev.id}" title="${esc(data.prev.title)}">→ السابق</a>` : ''}
-        ${data.next ? `<a class="btn btn-ghost btn-sm" href="#/lesson/${data.next.id}" title="${esc(data.next.title)}">التالي ←</a>` : ''}
+        ${completeBtn(l, false)}
+        <a class="btn btn-ghost" href="#/assistant/${l.id}">${icon('spark')}اسأل المساعد عن الدرس</a>
       </div>
     </div>
   `;
@@ -482,10 +595,12 @@ async function viewMaterials(kind) {
   renderChrome();
 
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>📚 أوراق العمل والمشاريع</h1>
-      <p>ملفات وروابط ومشاريع تعليمية جاهزة للاستفادة منها.</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">مكتبة الملفات</span>
+        <h1>${icon('layers')}أوراق العمل والمشاريع</h1>
+        <p>ملفات وروابط ومشاريع تعليمية جاهزة للاستفادة منها.</p>
+      </div>
     </section>
     ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
     <div class="chips">
@@ -493,12 +608,11 @@ async function viewMaterials(kind) {
     </div>
     ${
       data.materials.length
-        ? `<div class="grid">${data.materials.map(materialCard).join('')}</div>`
-        : '<div class="card empty">لا توجد عناصر في هذا التصنيف بعد.</div>'
+        ? `<div class="grid" data-stagger>${data.materials.map(materialCard).join('')}</div>`
+        : `<div class="card empty"><div class="empty-ic">${icon('inbox')}</div><strong>لا توجد عناصر في هذا التصنيف</strong><p>جرّب تصنيفًا آخر من الأعلى.</p></div>`
     }
   `;
 }
-
 
 /* ---------- الاختبارات التدريبية ---------- */
 
@@ -507,22 +621,28 @@ let quizTimer = null;
 
 const QUIZ_CATS = [
   { k: '', label: 'الكل' },
-  { k: 'monthly', label: '🗓️ شهري' },
-  { k: 'final', label: '🎓 نهائي' },
-  { k: 'review', label: '📝 نماذج مراجعة' },
-  { k: 'practice', label: '📚 تدريب' },
+  { k: 'monthly', label: 'شهري' },
+  { k: 'final', label: 'نهائي' },
+  { k: 'review', label: 'نماذج مراجعة' },
+  { k: 'practice', label: 'تدريب' },
 ];
 const QUIZ_CAT_LABEL = { practice: 'تدريب', monthly: 'شهري', final: 'نهائي', review: 'نموذج مراجعة' };
+const QUIZ_CAT_ICON = { practice: '📚', monthly: '🗓️', final: '🎓', review: '📝' };
+const QUIZ_CAT_COLOR = { practice: '#0e6b50', monthly: '#22509e', final: '#6d28d9', review: '#8a5a12' };
 
 function quizCard(q) {
+  const cat = q.category || 'practice';
   return `
-  <a class="card subj-card ${q.locked ? 'locked' : ''}" href="#/quiz/${q.id}" ${q.locked ? 'data-locked="1"' : ''} style="--c:#0d9488">
-    <div class="subj-icon">${q.category === 'final' ? '🎓' : q.category === 'monthly' ? '🗓️' : q.category === 'review' ? '📝' : '📚'}</div>
-    <div class="subj-body">
-      <h3>${esc(q.title)}</h3>
-      <span class="subj-stage">${esc(QUIZ_CAT_LABEL[q.category] || 'تدريب')}${q.subjectName ? ` · ${esc(q.subjectIcon || '')} ${esc(q.subjectName)}` : ''}</span>
-      ${q.description ? `<p>${esc(q.description)}</p>` : ''}
-      <span class="subj-meta">${q.questionsCount} سؤال${q.timeLimitMin ? ` · ⏱ ${q.timeLimitMin} د` : ''}${q.myAttempts ? ` · أفضل نتيجة ${Math.round(q.bestPercent)}%` : ''}${q.isPro ? ' · ⭐ مميز' : ''}</span>
+  <a class="card subj-card ${q.locked ? 'locked' : ''}" href="#/quiz/${q.id}" ${q.locked ? 'data-locked="1"' : ''} style="--c:${QUIZ_CAT_COLOR[cat] || '#0e6b50'}">
+    <div class="subj-top">
+      <span class="subj-icon">${QUIZ_CAT_ICON[cat] || '📚'}</span>
+      <span class="subj-stage">${esc(QUIZ_CAT_LABEL[cat] || 'تدريب')}${q.subjectName ? ` · ${esc(q.subjectName)}` : ''}</span>
+    </div>
+    <h3>${esc(q.title)}</h3>
+    ${q.description ? `<p>${esc(q.description)}</p>` : ''}
+    <div class="subj-foot">
+      <span class="subj-meta">${q.questionsCount} سؤال${q.timeLimitMin ? ` · ${q.timeLimitMin} دقيقة` : ''}${q.myAttempts ? ` · أفضل ${num(Math.round(q.bestPercent) + '%')}` : ''}${q.isPro ? ' · مميز' : ''}</span>
+      <span class="subj-go">${icon('arrow')}</span>
     </div>
   </a>`;
 }
@@ -534,10 +654,15 @@ async function viewQuizzes(cat) {
   me.status = data.status;
   renderChrome();
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>📝 الاختبارات</h1>
-      <p>اختبارات شهرية ونهائية ونماذج مراجعة — وشوف النتيجة والشرح فورًا بعد التسليم.</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">بنك الاختبارات</span>
+        <h1>${icon('quiz')}الاختبارات</h1>
+        <p>اختبارات شهرية ونهائية ونماذج مراجعة — تعرف نتيجتك والشرح فورًا بعد التسليم.</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="btn btn-ghost" href="#/results">${icon('chart')}نتائجي</a>
+      </div>
     </section>
     ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
     <div class="chips">
@@ -545,21 +670,33 @@ async function viewQuizzes(cat) {
     </div>
     ${
       data.quizzes.length
-        ? `<div class="subjects-grid">${data.quizzes.map(quizCard).join('')}</div>`
-        : '<div class="card empty">لا توجد اختبارات في هذا التصنيف بعد.</div>'
+        ? `<div class="quiz-grid" data-stagger>${data.quizzes.map(quizCard).join('')}</div>`
+        : `<div class="card empty"><div class="empty-ic">${icon('quiz')}</div><strong>لا توجد اختبارات في هذا التصنيف</strong><p>اختر تصنيفًا آخر من الأعلى.</p></div>`
     }`;
   window.scrollTo({ top: 0 });
 }
 
 function paywallPage(msg) {
   return `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <div class="card paywall" style="margin-top:16px">
-      <div class="big-ic">🔒</div>
+    <div class="card paywall">
+      <div class="big-ic">${icon('lock')}</div>
       <h2>${esc(msg)}</h2>
       <p>هذا المحتوى متاح للمشتركين المميزين. فعّل رمز الاشتراك للمتابعة.</p>
       <button class="btn btn-primary" data-action="redeem">تفعيل رمز الاشتراك</button>
     </div>`;
+}
+
+function updateQuizProgress() {
+  if (!quizState) return;
+  const total = quizState.questions.length;
+  const answered = quizState.questions.filter((q) => {
+    const v = quizState.answers[q.id];
+    return v !== undefined && String(v).trim() !== '';
+  }).length;
+  const el = document.getElementById('quizAnswered');
+  const fill = document.getElementById('quizBarFill');
+  if (el) el.textContent = String(answered);
+  if (fill) fill.style.width = (total ? (answered / total) * 100 : 0) + '%';
 }
 
 async function viewQuiz(id) {
@@ -581,6 +718,8 @@ async function viewQuiz(id) {
   renderChrome();
   const { quiz: q, questions, attempts } = data;
   quizState = { quiz: q, questions, answers: {} };
+  const cat = q.category || 'practice';
+  window.__quizDeadline = null;
 
   const inputs = questions
     .map((qq, i) => {
@@ -593,31 +732,43 @@ async function viewQuiz(id) {
           )
           .join('')}</div>`;
       } else {
-        body = `<input class="q-short-input" type="text" data-qid="${qq.id}" placeholder="اكتب إجابتك…" autocomplete="off" />`;
+        body = `<input class="q-short-input" type="text" data-qid="${qq.id}" placeholder="اكتب إجابتك…" autocomplete="off" aria-label="إجابتك" />`;
       }
-      return `<div class="card q-card" data-q="${qq.id}">
-        <div class="q-head"><span class="q-num">${i + 1}</span><span class="q-text">${esc(qq.text)}</span><span class="badge free">${qq.points} درجة</span></div>
+      return `<div class="card q-card" data-q="${qq.id}" id="q-${qq.id}">
+        <div class="q-head"><span class="q-num">${i + 1}</span><span class="q-text">${esc(qq.text)}</span><span class="badge">${qq.points} درجة</span></div>
         ${body}
       </div>`;
     })
     .join('');
 
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/quizzes">→ كل الاختبارات</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>📝 ${esc(q.title)}</h1>
-      <p>${esc(q.description || '')}</p>
-      <div class="row" style="gap:8px;flex-wrap:wrap">
-        <span class="badge free">${questions.length} سؤال</span>
-        <span class="badge free">النجاح: ${q.passScore}%</span>
-        ${q.timeLimitMin ? `<span class="badge soon" id="quizTimer">⏱ ${q.timeLimitMin}:00</span>` : ''}
-        ${attempts.length ? `<span class="badge admin">محاولاتك: ${attempts.length} · أفضل ${Math.round(Math.max(...attempts.map((x) => x.percent)))}%</span>` : ''}
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="#/">${icon('home')}الرئيسية</a><span class="sep">/</span>
+      <a href="#/quizzes">الاختبارات</a><span class="sep">/</span>
+      <span>${esc(QUIZ_CAT_LABEL[cat] || 'اختبار')}</span>
+    </nav>
+    <section class="page-head" style="--c:${QUIZ_CAT_COLOR[cat] || '#0e6b50'}">
+      <div class="ph-main">
+        <span class="kicker">${esc(QUIZ_CAT_LABEL[cat] || 'اختبار')}${q.subjectName ? ` · ${esc(q.subjectName)}` : ''}</span>
+        <h1>${esc(q.title)}</h1>
+        ${q.description ? `<p>${esc(q.description)}</p>` : ''}
+      </div>
+      <div class="page-head-actions">
+        <span class="pill">${questions.length} سؤال</span>
+        <span class="pill">النجاح ${num(q.passScore + '%')}</span>
+        ${q.timeLimitMin ? `<span class="pill" id="quizTimer">${icon('clock')}<b id="quizTimerTxt" style="font-weight:600">${q.timeLimitMin}:00</b></span>` : ''}
+        ${attempts.length ? `<span class="pill">محاولاتك ${attempts.length} · أفضل ${num(Math.round(Math.max(...attempts.map((x) => x.percent))) + '%')}</span>` : ''}
       </div>
     </section>
-    <div id="quizQuestions">${inputs || '<div class="card empty">لا توجد أسئلة في هذا الاختبار.</div>'}</div>
-    <div class="lesson-foot">
+
+    <div id="quizQuestions">${inputs || `<div class="card empty"><div class="empty-ic">${icon('quiz')}</div><strong>لا توجد أسئلة في هذا الاختبار</strong></div>`}</div>
+
+    <div class="quiz-bar" id="quizBar">
+      <div class="qcount">
+        <span>أجبت <b id="quizAnswered">0</b> من ${questions.length}</span>
+        <span class="qprog"><i id="quizBarFill"></i></span>
+      </div>
       <button class="btn btn-primary" type="button" id="quizSubmit">تسليم الاختبار</button>
-      <span class="prov-msg" id="quizMsg"></span>
     </div>`;
 
   const box = app.querySelector('#quizQuestions');
@@ -625,23 +776,28 @@ async function viewQuiz(id) {
     const el = e.target.closest('[data-qid]');
     if (!el) return;
     quizState.answers[el.dataset.qid] = el.value;
+    const card = el.closest('.q-card');
+    if (card) card.classList.add('answered');
+    updateQuizProgress();
   };
   box.addEventListener('change', onChange);
   box.addEventListener('input', onChange);
-  app.querySelector('#quizSubmit').addEventListener('click', () => submitQuiz(id));
+  const submitBtn = app.querySelector('#quizSubmit');
+  if (submitBtn) submitBtn.addEventListener('click', () => submitQuiz(id));
 
   clearInterval(quizTimer);
   if (q.timeLimitMin > 0) {
     let left = q.timeLimitMin * 60;
     const tick = () => {
-      const el = document.getElementById('quizTimer');
+      const el = document.getElementById('quizTimerTxt');
       if (!el) {
         clearInterval(quizTimer);
         return;
       }
-      const m = Math.floor(left / 60);
-      const s = left % 60;
-      el.textContent = `⏱ ${m}:${String(s).padStart(2, '0')}`;
+      const m = Math.floor(Math.max(left, 0) / 60);
+      const s = Math.max(left, 0) % 60;
+      el.textContent = `${m}:${String(s).padStart(2, '0')}`;
+      if (left <= 60) document.getElementById('quizTimer')?.classList.add('bad');
       if (left <= 0) {
         clearInterval(quizTimer);
         toast('انتهى الوقت — جارٍ التسليم تلقائيًا');
@@ -658,19 +814,26 @@ async function viewQuiz(id) {
 async function submitQuiz(id) {
   clearInterval(quizTimer);
   const btn = document.getElementById('quizSubmit');
-  if (btn) btn.disabled = true;
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> جارٍ التصحيح…';
+  }
   try {
     const r = await api(`/api/quizzes/${id}/submit`, { method: 'POST', body: { answers: quizState.answers } });
     renderQuizResult(id, r);
   } catch (err) {
     toast(err.message);
     if (err.data?.code === 'paywall') route();
-    else if (btn) btn.disabled = false;
+    else if (btn) { btn.disabled = false; btn.textContent = 'تسليم الاختبار'; }
   }
 }
 
 function renderQuizResult(id, r) {
   const app = $('#app');
+  const pct = Math.round(Number(r.percent) || 0);
+  const correct = r.details.filter((d) => d.correct).length;
+  const wrong = r.details.length - correct;
+
   const details = r.details
     .map(
       (d, i) => `
@@ -678,28 +841,52 @@ function renderQuizResult(id, r) {
       <div class="q-head">
         <span class="q-num">${d.correct ? '✓' : '✗'}</span>
         <span class="q-text">${i + 1}. ${esc(d.text)}</span>
-        <span class="badge ${d.correct ? 'ok' : 'admin'}">${d.correct ? `+${d.earned}` : '0'} من ${d.points}</span>
+        <span class="badge ${d.correct ? 'ok' : 'bad'}">${d.correct ? `+${d.earned}` : '0'} من ${d.points}</span>
       </div>
       <div class="q-answer">إجابتك: <b>${d.yourAnswer ? esc(d.yourAnswer) : '— لم تُجب —'}</b></div>
       ${!d.correct ? `<div class="q-answer">الإجابة الصحيحة: <b>${esc(d.correctAnswer)}</b></div>` : ''}
-      ${d.explanation ? `<div class="q-expl">💡 ${esc(d.explanation)}</div>` : ''}
+      ${d.explanation ? `<div class="q-expl">${esc(d.explanation)}</div>` : ''}
     </div>`
     )
     .join('');
 
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/quizzes">→ كل الاختبارات</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>${r.passed ? '🎉 أحسنت! نجحت' : '📚 حاول مرة أخرى'}</h1>
-      <p>نتيجتك: ${r.percent}% (${r.score} من ${r.maxScore}) — نسبة النجاح ${r.passScore}%</p>
-      <div class="row" style="gap:8px"><span class="pill ${r.passed ? 'pro' : 'soon'}">${r.passed ? 'ناجح ✓' : 'لم تنجح'}</span></div>
+    <nav class="crumbs" aria-label="مسار التنقل">
+      <a href="#/">${icon('home')}الرئيسية</a><span class="sep">/</span>
+      <a href="#/quizzes">الاختبارات</a><span class="sep">/</span>
+      <span>النتيجة</span>
+    </nav>
+
+    <section class="page-head">
+      <div class="score-head">
+        <div class="ring ${r.passed ? 'pass' : 'fail'}" data-ring="${pct}" role="img" aria-label="النتيجة ${pct} بالمئة">
+          <b>0%</b>
+        </div>
+        <div class="sh-main">
+          <span class="kicker">نتيجة الاختبار</span>
+          <h1>${r.passed ? 'أحسنت، نجحت في الاختبار' : 'لم تصل لنسبة النجاح بعد'}</h1>
+          <p>حصلت على ${r.score} من ${r.maxScore} درجة — ونسبة النجاح ${num(r.passScore + '%')}.</p>
+          <div class="row" style="margin-top:12px">
+            <span class="pill ${r.passed ? 'pro' : 'soon'}">${r.passed ? 'ناجح' : 'لم تنجح'}</span>
+            <span class="pill">${correct} إجابة صحيحة</span>
+            <span class="pill">${wrong} خطأ</span>
+          </div>
+        </div>
+      </div>
     </section>
-    ${details}
+
+    <div class="section-title"><h2>مراجعة الإجابات</h2><span>${r.details.length} سؤال</span></div>
+    <div data-stagger>${details}</div>
+
     <div class="lesson-foot">
-      <button class="btn btn-primary" type="button" data-retry="${id}">إعادة المحاولة</button>
+      <div class="row" style="gap:8px">
+        <button class="btn btn-primary" type="button" data-retry="${id}">إعادة المحاولة</button>
+        <a class="btn btn-ghost" href="#/results">${icon('chart')}كل نتائجي</a>
+      </div>
       <a class="btn btn-ghost btn-sm" href="#/quizzes">العودة للاختبارات</a>
     </div>`;
   window.scrollTo({ top: 0 });
+  if (window.Motion) window.Motion.afterRender(app);
 }
 
 
@@ -713,19 +900,26 @@ async function viewResults() {
   const attempts = data.attempts || [];
   const avg = attempts.length ? Math.round(attempts.reduce((n, x) => n + Number(x.percent), 0) / attempts.length) : null;
   const best = attempts.length ? Math.max(...attempts.map((x) => Number(x.percent))) : null;
+  const passedCount = attempts.filter((x) => x.passed).length;
 
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>📊 نتائجي</h1>
-      <p>آخر محاولاتك في الاختبارات التدريبية.</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">سجل المحاولات</span>
+        <h1>${icon('chart')}نتائجي</h1>
+        <p>آخر محاولاتك في الاختبارات التدريبية — اضغط «إعادة» لتجربة الاختبار من جديد.</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="btn btn-ghost" href="#/progress">${icon('trend')}تحليل نقاط الضعف</a>
+      </div>
     </section>
     ${
       attempts.length
-        ? `<div class="stats" style="margin-bottom:22px">
-            <div class="stat"><div class="n">${attempts.length}</div><div class="l">محاولة</div></div>
-            <div class="stat"><div class="n">${avg}%</div><div class="l">متوسط النتائج</div></div>
-            <div class="stat"><div class="n">${best}%</div><div class="l">أفضل نتيجة</div></div>
+        ? `<div class="stats">
+            <div class="stat primary"><div class="n" data-count="${attempts.length}">0</div><div class="l">محاولة</div></div>
+            <div class="stat"><div class="n" data-count="${avg ?? 0}" data-suffix="%">0%</div><div class="l">متوسط النتائج</div></div>
+            <div class="stat"><div class="n" data-count="${best ?? 0}" data-suffix="%">0%</div><div class="l">أفضل نتيجة</div></div>
+            <div class="stat"><div class="n" data-count="${passedCount}">0</div><div class="l">اختبار ناجح</div></div>
           </div>
           <div class="table-wrap">
             <table>
@@ -734,17 +928,17 @@ async function viewResults() {
                 .map(
                   (x) => `
                 <tr>
-                  <td>${esc(x.subjectIcon || '')} ${esc(x.quizTitle)}</td>
-                  <td><b>${x.percent}%</b> <span class="muted">(${x.score} / ${x.maxScore})</span></td>
-                  <td>${x.passed ? '<span class="badge ok">ناجح</span>' : '<span class="badge soon">لم تنجح</span>'}</td>
-                  <td>${fmtDate(x.finishedAt)}</td>
+                  <td><b>${esc(x.subjectIcon || '')} ${esc(x.quizTitle)}</b></td>
+                  <td><b>${Math.round(x.percent)}%</b> <span class="muted">(${x.score} / ${x.maxScore})</span></td>
+                  <td>${x.passed ? '<span class="badge ok">ناجح</span>' : '<span class="badge bad">لم تنجح</span>'}</td>
+                  <td class="muted">${fmtDate(x.finishedAt)}</td>
                   <td><a class="btn btn-ghost btn-sm" href="#/quiz/${x.quizId}">إعادة</a></td>
                 </tr>`
                 )
                 .join('')}</tbody>
             </table>
           </div>`
-        : '<div class="card empty">ما عندك محاولات بعد — جرّب اختبارًا من صفحة الاختبارات.</div>'
+        : `<div class="card empty"><div class="empty-ic">${icon('chart')}</div><strong>ما عندك محاولات بعد</strong><p>جرّب اختبارًا من صفحة الاختبارات وستظهر نتيجتك هنا.</p><a class="btn btn-primary btn-sm" href="#/quizzes">تصفّح الاختبارات</a></div>`
     }`;
   window.scrollTo({ top: 0 });
 }
@@ -759,8 +953,12 @@ let chatBusy = false;
 
 function chatBubble(m) {
   const cls = m.role === 'user' ? 'me' : m.role === 'assistant' ? 'bot' : 'sys';
-  const who = m.role === 'user' ? 'أنت' : m.role === 'assistant' ? '🤖 المساعد' : '';
-  return `<div class="msg ${cls}">${who ? `<div class="who">${who}</div>` : ''}<div class="body">${esc(m.content).replace(/\n/g, '<br>')}</div></div>`;
+  const who = m.role === 'user' ? 'أنت' : m.role === 'assistant' ? 'المساعد' : '';
+  const body =
+    m.content === '…'
+      ? `<span class="typing" aria-label="جارٍ الكتابة"><i></i><i></i><i></i></span>`
+      : esc(m.content).replace(/\n/g, '<br>');
+  return `<div class="msg ${cls}">${who ? `<div class="who">${who}</div>` : ''}<div class="body">${body}</div></div>`;
 }
 
 function renderChat() {
@@ -768,7 +966,7 @@ function renderChat() {
   if (!box) return;
   box.innerHTML = chatHistory.length
     ? chatHistory.map(chatBubble).join('')
-    : '<div class="empty">اكتب سؤالك في الأسفل، أو اختر أحد الاقتراحات.</div>';
+    : `<div class="empty"><div class="empty-ic">${icon('spark')}</div><strong>ابدأ المحادثة</strong><p>اكتب سؤالك في الأسفل، أو اختر أحد الاقتراحات.</p></div>`;
   box.scrollTop = box.scrollHeight;
 }
 
@@ -792,19 +990,21 @@ async function viewAssistant(lessonId) {
   }
 
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>🤖 المساعد الذكي</h1>
-      <p>${chatLessonId && chatLessonTitle ? `شرح ومساعدة في درس: <b>${esc(chatLessonTitle)}</b>` : 'اسأل عن أي درس أو مفهوم من مواد المنهج المتاح في المنصة — يشرح لك ويولّد أسئلة تدريبية. لا يشرح مواضيع خارج المنهج.'}</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">شرح إضافي ضمن المنهج</span>
+        <h1>${icon('spark')}المساعد الذكي</h1>
+        <p>${chatLessonId && chatLessonTitle ? `شرح ومساعدة في درس: <b>${esc(chatLessonTitle)}</b>` : 'اسأل عن أي درس أو مفهوم من مواد المنهج المتاح في المنصة — يشرح لك ويولّد أسئلة تدريبية. لا يشرح مواضيع خارج المنهج.'}</p>
+      </div>
     </section>
     ${
       !st.enabled
-        ? '<div class="card empty">المساعد الذكي غير مفعّل حاليًا — المدير يفعّله من إعدادات المنصة.</div>'
+        ? `<div class="card empty"><div class="empty-ic">${icon('spark')}</div><strong>المساعد الذكي غير مفعّل حاليًا</strong><p>المدير يفعّله من إعدادات المنصة.</p></div>`
         : `<div class="chat-box">
-            <div id="chatMsgs" class="chat-msgs"></div>
+            <div id="chatMsgs" class="chat-msgs" aria-live="polite"></div>
             <div class="chat-input-row">
-              <input id="chatInput" type="text" placeholder="اكتب سؤالك عن المنهج…" autocomplete="off" />
-              <button id="chatSend" class="btn btn-primary btn-sm" type="button">إرسال</button>
+              <input id="chatInput" type="text" placeholder="اكتب سؤالك عن المنهج…" autocomplete="off" aria-label="رسالتك" />
+              <button id="chatSend" class="btn btn-primary" type="button">إرسال</button>
             </div>
             <div class="chips" id="chatChips">
               ${(chatLessonId
@@ -835,10 +1035,13 @@ async function sendChatMessage(text) {
   const content = String(text || '').trim();
   if (!content || chatBusy) return;
   const input = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('chatSend');
   if (input) input.value = '';
   chatBusy = true;
+  if (sendBtn) sendBtn.disabled = true;
   chatHistory.push({ role: 'user', content });
-  chatHistory.push({ role: 'assistant', content: '…' });
+  const placeholder = { role: 'assistant', content: '…' };
+  chatHistory.push(placeholder);
   renderChat();
   try {
     const history = chatHistory.filter((m) => m.content !== '…').slice(-16);
@@ -851,8 +1054,7 @@ async function sendChatMessage(text) {
   } finally {
     chatBusy = false;
     renderChat();
-    const btn = document.getElementById('chatSend');
-    if (btn) btn.disabled = false;
+    if (sendBtn) sendBtn.disabled = false;
     const box = document.getElementById('chatMsgs');
     if (box) box.scrollTop = box.scrollHeight;
   }
@@ -871,67 +1073,72 @@ async function viewProgress() {
   const weak = d.weak || [];
 
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>📈 تقدمي</h1>
-      <p>نسبة إكمالك لكل مادة، وأقوى وأضعف النقاط في الاختبارات.</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">تحليل الأداء</span>
+        <h1>${icon('trend')}تقدّمي</h1>
+        <p>نسبة إكمالك لكل مادة، والأسئلة التي تحتاج مراجعة — محدّثة تلقائيًا من محاولاتك.</p>
+      </div>
+      <div class="page-head-actions">
+        <a class="btn btn-ghost" href="#/results">${icon('chart')}سجل النتائج</a>
+      </div>
     </section>
 
-    <div class="stats" style="margin-bottom:22px">
-      <div class="stat"><div class="n">${qz.attempts || 0}</div><div class="l">محاولة اختبار</div></div>
-      <div class="stat"><div class="n">${qz.avgPercent === null || qz.avgPercent === undefined ? '—' : qz.avgPercent + '%'}</div><div class="l">متوسط النتائج</div></div>
-      <div class="stat"><div class="n">${qz.bestPercent === null || qz.bestPercent === undefined ? '—' : qz.bestPercent + '%'}</div><div class="l">أفضل نتيجة</div></div>
+    <div class="stats">
+      <div class="stat primary"><div class="n" data-count="${qz.attempts || 0}">0</div><div class="l">محاولة اختبار</div></div>
+      <div class="stat"><div class="n" data-count="${qz.avgPercent ?? 0}" data-suffix="%">0%</div><div class="l">متوسط النتائج</div></div>
+      <div class="stat"><div class="n" data-count="${qz.bestPercent ?? 0}" data-suffix="%">0%</div><div class="l">أفضل نتيجة</div></div>
     </div>
 
     <div class="section-title"><h2>نسبة الإكمال حسب المادة</h2></div>
     ${
       prog.length
-        ? `<div class="card">${prog
+        ? `<div class="card" style="padding:8px 14px">${prog
             .map(
               (p) => `
-        <a class="prog-row" href="#/subject/${p.id}" style="text-decoration:none;color:inherit">
+        <a class="prog-row" href="#/subject/${p.id}" style="--c:${esc(p.color || '#0e6b50')}">
           <span class="prog-icon">${esc(p.icon || '📘')}</span>
           <span class="prog-main">
             <span class="prog-top"><b>${esc(p.name)}</b><span class="muted">${p.done} / ${p.total} درس</span></span>
-            <span class="progress"><span class="progress-fill" style="width:${p.percent}%;--c:${esc(p.color || '#4f46e5')}"></span></span>
+            <span class="progress"><span class="progress-fill" data-w="${p.percent}"></span></span>
           </span>
           <span class="prog-pct">${p.percent}%</span>
         </a>`
             )
             .join('')}</div>`
-        : '<div class="card empty">لا توجد مواد منشورة بعد.</div>'
+        : `<div class="card empty"><div class="empty-ic">${icon('book')}</div><strong>لا توجد مواد منشورة بعد</strong></div>`
     }
 
-    <div class="section-title"><h2>🔎 نقاط تحتاج مراجعة</h2><span class="muted">أكثر الأسئلة التي أخطأت فيها</span></div>
+    <div class="section-title"><h2>نقاط تحتاج مراجعة</h2><span>أكثر الأسئلة التي أخطأت فيها</span></div>
     ${
       weak.length
-        ? `<div class="grid">${weak
+        ? `<div class="grid" data-stagger>${weak
             .map(
               (w) => `
         <article class="card weak-card">
           <div class="weak-head">
-            <span class="badge soon">أخطأت ${w.wrongs} من ${w.seen}</span>
+            <span class="badge bad">أخطأت ${w.wrongs} من ${w.seen}</span>
             <span class="muted">${esc(w.quizTitle || '')}</span>
           </div>
           <p class="weak-q">${esc(w.text)}</p>
-          ${w.explanation ? `<p class="q-expl">💡 ${esc(w.explanation)}</p>` : ''}
+          ${w.explanation ? `<p class="q-expl">${esc(w.explanation)}</p>` : ''}
           <a class="btn btn-ghost btn-sm" href="#/quiz/${w.quizId}">إعادة الاختبار</a>
         </article>`
             )
             .join('')}</div>`
-        : '<div class="card empty">ما عندك أخطاء مسجّلة — حلّ اختبارًا وسنحدّد لك نقاط الضعف تلقائيًا.</div>'
+        : `<div class="card empty"><div class="empty-ic">${icon('check')}</div><strong>ما عندك أخطاء مسجّلة</strong><p>حلّ اختبارًا وسنحدّد لك نقاط الضعف تلقائيًا.</p><a class="btn btn-primary btn-sm" href="#/quizzes">ابدأ اختبارًا</a></div>`
     }
 
     ${
       (d.recent || []).length
-        ? `<div class="section-title"><h2>آخر المحاولات</h2></div>
+        ? `<div class="section-title"><h2>آخر المحاولات</h2><a class="btn btn-ghost btn-sm" href="#/results">الكل</a></div>
            <div class="table-wrap"><table>
              <thead><tr><th>الاختبار</th><th>النتيجة</th><th>الحالة</th><th>التاريخ</th></tr></thead>
              <tbody>${d.recent
                .map(
-                 (a) => `<tr><td>${esc(a.quizTitle)}</td><td><b>${a.percent}%</b></td>
-                   <td>${a.passed ? '<span class="badge ok">ناجح</span>' : '<span class="badge soon">لم تنجح</span>'}</td>
-                   <td>${fmtDate(a.finishedAt)}</td></tr>`
+                 (a) => `<tr><td>${esc(a.quizTitle)}</td><td><b>${Math.round(a.percent)}%</b></td>
+                   <td>${a.passed ? '<span class="badge ok">ناجح</span>' : '<span class="badge bad">لم تنجح</span>'}</td>
+                   <td class="muted">${fmtDate(a.finishedAt)}</td></tr>`
                )
                .join('')}</tbody>
            </table></div>`
@@ -950,20 +1157,21 @@ async function viewSearch(q) {
   me.status = d.status || me.status;
   renderChrome();
 
-  const CAT_LABEL = QUIZ_CAT_LABEL;
   app.innerHTML = `
-    <a class="btn btn-ghost btn-sm" href="#/">→ الرئيسية</a>
-    <section class="hero" style="text-align:right;margin-top:14px">
-      <h1>🔍 بحث</h1>
-      <p>ابحث في عناوين الدروس ومحتواها والاختبارات.</p>
+    <section class="page-head">
+      <div class="ph-main">
+        <span class="kicker">بحث سريع</span>
+        <h1>${icon('search')}بحث</h1>
+        <p>ابحث في عناوين الدروس ومحتواها والاختبارات.</p>
+      </div>
     </section>
-    <form id="searchForm" class="search-row" style="margin-bottom:20px">
-      <input id="searchInput" type="search" placeholder="اكتب كلمة… مثل: التبرير، المول، المعادلات" value="${esc(query)}" autocomplete="off" />
+    <form id="searchForm" class="search-row" role="search">
+      <input id="searchInput" type="search" placeholder="اكتب كلمة… مثل: التبرير، المول، المعادلات" value="${esc(query)}" autocomplete="off" aria-label="عبارة البحث" />
       <button class="btn btn-primary" type="submit">بحث</button>
     </form>
     ${
       query.length < 2
-        ? '<div class="card empty">اكتب حرفين على الأقل لبدء البحث.</div>'
+        ? `<div class="card empty"><div class="empty-ic">${icon('search')}</div><strong>اكتب حرفين على الأقل لبدء البحث</strong></div>`
         : `${
             d.subjects.length
               ? `<div class="section-title"><h2>المواد</h2></div><div class="chips">${d.subjects
@@ -971,25 +1179,26 @@ async function viewSearch(q) {
                   .join('')}</div>`
               : ''
           }
-          <div class="section-title"><h2>الدروس</h2><span class="muted">${d.lessons.length} نتيجة</span></div>
+          <div class="section-title"><h2>الدروس</h2><span>${d.lessons.length} نتيجة</span></div>
           ${
             d.lessons.length
               ? `<div class="lessons-list">${d.lessons
                   .map(
-                    (l) => `<a class="lesson-row ${l.locked ? 'locked' : ''}" href="${l.locked ? '#/' : '#/lesson/' + l.id}" ${l.locked ? 'data-locked="1"' : ''}>
-                      <span class="lesson-state">${l.locked ? '🔒' : '📖'}</span>
-                      <span class="lesson-title">${esc(l.title)}</span>
-                      <span class="lesson-tags"><span class="badge free">${esc(l.subject_icon || '')} ${esc(l.subject_name)}</span></span>
+                    (l, i) => `<a class="lesson-row ${l.locked ? 'locked' : ''}" href="${l.locked ? '#' : '#/lesson/' + l.id}" ${l.locked ? 'data-locked="1"' : ''}>
+                      <span class="lesson-num">${i + 1}</span>
+                      <span class="lesson-main"><span class="lesson-title">${esc(l.title)}</span></span>
+                      <span class="lesson-tags"><span class="badge">${esc(l.subject_icon || '')} ${esc(l.subject_name)}</span></span>
+                      <span class="lesson-state">${l.locked ? icon('lock') : icon('arrow')}</span>
                     </a>`
                   )
                   .join('')}</div>`
-              : '<div class="card empty">لا توجد دروس مطابقة.</div>'
+              : `<div class="card empty"><div class="empty-ic">${icon('book')}</div><strong>لا توجد دروس مطابقة</strong><p>جرّب كلمة أقصر أو مرادفًا آخر.</p></div>`
           }
-          <div class="section-title"><h2>الاختبارات</h2><span class="muted">${d.quizzes.length} نتيجة</span></div>
+          <div class="section-title"><h2>الاختبارات</h2><span>${d.quizzes.length} نتيجة</span></div>
           ${
             d.quizzes.length
-              ? `<div class="subjects-grid">${d.quizzes.map(quizCard).join('')}</div>`
-              : '<div class="card empty">لا توجد اختبارات مطابقة.</div>'
+              ? `<div class="quiz-grid" data-stagger>${d.quizzes.map(quizCard).join('')}</div>`
+              : `<div class="card empty"><div class="empty-ic">${icon('quiz')}</div><strong>لا توجد اختبارات مطابقة</strong></div>`
           }`
     }`;
 
@@ -1007,10 +1216,34 @@ async function viewSearch(q) {
 
 /* ---------- التوجيه ---------- */
 
+const NAV_MAP = {
+  '': 'home', subject: 'home', lesson: 'home',
+  quizzes: 'quizzes', quiz: 'quizzes',
+  results: 'results', progress: 'progress',
+  materials: 'materials', assistant: 'assistant', search: 'search',
+};
+
+function setNav(view) {
+  const key = NAV_MAP[view] || 'home';
+  document.querySelectorAll('#tabbar a').forEach((a) => {
+    const on = a.dataset.nav === key;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  });
+}
+
+let lastHash = null;
+
 async function route() {
   const app = $('#app');
   const hash = location.hash.replace(/^#\/?/, '');
   const [view, arg, arg2] = hash.split('/');
+  if (location.hash !== lastHash) {
+    lastHash = location.hash;
+    window.scrollTo({ top: 0 });
+  }
+  setNav(view);
   try {
     if (!view) await viewHome();
     else if (view === 'subject' && arg) await viewSubject(arg);
@@ -1025,10 +1258,11 @@ async function route() {
     else await viewHome();
   } catch (err) {
     if (err.message !== 'unauthenticated') {
-      app.innerHTML = `<div class="alert error">${esc(err.message)}</div>`;
+      app.innerHTML = `<div class="card empty"><div class="empty-ic">${icon('inbox')}</div><strong>تعذّر تحميل الصفحة</strong><p>${esc(err.message)}</p></div>`;
     }
   }
   renderChrome();
+  if (window.Motion) window.Motion.afterRender(app);
 }
 
 /* ---------- الأحداث ---------- */
@@ -1039,7 +1273,7 @@ document.addEventListener('click', async (e) => {
   const retry = t.closest('[data-retry]');
   if (retry) {
     e.preventDefault();
-    viewQuiz(retry.dataset.retry);
+    viewQuiz(retry.dataset.retry).then(() => { if (window.Motion) window.Motion.afterRender($('#app')); });
     return;
   }
 
@@ -1047,14 +1281,14 @@ document.addEventListener('click', async (e) => {
   if (stageChip) {
     e.preventDefault();
     stageFilter = stageChip.dataset.stage || '';
-    viewHome();
+    viewHome().then(() => { if (window.Motion) window.Motion.afterRender($('#app')); });
     return;
   }
 
   const locked = t.closest('[data-locked]');
   if (locked) {
     e.preventDefault();
-    toast('🔒 هذا الدرس للمشتركين — فعّل رمز الاشتراك للوصول إليه.');
+    toast('هذا المحتوى للمشتركين — فعّل رمز الاشتراك للوصول إليه.');
     return;
   }
 
@@ -1070,11 +1304,10 @@ document.addEventListener('click', async (e) => {
       try {
         if (done) await api(`/api/lessons/${id}/complete`, { method: 'DELETE' });
         else await api(`/api/lessons/${id}/complete`, { method: 'POST' });
-        toast(done ? 'أُلغيت علامة الإكمال.' : 'أحسنت! تم حفظ إكمال الدرس ✅');
+        toast(done ? 'أُلغيت علامة الإكمال.' : 'أحسنت! تم حفظ إكمال الدرس ✓');
         route();
       } catch (err) {
         if (err.data?.code === 'paywall') { toast(err.message); route(); } else toast(err.message);
-      } finally {
         act.disabled = false;
       }
     }

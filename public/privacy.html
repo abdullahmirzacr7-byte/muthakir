@@ -7,75 +7,82 @@
   <meta name="description" content="سياسة الخصوصية في منصة مُذاكِر: ما نجمعه وكيف نستخدمه ونحفظه." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/style.css" />
-  <style>
-    .doc-wrap { max-width: 860px; margin: 0 auto; padding: 28px 18px 60px; }
-    .doc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
-    .doc h1 { font-size: 1.9rem; margin: 0 0 6px; }
-    .doc .updated { color: var(--muted); font-size: .88rem; margin-bottom: 22px; }
-    .doc h2 { font-size: 1.2rem; margin: 24px 0 8px; }
-    .doc p, .doc li { color: var(--ink-soft); line-height: 1.95; }
-    .doc ul { padding-inline-start: 22px; }
-    .doc a { font-weight: 700; }
-  </style>
+  <link rel="stylesheet" href="/css/pages.css" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#0e6b50" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-180.png" />
   <script src="/js/theme.js"></script>
 </head>
 <body>
-  <div class="doc-wrap">
-    <div class="doc-top">
-      <a class="brand-logo" href="/" style="text-decoration:none">
+  <a class="skip-link" href="#doc">تخطَّ إلى النص</a>
+
+  <header class="site-head">
+    <div class="site-head-inner">
+      <a class="brand-logo" href="/">
         <span class="mark">م</span>
         <span>مُذاكِر</span>
       </a>
-      <div class="row" style="gap:8px">
-        <button class="btn btn-ghost btn-sm" data-theme-toggle type="button" title="الوضع الليلي">🌙</button>
+      <nav class="site-nav" aria-label="روابط عامة">
+        <a href="/pricing">الخطط والأسعار</a>
+        <a href="/terms">الشروط</a>
+        <a href="/privacy">الخصوصية</a>
+      </nav>
+      <div class="row">
+        <button class="icon-btn theme-btn" data-theme-toggle type="button" title="الوضع الليلي" aria-label="تبديل الوضع الليلي"></button>
         <a class="btn btn-primary btn-sm" href="/">تسجيل الدخول</a>
       </div>
     </div>
+  </header>
 
-    <article class="doc card" style="padding:28px">
+  <main class="site-main">
+    <article class="doc card" id="doc">
       <h1>سياسة الخصوصية</h1>
-      <div class="updated">آخر تحديث: ديسمبر 2026</div>
+            <div class="updated">آخر تحديث: ديسمبر 2026</div>
 
-      <h2>1. البيانات التي نجمعها</h2>
-      <ul>
-        <li><b>بيانات الحساب:</b> الاسم، البريد الإلكتروني، وكلمة المرور مخزّنة بصيغة مُشفّرة (scrypt) ولا نطّلع على الأصلية.</li>
-        <li><b>تسجيل الدخول عبر Google:</b> معرّف الحساب وبريدك واسمك وصورتك العامة (إن وافقت).</li>
-        <li><b>نشاط المذاكرة:</b> الدروس التي أكملتها، محاولات الاختبارات وإجاباتك، ونتائجك — لنعرض لك تقدّمك ونقاط الضعف.</li>
-        <li><b>بيانات تقنية:</b> عنوان IP وكوكيز الجلسة (لحماية الحساب وتحديد معدّل الطلبات).</li>
-      </ul>
+            <h2>1. البيانات التي نجمعها</h2>
+            <ul>
+              <li><b>بيانات الحساب:</b> الاسم، البريد الإلكتروني، وكلمة المرور مخزّنة بصيغة مُشفّرة (scrypt) ولا نطّلع على الأصلية.</li>
+              <li><b>تسجيل الدخول عبر Google:</b> معرّف الحساب وبريدك واسمك وصورتك العامة (إن وافقت).</li>
+              <li><b>نشاط المذاكرة:</b> الدروس التي أكملتها، محاولات الاختبارات وإجاباتك، ونتائجك — لنعرض لك تقدّمك ونقاط الضعف.</li>
+              <li><b>بيانات تقنية:</b> عنوان IP وكوكيز الجلسة (لحماية الحساب وتحديد معدّل الطلبات).</li>
+            </ul>
 
-      <h2>2. كيف نستخدمها</h2>
-      <ul>
-        <li>تشغيل الحساب والاشتراك وعرض المحتوى المناسب لحالتك.</li>
-        <li>حساب نسبة الإكمال وتحليل نقاط الضعف وعرض «نتائجي».</li>
-        <li>حماية المنصة من إساءة الاستخدام.</li>
-        <li>لا نبيع بياناتك ولا نشاركها مع معلنين.</li>
-      </ul>
+            <h2>2. كيف نستخدمها</h2>
+            <ul>
+              <li>تشغيل الحساب والاشتراك وعرض المحتوى المناسب لحالتك.</li>
+              <li>حساب نسبة الإكمال وتحليل نقاط الضعف وعرض «نتائجي».</li>
+              <li>حماية المنصة من إساءة الاستخدام.</li>
+              <li>لا نبيع بياناتك ولا نشاركها مع معلنين.</li>
+            </ul>
 
-      <h2>3. المساعد الذكي</h2>
-      <p>عند استخدام المساعد تُرسل رسالتك (مع سياق الدرس إن اخترت السؤال من داخل درس) إلى مزوّد خدمة الذكاء الاصطناعي (DeepSeek) لتوليد الرد. لا تُرسل كلمة مرورك ولا بيانات حسابك.</p>
+            <h2>3. المساعد الذكي</h2>
+            <p>عند استخدام المساعد تُرسل رسالتك (مع سياق الدرس إن اخترت السؤال من داخل درس) إلى مزوّد خدمة الذكاء الاصطناعي (DeepSeek) لتوليد الرد. لا تُرسل كلمة مرورك ولا بيانات حسابك.</p>
 
-      <h2>4. التخزين والأمان</h2>
-      <ul>
-        <li>تُخزَّن البيانات في قاعدة بيانات PostgreSQL على خدمة استضافة Render.</li>
-        <li>الاتصال مشفّر عبر HTTPS، والجلسات في كوكيز HttpOnly.</li>
-        <li>كلمات المرور مُشفّرة ولا تُسجَّل في السجلات.</li>
-      </ul>
+            <h2>4. التخزين والأمان</h2>
+            <ul>
+              <li>تُخزَّن البيانات في قاعدة بيانات PostgreSQL على خدمة استضافة Render.</li>
+              <li>الاتصال مشفّر عبر HTTPS، والجلسات في كوكيز HttpOnly.</li>
+              <li>كلمات المرور مُشفّرة ولا تُسجَّل في السجلات.</li>
+            </ul>
 
-      <h2>5. ملفات تعريف الارتباط (الكوكيز)</h2>
-      <p>نستخدم كوكي جلسة واحدًا (mz_sid) لإبقائك مسجّلًا، وتفضيل الوضع الليلي يُحفظ محليًا في متصفحك فقط.</p>
+            <h2>5. ملفات تعريف الارتباط (الكوكيز)</h2>
+            <p>نستخدم كوكي جلسة واحدًا (mz_sid) لإبقائك مسجّلًا، وتفضيل الوضع الليلي يُحفظ محليًا في متصفحك فقط.</p>
 
-      <h2>6. حقوقك</h2>
-      <p>يمكنك طلب حذف حسابك أو تصحيح بياناتك عبر واتساب <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr">0565985516</a>، وسنستجيب خلال مدة معقولة.</p>
+            <h2>6. حقوقك</h2>
+            <p>يمكنك طلب حذف حسابك أو تصحيح بياناتك عبر واتساب <a href="https://wa.me/966565985516" target="_blank" rel="noopener" dir="ltr">0565985516</a>، وسنستجيب خلال مدة معقولة.</p>
 
-      <h2>7. الأطفال</h2>
-      <p>المنصة موجّهة لطلاب المراحل المدرسية؛ يُفضّل إشراف ولي الأمر لمن هم دون 13 عامًا.</p>
+            <h2>7. الأطفال</h2>
+            <p>المنصة موجّهة لطلاب المراحل المدرسية؛ يُفضّل إشراف ولي الأمر لمن هم دون 13 عامًا.</p>
     </article>
-  </div>
+
+    <footer class="site-foot">
+      <span>© مُذاكِر — منصّة مراجعة واختبارات.</span>
+      <span><a href="/pricing">الخطط والأسعار</a> · <a href="/terms">شروط الاستخدام</a> · <a href="/privacy">سياسة الخصوصية</a></span>
+    </footer>
+  </main>
 </body>
 </html>

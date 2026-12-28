@@ -7,50 +7,69 @@
   <meta name="description" content="مُذاكِر: منصّتك لمراجعة الاختبارات وأوراق العمل والمشاريع." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
   <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <meta name="theme-color" content="#4f46e5" />
+  <meta name="theme-color" content="#0e6b50" />
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-180.png" />
   <script src="/js/theme.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#loginEmail">تخطَّ إلى النموذج</a>
+
   <div class="auth-shell">
+
+    <!-- شريط الهوية المختصر (يظهر على الجوال فقط) -->
+    <div class="brand-compact">
+      <span class="brand-logo"><span class="mark">م</span><span>مُذاكِر</span></span>
+      <p>راجع بذكاء، واحصل على الدرجة كاملة.</p>
+    </div>
 
     <!-- اللوحة التعريفية -->
     <aside class="brand-panel">
-      <span class="ring r1"></span>
-      <span class="ring r2"></span>
-
-      <div class="brand-logo">
+      <div class="brand-logo lg">
         <span class="mark">م</span>
         <span>مُذاكِر</span>
       </div>
 
       <div class="brand-copy">
         <h1>راجع بذكاء،<br><em>واحصل على الدرجة كاملة.</em></h1>
-        <p>كل ما تحتاجه للمدرسة في مكان واحد: مراجعات الاختبارات، أوراق العمل، والمشاريع.</p>
+        <p>كل ما تحتاجه للمدرسة في مكان واحد: مراجعات مرتبة لكل درس، اختبارات تصحّح نفسها، وأوراق عمل ومشاريع جاهزة.</p>
 
         <ul class="feature-list">
-          <li><span class="ic">📝</span> مراجعات وملخصات لكل مادة ودرس</li>
-          <li><span class="ic">📄</span> أوراق عمل قابلة للتحميل والحل</li>
-          <li><span class="ic">🚀</span> مشاريع جاهزة مع خطوات التنفيذ</li>
-          <li><span class="ic">🎯</span> اختبارات تدريبية وتصحيح فوري</li>
+          <li>
+            <span class="ic-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 8h7M9 12h5"/></svg></span>
+            مراجعات وملخصات لكل مادة ودرس
+          </li>
+          <li>
+            <span class="ic-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/><path d="M8 13h8M8 17h5"/></svg></span>
+            أوراق عمل قابلة للتحميل والحل
+          </li>
+          <li>
+            <span class="ic-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3.5 1.5 5.5 4.5 5.5 8.5 0 2-.6 3.7-1.7 5.2H8.2A8.4 8.4 0 0 1 6.5 11.5C6.5 7.5 8.5 4.5 12 3z"/><circle cx="12" cy="10" r="1.8"/><path d="M8.5 20h7l-1 1.5h-5z"/></svg></span>
+            مشاريع جاهزة مع خطوات التنفيذ
+          </li>
+          <li>
+            <span class="ic-tile"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg></span>
+            اختبارات تدريبية وتصحيح فوري
+          </li>
         </ul>
       </div>
 
-      <div class="brand-foot">ابدأ مجانًا — وارفع مستواك بالاشتراك المميّز لاحقًا. <a href="/pricing" style="font-weight:800">الخطط والأسعار</a> · <a href="/terms">الشروط</a> · <a href="/privacy">الخصوصية</a></div>
+      <div class="brand-foot">
+        <span>ابدأ مجانًا — وارفع مستواك بالاشتراك المميّز لاحقًا.</span>
+        <a href="/pricing" style="font-weight:600">الخطط والأسعار</a>
+        <a href="/terms">الشروط</a>
+        <a href="/privacy">الخصوصية</a>
+      </div>
     </aside>
 
     <!-- نموذج الدخول / إنشاء الحساب -->
     <main class="form-panel">
       <section class="auth-card">
-        <div class="brand-logo mobile-logo">
-          <span class="mark">م</span>
-          <span>مُذاكِر</span>
-        </div>
-
         <div class="auth-head">
           <h2 id="headTitle">مرحبًا بعودتك 👋</h2>
           <p id="headSub">سجّل دخولك لمتابعة مراجعتك.</p>
