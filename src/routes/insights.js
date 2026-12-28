@@ -10,7 +10,7 @@ const express = require('express');
 const db = require('../db');
 const access = require('../access');
 const quizLib = require('../quiz');
-const { needAuth } = require('./helpers');
+const { needAuth, gradeStageFilter } = require('./helpers');
 
 const router = express.Router();
 
@@ -25,7 +25,10 @@ router.get('/me/insights', needAuth, async (req, res) => {
   const status = await statusFor(req);
   const userId = req.user.id;
 
-  // تقدّم كل مادة (عدد الدروس المكتملة من الإجمالي)
+  // تقدّم كل مادة (عدد الدروس المكتملة من الإجمالي) — محصورة بصف الطالب افتراضيًا (تقرير التدقيق 022)
+  const gradeStage = gradeStageFilter(req);
+  const gradeCond = gradeStage ? 'AND s.stage = ?' : '';
+  const gradeParams = gradeStage ? [gradeStage] : [];
   const progress = await db.all(
     `SELECT s.id, s.name, s.icon, s.color,
             COUNT(l.id) AS total,
@@ -34,10 +37,10 @@ router.get('/me/insights', needAuth, async (req, res) => {
        JOIN units u ON u.subject_id = s.id AND u.is_published = TRUE
        JOIN lessons l ON l.unit_id = u.id AND l.is_published = TRUE
        LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.user_id = ?
-      WHERE s.is_published = TRUE
+      WHERE s.is_published = TRUE ${gradeCond}
       GROUP BY s.id, s.name, s.icon, s.color, s.sort_order
       ORDER BY s.sort_order ASC, s.id ASC`,
-    [userId]
+    [userId, ...gradeParams]
   );
 
   const agg = await db.get(
@@ -140,35 +143,44 @@ router.get('/search', needAuth, async (req, res) => {
   if (q.length < 2) return res.json({ status, q, lessons: [], quizzes: [], subjects: [] });
 
   const like = `%${escapeLike(q)}%`;
+  // البحث محصور بصف الطالب افتراضيًا (نفس منطق بقية الأقسام — تقرير التدقيق 001)
+  const gradeStage = gradeStageFilter(req);
+  const gradeCond = gradeStage ? 'AND s.stage = ?' : '';
+  // استعلام المواد في البحث بلا alias (FROM subjects مباشرة) — شرطه على stage فقط
+  const gradeCondSubjects = gradeStage ? 'AND stage = ?' : '';
+  const gradeParams = gradeStage ? [gradeStage] : [];
+  // الاختبارات: LEFT JOIN — الاختبارات بلا مادة تظهر في نتائج البحث دائمًا (لا يمكن إسنادها لصف)،
+  // أما المربوطة بمادة فتُفلتر بصفها (تقرير: «البحث يستبعد اختبارات بلا مادة»)
+  const quizGradeCond = gradeStage ? 'AND (s.id IS NULL OR s.stage = ?)' : '';
 
   const lessons = await db.all(
     `SELECT l.id, l.title, l.is_free, u.title AS unit_title, s.id AS subject_id, s.name AS subject_name, s.icon AS subject_icon
        FROM lessons l
        JOIN units u ON u.id = l.unit_id AND u.is_published = TRUE
        JOIN subjects s ON s.id = u.subject_id AND s.is_published = TRUE
-      WHERE l.is_published = TRUE
+      WHERE l.is_published = TRUE ${gradeCond}
         AND (LOWER(l.title) LIKE LOWER(?) ESCAPE '\\' OR LOWER(l.content) LIKE LOWER(?) ESCAPE '\\')
       ORDER BY CASE WHEN LOWER(l.title) LIKE LOWER(?) ESCAPE '\\' THEN 0 ELSE 1 END, s.sort_order ASC, u.sort_order ASC, l.sort_order ASC
       LIMIT 25`,
-    [like, like, like]
+    [...gradeParams, like, like, like]
   );
 
   const quizzes = await db.all(
     `SELECT q.id, q.title, q.category, q.time_limit_min, s.id AS subject_id, s.name AS subject_name, s.icon AS subject_icon,
             (SELECT COUNT(*) FROM questions qq WHERE qq.quiz_id = q.id) AS questions_count
        FROM quizzes q
-       JOIN subjects s ON s.id = q.subject_id AND s.is_published = TRUE
-      WHERE q.is_published = TRUE AND LOWER(q.title) LIKE LOWER(?) ESCAPE '\\'
+       LEFT JOIN subjects s ON s.id = q.subject_id AND s.is_published = TRUE
+      WHERE q.is_published = TRUE ${quizGradeCond} AND LOWER(q.title) LIKE LOWER(?) ESCAPE '\\'
       ORDER BY s.sort_order ASC, q.id ASC
       LIMIT 15`,
-    [like]
+    [...gradeParams, like]
   );
 
   const subjects = await db.all(
     `SELECT id, name, icon, color, stage FROM subjects
-      WHERE is_published = TRUE AND LOWER(name) LIKE LOWER(?) ESCAPE '\\'
+      WHERE is_published = TRUE ${gradeCondSubjects} AND LOWER(name) LIKE LOWER(?) ESCAPE '\\'
       ORDER BY sort_order ASC, id ASC LIMIT 8`,
-    [like]
+    [...gradeParams, like]
   );
 
   const full = access.hasFullAccess(status);

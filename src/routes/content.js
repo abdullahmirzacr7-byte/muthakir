@@ -4,7 +4,7 @@
 const express = require('express');
 const db = require('../db');
 const access = require('../access');
-const { needAuth } = require('./helpers');
+const { needAuth, gradeStageFilter } = require('./helpers');
 
 const router = express.Router();
 
@@ -15,9 +15,12 @@ async function statusFor(req) {
   return access.computeStatus(req.user, trialDays);
 }
 
+// رسالة الحجب تفرّق بين انتهاء التجربة المجانية وانتهاء الاشتراك المدفوع (تقرير التدقيق 011)
 const paywall = (res, status) =>
   res.status(403).json({
-    error: 'انتهت فترتك المجانية — فعّل رمز الاشتراك لمتابعة الدراسة.',
+    error: status?.subscriptionExpired
+      ? 'انتهى اشتراكك المميّز — جدّده برمز الاشتراك لمتابعة الدراسة.'
+      : 'انتهت فترتك المجانية — فعّل رمز الاشتراك لمتابعة الدراسة.',
     code: 'paywall',
     status,
   });
@@ -26,18 +29,24 @@ const paywall = (res, status) =>
 
 router.get('/overview', needAuth, async (req, res) => {
   const status = await statusFor(req);
+  // حصر الإحصاءات على صف الطالب افتراضيًا (تقرير التدقيق 022) مع بقاء «الكل» متاحًا
+  const gradeStage = gradeStageFilter(req);
+  const gradeCondSubjects = gradeStage ? 'AND stage = ?' : '';
+  const gradeCond = gradeStage ? 'AND s.stage = ?' : '';
+  const gradeParams = gradeStage ? [gradeStage] : [];
   const c = await db.get(
     `SELECT
-       (SELECT COUNT(*) FROM subjects WHERE is_published = TRUE) AS subjects,
+       (SELECT COUNT(*) FROM subjects WHERE is_published = TRUE ${gradeCondSubjects}) AS subjects,
        (SELECT COUNT(*) FROM lessons l
           JOIN units u ON u.id = l.unit_id
           JOIN subjects s ON s.id = u.subject_id
-         WHERE l.is_published = TRUE AND u.is_published = TRUE AND s.is_published = TRUE) AS lessons,
+         WHERE l.is_published = TRUE AND u.is_published = TRUE AND s.is_published = TRUE ${gradeCond}) AS lessons,
        (SELECT COUNT(*) FROM lesson_progress WHERE user_id = ?) AS done`,
-    [req.user.id]
+    [...gradeParams, ...gradeParams, req.user.id]
   );
   res.json({
     status,
+    gradeStage: gradeStage || null,
     stats: { subjects: c.subjects, lessons: c.lessons, done: c.done },
   });
 });
@@ -76,7 +85,8 @@ router.get('/me/attempts', needAuth, async (req, res) => {
 
 router.get('/subjects', needAuth, async (req, res) => {
   const status = await statusFor(req);
-  const stage = String(req.query.stage || '').trim();
+  // فلتر الصف الافتراضي: صف الطالب المحفوظ، مع صرّح بـ ?stage= أو ?all=1 للتجاوز
+  const gradeStage = gradeStageFilter(req);
 
   let sql = `SELECT s.id, s.name, s.stage, s.description, s.icon, s.color, s.sort_order,
             (SELECT COUNT(*) FROM units u WHERE u.subject_id = s.id AND u.is_published = TRUE) AS units_count,
@@ -85,9 +95,9 @@ router.get('/subjects', needAuth, async (req, res) => {
        FROM subjects s
       WHERE s.is_published = TRUE`;
   const params = [];
-  if (stage) {
+  if (gradeStage) {
     sql += ' AND s.stage = ?';
-    params.push(stage);
+    params.push(gradeStage);
   }
   sql += ' ORDER BY s.sort_order ASC, s.id ASC';
 
@@ -97,6 +107,7 @@ router.get('/subjects', needAuth, async (req, res) => {
   );
   res.json({
     status,
+    gradeStage: gradeStage || null,
     stages: stageRows.map((r) => r.stage),
     subjects: rows.map((r) => ({
       id: r.id, name: r.name, stage: r.stage, description: r.description,
@@ -246,12 +257,31 @@ router.delete('/lessons/:id/complete', needAuth, async (req, res) => {
 router.get('/materials', needAuth, async (req, res) => {
   const status = await statusFor(req);
   const full = access.hasFullAccess(status);
+  // فلتر الصف الافتراضي (نفس منطق المواد): العناصر بلا مادة تُخفى حين يُفعَّل الفلتر
+  const gradeStage = gradeStageFilter(req);
+  const isAdmin = req.user.role === 'admin';
 
   let sql = `SELECT m.id, m.subject_id, m.lesson_id, m.title, m.description, m.kind, m.url, m.file_id, m.is_pro, m.steps,
                     f.name AS file_name, f.size AS file_size, f.mime AS file_mime
-               FROM materials m LEFT JOIN files f ON f.id = m.file_id
+               FROM materials m
+               LEFT JOIN files f ON f.id = m.file_id
               WHERE m.is_published = TRUE`;
   const params = [];
+  // منع تسرب أوراق العمل المرتبطة بدروس/مواد غير منشورة إلى المكتبة (تقرير التدقيق 009)
+  // — للأدمن رؤية كاملة، ولغيره يُشترط أن يكون الدرس (بوحدته ومادته) والمادة التابعة لها منشورة
+  if (!isAdmin) {
+    sql += ` AND (m.lesson_id IS NULL OR EXISTS (
+                 SELECT 1 FROM lessons l
+                   JOIN units u ON u.id = l.unit_id
+                   JOIN subjects ls ON ls.id = u.subject_id
+                  WHERE l.id = m.lesson_id AND l.is_published = TRUE AND u.is_published = TRUE AND ls.is_published = TRUE))
+             AND (m.subject_id IS NULL OR EXISTS (
+                 SELECT 1 FROM subjects gs2 WHERE gs2.id = m.subject_id AND gs2.is_published = TRUE))`;
+  }
+  if (gradeStage) {
+    sql += ' AND EXISTS (SELECT 1 FROM subjects gs WHERE gs.id = m.subject_id AND gs.stage = ?)';
+    params.push(gradeStage);
+  }
   if (req.query.subject_id) {
     sql += ' AND m.subject_id = ?';
     params.push(Number(req.query.subject_id));

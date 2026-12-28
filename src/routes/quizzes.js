@@ -5,7 +5,7 @@ const express = require('express');
 const db = require('../db');
 const access = require('../access');
 const quiz = require('../quiz');
-const { needAuth } = require('./helpers');
+const { needAuth, gradeStageFilter } = require('./helpers');
 
 const router = express.Router();
 const nowIso = () => new Date().toISOString();
@@ -15,8 +15,15 @@ async function statusFor(req) {
   return access.computeStatus(req.user, trialDays);
 }
 
+// رسالة الحجب تفرّق بين انتهاء التجربة المجانية وانتهاء الاشتراك المدفوع (تقرير التدقيق 011)
 const paywall = (res, status) =>
-  res.status(403).json({ error: 'هذا الاختبار للمشتركين المميزين — فعّل رمز الاشتراك.', code: 'paywall', status });
+  res.status(403).json({
+    error: status?.subscriptionExpired
+      ? 'انتهى اشتراكك المميّز — جدّده برمز الاشتراك.'
+      : 'هذا الاختبار للمشتركين المميزين — فعّل رمز الاشتراك.',
+    code: 'paywall',
+    status,
+  });
 
 /* ---------- قائمة الاختبارات ---------- */
 
@@ -34,6 +41,12 @@ router.get('/quizzes', needAuth, async (req, res) => {
                LEFT JOIN lessons l ON l.id = q.lesson_id
               WHERE q.is_published = TRUE`;
   const params = [req.user.id, req.user.id];
+  // فلتر الصف الافتراضي (تقرير التدقيق 001): صف الطالب ما لم يُمرَّر ?stage= أو ?all=1 صراحة
+  const gradeStage = gradeStageFilter(req);
+  if (gradeStage) {
+    sql += ' AND s.stage = ?'; // الاختبارات بلا مادة تُخفى حين يُفعَّل فلتر الصف
+    params.push(gradeStage);
+  }
   if (req.query.subject_id) {
     sql += ' AND q.subject_id = ?';
     params.push(Number(req.query.subject_id));
@@ -142,10 +155,20 @@ router.post('/quizzes/:id/submit', needAuth, async (req, res) => {
   const passed = result.percent >= Number(q.pass_score || 50);
   const now = nowIso();
 
+  // بداية المحاولة الفعلية: يرسلها العميل عند فتح الاختبار (startedAt) — تُقبل فقط إذا كانت
+  // timestamp صالحًا ليس في المستقبل ولا أقدم من 24 ساعة، وإلا تُسقَط إلى وقت التسليم
+  let started = now;
+  const raw = String(req.body?.startedAt || '');
+  const t = new Date(raw);
+  if (raw && !Number.isNaN(t.getTime())) {
+    const ms = t.getTime();
+    if (ms <= Date.now() && ms >= Date.now() - 24 * 3600 * 1000) started = t.toISOString();
+  }
+
   const attemptId = await db.insert(
     `INSERT INTO quiz_attempts (quiz_id, user_id, started_at, finished_at, score, max_score, percent, passed, answers)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    [q.id, req.user.id, now, now, result.score, result.maxScore, result.percent, passed, JSON.stringify(answers).slice(0, 50000)]
+    [q.id, req.user.id, started, now, result.score, result.maxScore, result.percent, passed, JSON.stringify(answers).slice(0, 50000)]
   );
 
   res.json({

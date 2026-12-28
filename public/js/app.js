@@ -81,7 +81,8 @@ function statusInfo(st) {
   if (st.isAdmin) return { cls: 'admin', text: 'مدير — وصول كامل' };
   if (st.access === 'full') return { cls: 'pro', text: st.daysLeft ? `مميز — متبقٍ ${st.daysLeft} يوم` : 'مميز — دائم' };
   if (st.access === 'trial') return { cls: 'free', text: `تجربة مجانية — متبقٍ ${st.daysLeft} يوم` };
-  return { cls: 'soon', text: 'انتهت التجربة — بحاجة لتفعيل' };
+  // نفرّق بين انتهاء التجربة المجانية وانتهاء الاشتراك المدفوع (تقرير التدقيق 011)
+  return { cls: 'soon', text: st.subscriptionExpired ? 'الاشتراك منتهٍ — بحاجة لتجديد' : 'انتهت التجربة — بحاجة لتفعيل' };
 }
 
 function renderChrome() {
@@ -223,7 +224,8 @@ function openRedeem() {
       </div>
       <div class="alert error hidden" id="redeemMsg"></div>
       <button class="btn btn-primary btn-block" type="submit">تفعيل</button>
-    </form>`;
+    </form>
+    <p class="muted" style="margin-top:12px;font-size:.85rem">لا تملك رمزًا؟ تواصل واتساب للحصول عليه — <a href="/pricing">الخطط والأسعار</a></p>`;
   $('#modalBack').classList.remove('hidden');
   setTimeout(() => $('#redeemCode')?.focus(), 60);
 
@@ -251,6 +253,99 @@ function openRedeem() {
 
 function closeModal() { $('#modalBack').classList.add('hidden'); }
 
+/* ---------- تغيير الصف الدراسي من إعدادات الطالب ---------- */
+
+async function openGradeModal() {
+  let stages = [];
+  try { stages = (await api('/api/catalog')).stages || []; } catch {}
+  $('#modalTitle').textContent = 'صفّي الدراسي';
+  $('#modalBody').innerHTML = `
+    <p class="muted" style="margin-bottom:14px;font-size:.88rem">اختر صفك ليُعرض محتواه افتراضيًا في كل الأقسام. يمكنك دائمًا تصفّح «كل المراحل» من الرئيسية.</p>
+    <form id="gradeForm">
+      <div class="field">
+        <label for="gradeSelect">الصف الدراسي</label>
+        <select id="gradeSelect">
+          <option value="">— بدون صف (عرض كل الصفوف) —</option>
+          ${stages.map((s) => `<option value="${esc(s.name)}" ${me.grade === s.name ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+        </select>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">حفظ</button>
+    </form>`;
+  $('#modalBack').classList.remove('hidden');
+  setTimeout(() => $('#gradeSelect')?.focus(), 60);
+
+  $('#gradeForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      const r = await api('/api/users/me/grade', { method: 'PATCH', body: { grade: $('#gradeSelect').value } });
+      me = { ...me, ...r.user };
+      // مزامنة فلتر العرض مع الصف الجديد
+      stageFilter = me.grade || '';
+      localStorage.setItem(LS_STAGE, stageFilter);
+      closeModal();
+      toast(me.grade ? `تم تحديد صفك: ${me.grade} ✓` : 'تم إلغاء تحديد الصف — ستشاهد كل الصفوف.');
+      route();
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+}
+
+/* ---------- حسابي: تغيير كلمة المرور من إعدادات الطالب ---------- */
+
+function openAccountModal() {
+  $('#modalTitle').textContent = 'حسابي';
+  $('#modalBody').innerHTML = `
+    <div style="margin-bottom:14px">
+      <p style="margin:0 0 4px"><b>${esc(me.name)}</b></p>
+      <p class="muted" style="margin:0;font-size:.88rem" dir="ltr">${esc(me.email)}</p>
+      <p class="muted" style="margin:6px 0 0;font-size:.85rem">الصف: ${esc(me.grade || 'غير محدد')} · الخطة: ${me.plan === 'pro' ? 'مميّزة' : 'مجانية'}</p>
+    </div>
+    <form id="pwForm">
+      <div class="field">
+        <label for="pwCurrent">كلمة المرور الحالية</label>
+        <input id="pwCurrent" type="password" autocomplete="current-password" required />
+      </div>
+      <div class="field">
+        <label for="pwNew">كلمة المرور الجديدة (8 أحرف على الأقل مع أرقام)</label>
+        <input id="pwNew" type="password" autocomplete="new-password" required minlength="8" />
+      </div>
+      <div class="field">
+        <label for="pwConfirm">تأكيد كلمة المرور الجديدة</label>
+        <input id="pwConfirm" type="password" autocomplete="new-password" required minlength="8" />
+      </div>
+      <div class="alert error hidden" id="pwMsg"></div>
+      <button class="btn btn-primary btn-block" type="submit">تغيير كلمة المرور</button>
+    </form>`;
+  $('#modalBack').classList.remove('hidden');
+  setTimeout(() => $('#pwCurrent')?.focus(), 60);
+
+  $('#pwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('#pwMsg');
+    msg.classList.add('hidden');
+    const cur = $('#pwCurrent').value;
+    const nw = $('#pwNew').value;
+    if (nw !== $('#pwConfirm').value) {
+      msg.textContent = 'كلمتا المرور الجديدتان غير متطابقتين.';
+      msg.classList.remove('hidden');
+      return;
+    }
+    const btn = e.submitter || e.target.querySelector('button[type=submit]');
+    if (btn) btn.disabled = true;
+    try {
+      await api('/api/auth/password', { method: 'POST', body: { currentPassword: cur, newPassword: nw } });
+      closeModal();
+      toast('تم تغيير كلمة المرور ✓ استخدمها في دخولك القادم.');
+    } catch (err) {
+      msg.textContent = err.message;
+      msg.classList.remove('hidden');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+}
+
 let toastTimer = null;
 function toast(text) {
   let t = document.getElementById('toast');
@@ -272,6 +367,18 @@ function toast(text) {
 function bannerHtml(st) {
   if (!st) return '';
   if (st.access === 'expired') {
+    // رسالة مغايرة لمن انتهى اشتراكه المدفوع (لا يصح قول له «فترتك المجانية» — تقرير التدقيق 011)
+    if (st.subscriptionExpired) {
+      return `
+        <div class="banner warn">
+          <div>
+            <strong>${icon('clock')}انتهى اشتراكك المميّز</strong>
+            <span>انتهت صلاحية اشتراكك المدفوع. جدّده برمز تفعيل جديد لمتابعة كل المحتوى.</span>
+          </div>
+          <button class="btn btn-primary btn-sm" data-action="redeem">تجديد برمز</button>
+          <a class="btn btn-ghost btn-sm" href="/pricing">كيف أحصل على رمز؟</a>
+        </div>`;
+    }
     return `
       <div class="banner warn">
         <div>
@@ -279,6 +386,7 @@ function bannerHtml(st) {
           <span>يمكنك قراءة الدروس المجانية فقط. فعّل رمز الاشتراك لمتابعة كل المحتوى.</span>
         </div>
         <button class="btn btn-primary btn-sm" data-action="redeem">تفعيل رمز</button>
+        <a class="btn btn-ghost btn-sm" href="/pricing">كيف أحصل على رمز؟</a>
       </div>`;
   }
   if (st.access === 'trial') {
@@ -304,15 +412,28 @@ function bannerHtml(st) {
     </div>`;
 }
 
-let stageFilter = '';
+// فلتر الصف/المرحلة: يُهيأ من localStorage (أو صف الحساب) و يُحفظ عند التغيير — تقريرا التدقيق 002 و001
+const LS_STAGE = 'muthakir.stageFilter';
+const LS_QUIZ_SUBJECT = 'muthakir.quizSubject';
+const LS_MAT_SUBJECT = 'muthakir.matSubject';
+let stageFilter = ''; // '' = «الكل»، أو اسم صف من الكتالوج
+
+// باراميترات الفلتر للطلبات: صف صريح، أو ?all=1 لعرض كل الصفوف
+function filterQs(extra = '') {
+  const parts = [];
+  if (stageFilter) parts.push(`stage=${encodeURIComponent(stageFilter)}`);
+  else parts.push('all=1');
+  if (extra) parts.push(extra);
+  return parts.length ? `?${parts.join('&')}` : '';
+}
 
 async function viewHome() {
   const app = $('#app');
-  const qs = stageFilter ? `?stage=${encodeURIComponent(stageFilter)}` : '';
+  const qs = filterQs();
   const [overview, subj, insights] = await Promise.all([
-    api('/api/overview'),
+    api('/api/overview' + qs),
     api('/api/subjects' + qs),
-    api('/api/me/insights').catch(() => null),
+    api('/api/me/insights' + qs).catch(() => null),
   ]);
   me.status = overview.status;
   renderChrome();
@@ -338,9 +459,11 @@ async function viewHome() {
         ${
           started
             ? `<a class="btn btn-primary" href="#/subject/${started.id}">${icon('arrow')}أكمل ${esc(started.name)}</a>`
-            : `<a class="btn btn-primary" href="#subjects">${icon('book')}اختر مادة</a>`
+            : // زر تمرير حقيقي لقسم المواد بدل الهاش غير المعروف في التوجيه (تقرير التدقيق — المشكلة 1 بواجهة المستخدم)
+              `<button class="btn btn-primary" type="button" data-scroll="subjects">${icon('book')}اختر مادة</button>`
         }
         <a class="btn btn-ghost" href="#/progress">${icon('trend')}تقدّمي</a>
+        <button class="btn btn-ghost" type="button" data-action="grade" title="تغيير صفّي الدراسي">${icon('settings')}الصف: ${esc(me.grade || 'غير محدد')}</button>
       </div>
     </section>
 
@@ -505,8 +628,11 @@ async function viewLesson(id) {
         <div class="card paywall">
           <div class="big-ic">${icon('lock')}</div>
           <h2>هذا الدرس للمشتركين</h2>
-          <p>انتهت فترتك المجانية. فعّل رمز الاشتراك لمتابعة الدراسة.</p>
+          <p>${err.data.status?.subscriptionExpired
+            ? 'انتهى اشتراكك المميّز. جدّده برمز الاشتراك لمتابعة الدراسة.'
+            : 'انتهت فترتك المجانية. فعّل رمز الاشتراك لمتابعة الدراسة.'}</p>
           <button class="btn btn-primary" data-action="redeem">تفعيل رمز الاشتراك</button>
+          <p class="muted" style="margin-top:10px;font-size:.88rem">لا تملك رمزًا؟ <a href="/pricing">صفحة الخطط والأسعار (واتساب)</a></p>
         </div>`;
       return;
     }
@@ -594,9 +720,30 @@ const MAT_FILTERS = [
   { k: 'link', label: 'روابط' },
 ];
 
+// فلتر المادة المختار في صفحتَي الاختبارات وأوراق العمل (يُحفظ في localStorage)
+let quizSubjectFilter = localStorage.getItem(LS_QUIZ_SUBJECT) || '';
+let matSubjectFilter = localStorage.getItem(LS_MAT_SUBJECT) || '';
+
+function subjectSelectHtml(subjects, selected, id) {
+  if (!subjects || subjects.length < 2) return '';
+  return `
+    <select id="${id}" class="chip" aria-label="فلتر المادة" style="cursor:pointer">
+      <option value="">كل المواد</option>
+      ${subjects
+        .map((s) => `<option value="${s.id}" ${String(selected) === String(s.id) ? 'selected' : ''}>${esc(s.stage ? `${s.stage} · ` : '')}${esc(s.name)}</option>`)
+        .join('')}
+    </select>`;
+}
+
 async function viewMaterials(kind) {
   const app = $('#app');
-  const data = await api('/api/materials' + (kind ? `?kind=${encodeURIComponent(kind)}` : ''));
+  const params = new URLSearchParams();
+  if (kind) params.set('kind', kind);
+  if (matSubjectFilter) params.set('subject_id', matSubjectFilter);
+  const [data, subjData] = await Promise.all([
+    api('/api/materials' + (params.toString() ? `?${params}` : '')),
+    api('/api/subjects?all=1').catch(() => ({ subjects: [] })),
+  ]);
   me.status = data.status;
   renderChrome();
 
@@ -611,6 +758,7 @@ async function viewMaterials(kind) {
     ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
     <div class="chips">
       ${MAT_FILTERS.map((f) => `<a class="chip ${f.k === kind ? 'active' : ''}" href="#/materials${f.k ? '/' + f.k : ''}">${f.label}</a>`).join('')}
+      ${subjectSelectHtml(subjData.subjects, matSubjectFilter, 'matSubjectFilter')}
     </div>
     ${
       data.materials.length
@@ -618,6 +766,15 @@ async function viewMaterials(kind) {
         : `<div class="card empty"><div class="empty-ic">${icon('inbox')}</div><strong>لا توجد عناصر في هذا التصنيف</strong><p>جرّب تصنيفًا آخر من الأعلى.</p></div>`
     }
   `;
+
+  const sel = document.getElementById('matSubjectFilter');
+  if (sel)
+    sel.addEventListener('change', () => {
+      matSubjectFilter = sel.value;
+      if (matSubjectFilter) localStorage.setItem(LS_MAT_SUBJECT, matSubjectFilter);
+      else localStorage.removeItem(LS_MAT_SUBJECT);
+      viewMaterials(kind).then(() => { if (window.Motion) window.Motion.afterRender($('#app')); });
+    });
 }
 
 /* ---------- الاختبارات التدريبية ---------- */
@@ -656,7 +813,13 @@ function quizCard(q) {
 async function viewQuizzes(cat) {
   const app = $('#app');
   const active = cat || '';
-  const data = await api('/api/quizzes' + (active ? `?category=${encodeURIComponent(active)}` : ''));
+  const params = new URLSearchParams();
+  if (active) params.set('category', active);
+  if (quizSubjectFilter) params.set('subject_id', quizSubjectFilter);
+  const [data, subjData] = await Promise.all([
+    api('/api/quizzes' + (params.toString() ? `?${params}` : '')),
+    api('/api/subjects?all=1').catch(() => ({ subjects: [] })),
+  ]);
   me.status = data.status;
   renderChrome();
   app.innerHTML = `
@@ -673,12 +836,22 @@ async function viewQuizzes(cat) {
     ${data.status.access === 'expired' ? bannerHtml(data.status) : ''}
     <div class="chips">
       ${QUIZ_CATS.map((c) => `<a class="chip ${c.k === active ? 'active' : ''}" href="#/quizzes${c.k ? '/' + c.k : ''}">${c.label}</a>`).join('')}
+      ${subjectSelectHtml(subjData.subjects, quizSubjectFilter, 'quizSubjectFilter')}
     </div>
     ${
       data.quizzes.length
         ? `<div class="quiz-grid" data-stagger>${data.quizzes.map(quizCard).join('')}</div>`
         : `<div class="card empty"><div class="empty-ic">${icon('quiz')}</div><strong>لا توجد اختبارات في هذا التصنيف</strong><p>اختر تصنيفًا آخر من الأعلى.</p></div>`
     }`;
+
+  const sel = document.getElementById('quizSubjectFilter');
+  if (sel)
+    sel.addEventListener('change', () => {
+      quizSubjectFilter = sel.value;
+      if (quizSubjectFilter) localStorage.setItem(LS_QUIZ_SUBJECT, quizSubjectFilter);
+      else localStorage.removeItem(LS_QUIZ_SUBJECT);
+      viewQuizzes(active).then(() => { if (window.Motion) window.Motion.afterRender($('#app')); });
+    });
   window.scrollTo({ top: 0 });
 }
 
@@ -689,6 +862,7 @@ function paywallPage(msg) {
       <h2>${esc(msg)}</h2>
       <p>هذا المحتوى متاح للمشتركين المميزين. فعّل رمز الاشتراك للمتابعة.</p>
       <button class="btn btn-primary" data-action="redeem">تفعيل رمز الاشتراك</button>
+      <p class="muted" style="margin-top:10px;font-size:.88rem">لا تملك رمزًا؟ <a href="/pricing">الخطط والأسعار — تواصل واتساب للحصول على رمز</a></p>
     </div>`;
 }
 
@@ -723,7 +897,8 @@ async function viewQuiz(id) {
   me.status = data.status;
   renderChrome();
   const { quiz: q, questions, attempts } = data;
-  quizState = { quiz: q, questions, answers: {} };
+  // بداية المحاولة الفعلية: تُسجَّل عند فتح الاختبار وتُرسل مع التسليم (started_at في quiz_attempts)
+  quizState = { quiz: q, questions, answers: {}, startedAt: new Date().toISOString() };
   const cat = q.category || 'practice';
   window.__quizDeadline = null;
 
@@ -792,7 +967,7 @@ async function viewQuiz(id) {
   box.addEventListener('change', onChange);
   box.addEventListener('input', onChange);
   const submitBtn = app.querySelector('#quizSubmit');
-  if (submitBtn) submitBtn.addEventListener('click', () => submitQuiz(id));
+  if (submitBtn) submitBtn.addEventListener('click', () => submitQuiz(id, { confirm: true }));
 
   clearInterval(quizTimer);
   if (q.timeLimitMin > 0) {
@@ -820,7 +995,22 @@ async function viewQuiz(id) {
   window.scrollTo({ top: 0 });
 }
 
-async function submitQuiz(id) {
+async function submitQuiz(id, opts = {}) {
+  // تأكيد قبل التسليم إن بقي أسئلة بلا إجابة (التسليم التلقائي عند انتهاء الوقت لا يسأل — تقرير التدقيق، المشكلة 5)
+  if (opts.confirm && quizState) {
+    const total = quizState.questions.length;
+    const answered = quizState.questions.filter((qq) => {
+      const v = quizState.answers[qq.id];
+      return v !== undefined && String(v).trim() !== '';
+    }).length;
+    const unanswered = total - answered;
+    if (unanswered > 0) {
+      const msg = unanswered === 1
+        ? 'لديك سؤال واحد بلا إجابة — هل تريد تسليم الاختبار الآن؟'
+        : `لديك ${unanswered} أسئلة بلا إجابة — هل تريد تسليم الاختبار الآن؟`;
+      if (!window.confirm(msg)) return;
+    }
+  }
   clearInterval(quizTimer);
   const btn = document.getElementById('quizSubmit');
   if (btn) {
@@ -828,7 +1018,10 @@ async function submitQuiz(id) {
     btn.innerHTML = '<span class="spinner"></span> جارٍ التصحيح…';
   }
   try {
-    const r = await api(`/api/quizzes/${id}/submit`, { method: 'POST', body: { answers: quizState.answers } });
+    const r = await api(`/api/quizzes/${id}/submit`, {
+      method: 'POST',
+      body: { answers: quizState.answers, startedAt: quizState.startedAt || new Date().toISOString() },
+    });
     renderQuizResult(id, r);
   } catch (err) {
     toast(err.message);
@@ -1164,7 +1357,9 @@ async function viewProgress() {
 async function viewSearch(q) {
   const app = $('#app');
   const query = String(q || '').trim();
-  const d = query.length >= 2 ? await api('/api/search?q=' + encodeURIComponent(query)) : { lessons: [], quizzes: [], subjects: [], q: query };
+  // البحث يتبع فلتر الصف الحالي (صف الطالب أو «الكل») — نفس منطق بقية الأقسام
+  const fqs = query.length >= 2 ? filterQs() : '';
+  const d = query.length >= 2 ? await api('/api/search?q=' + encodeURIComponent(query) + (fqs ? '&' + fqs.slice(1) : '')) : { lessons: [], quizzes: [], subjects: [], q: query };
   me.status = d.status || me.status;
   renderChrome();
 
@@ -1288,10 +1483,19 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  const scrollBtn = t.closest('[data-scroll]');
+  if (scrollBtn) {
+    e.preventDefault();
+    // تمرير سلس لقسم المواد دون تغيير الهاش (إصلاح زر «اختر مادة» المكسور)
+    document.getElementById(scrollBtn.dataset.scroll)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+
   const stageChip = t.closest('.chip[data-stage]');
   if (stageChip) {
     e.preventDefault();
     stageFilter = stageChip.dataset.stage || '';
+    localStorage.setItem(LS_STAGE, stageFilter); // حفظ الفلتر ينجو من إعادة التحميل (تقرير التدقيق 002)
     viewHome().then(() => { if (window.Motion) window.Motion.afterRender($('#app')); });
     return;
   }
@@ -1303,11 +1507,20 @@ document.addEventListener('click', async (e) => {
     return;
   }
 
+  const chip = t.closest('.user-chip');
+  if (chip) {
+    e.preventDefault();
+    openAccountModal(); // «حسابي»: بيانات الحساب + تغيير كلمة المرور
+    return;
+  }
+
   const act = t.closest('[data-action]');
   if (act) {
     e.preventDefault();
     const action = act.dataset.action;
     if (action === 'redeem') return openRedeem();
+    if (action === 'grade') return openGradeModal();
+    if (action === 'account') return openAccountModal();
     if (action === 'complete') {
       const id = act.dataset.id;
       const done = act.dataset.done === '1';
@@ -1343,6 +1556,9 @@ window.addEventListener('hashchange', route);
     const r = await api('/api/auth/me');
     if (!r.user) { location.href = '/'; return; }
     me = r.user;
+    // تهيئة فلتر الصف: المحفوظ في localStorage أولًا، وإلا صف الحساب، وإلا «الكل»
+    const saved = localStorage.getItem(LS_STAGE);
+    stageFilter = saved !== null && saved !== undefined ? saved : (me.grade || '');
     renderChrome();
     await route();
   } catch (err) {

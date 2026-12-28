@@ -114,13 +114,15 @@ router.post('/assistant/chat', needAuth, async (req, res) => {
   }
 
   // سياق الدرس (اختياري): محتوى الدرس ليجيب المساعد عنه
+  // لا تُمرَّر الدروس غير المنشورة (أو ضمن وحدة/مادة غير منشورة) للمساعد أصلًا
+  // حتى للمشترك — تقرير التدقيق الأمني P2-3 (تسريب محتوى عبر lessonId)
   let lessonContext = '';
   const lessonId = req.body?.lessonId ? Number(req.body.lessonId) : null;
   if (lessonId) {
     const lesson = await db.get(
       `SELECT l.title, l.content, u.title AS unit_title, s.name AS subject_name
          FROM lessons l JOIN units u ON u.id = l.unit_id JOIN subjects s ON s.id = u.subject_id
-        WHERE l.id = ?`,
+        WHERE l.id = ? AND l.is_published = TRUE AND u.is_published = TRUE AND s.is_published = TRUE`,
       [lessonId]
     );
     if (lesson) {

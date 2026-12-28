@@ -26,12 +26,21 @@ function row(u) {
     ? '<span class="badge pro">مميّزة</span>'
     : '<span class="badge free">مجانية</span>';
   const stopped = u.isActive === false ? ' <span class="badge soon">موقوف</span>' : '';
-  const acts = u.role === 'admin'
+  // الصف الدراسي قابل للتعديل مباشرة من الجدول (لغير المديرين)
+  const gradeSel = u.role === 'admin'
     ? '—'
+    : `<select class="grade-select" data-grade-id="${u.id}" aria-label="الصف الدراسي" style="padding:4px 6px;border-radius:8px;border:1px solid var(--line, #ddd);background:transparent;color:inherit;max-width:140px">
+         <option value="">— بدون صف —</option>
+         ${GRADES.map((g) => `<option value="${esc(g)}" ${u.grade === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+       </select>`;
+  const pwBtn = `<button class="btn btn-ghost btn-sm" data-user-act="password" data-id="${u.id}" data-name="${esc(u.name)}">كلمة المرور</button>`;
+  const acts = u.role === 'admin'
+    ? pwBtn // للمدير: إعادة تعيين كلمة المرور فقط (الإيقاف والخطة غير متاحين للمديرين)
     : `<button class="btn btn-ghost btn-sm" data-user-act="status" data-id="${u.id}" data-active="${u.isActive === false ? '1' : '0'}">${u.isActive === false ? 'تفعيل' : 'إيقاف'}</button>
        ${u.plan === 'pro'
          ? `<button class="btn btn-ghost btn-sm" data-user-act="free" data-id="${u.id}">إلغاء المميز</button>`
-         : `<button class="btn btn-ghost btn-sm" data-user-act="pro" data-id="${u.id}" data-days="30">مميز 30 يوم</button>`}`;
+         : `<button class="btn btn-ghost btn-sm" data-user-act="pro" data-id="${u.id}" data-name="${esc(u.name)}">مميز…</button>`}
+       ${pwBtn}`;
   return `
     <tr>
       <td>${u.id}</td>
@@ -39,6 +48,7 @@ function row(u) {
       <td class="email">${esc(u.email)}</td>
       <td>${roleBadge}</td>
       <td>${planBadge}</td>
+      <td>${gradeSel}</td>
       <td>${fmt(u.createdAt)}</td>
       <td>${u.lastLoginAt ? fmt(u.lastLoginAt) : '—'}</td>
       <td style="white-space:nowrap">${acts}</td>
@@ -55,11 +65,16 @@ async function api(url) {
   return res.json();
 }
 
+/* أسماء الصفوف من الكتالوج (تُحمَّل قبل بناء جدول المستخدمين) */
+let GRADES = [];
+
 async function loadStats() {
   const s = await api('/api/admin/stats');
   $('#stUsers').textContent = s.users;
   $('#stStudents').textContent = s.students;
   $('#stPro').textContent = s.pro;
+  const stProExpired = $('#stProExpired');
+  if (stProExpired) stProExpired.textContent = s.proExpired ?? '—';
   $('#stWeek').textContent = s.newThisWeek;
   if ($('#stSubjects')) {
     $('#stSubjects').textContent = s.subjects ?? '—';
@@ -72,24 +87,70 @@ async function loadStats() {
   $('#refreshedAt').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA-u-nu-latn');
 }
 
+/* ترقيم صفحات المستخدمين: الحد 200 لكل صفحة (نفس سلوك القائمة السابق) مع تنقّل وبحث */
+let usersPage = 1;
+
 async function loadUsers() {
   const q = $('#searchInput').value.trim();
   const body = $('#usersBody');
   try {
-    const { users } = await api('/api/admin/users' + (q ? '?q=' + encodeURIComponent(q) : ''));
-    $('#usersCount').textContent = `${users.length} مستخدم`;
+    const qs = [];
+    if (q) qs.push('q=' + encodeURIComponent(q));
+    if (usersPage > 1) qs.push('page=' + usersPage);
+    const data = await api('/api/admin/users' + (qs.length ? '?' + qs.join('&') : ''));
+    const users = data.users || [];
+    const total = typeof data.total === 'number' ? data.total : users.length;
+    $('#usersCount').textContent =
+      total > users.length
+        ? `${total} مستخدم — تُعرض ${users.length} (صفحة ${data.page} من ${data.totalPages})`
+        : `${total} مستخدم`;
     body.innerHTML = users.length
       ? users.map(row).join('')
-      : '<tr><td colspan="8"><div class="empty">لا توجد نتائج مطابقة.</div></td></tr>';
+      : '<tr><td colspan="9"><div class="empty">لا توجد نتائج مطابقة.</div></td></tr>';
+    renderUsersPager(data);
   } catch (e) {
-    body.innerHTML = '<tr><td colspan="8"><div class="empty">تعذّر تحميل المستخدمين.</div></td></tr>';
+    body.innerHTML = '<tr><td colspan="9"><div class="empty">تعذّر تحميل المستخدمين.</div></td></tr>';
   }
 }
+
+function renderUsersPager(data) {
+  const pager = document.getElementById('usersPager');
+  if (!pager) return;
+  const totalPages = data.totalPages || 1;
+  if (totalPages <= 1) {
+    pager.innerHTML = '';
+    return;
+  }
+  pager.innerHTML = `
+    <button class="btn btn-ghost btn-sm" data-users-page="${data.page - 1}" ${data.page <= 1 ? 'disabled' : ''}>→ السابق</button>
+    <span class="muted">صفحة ${data.page} من ${totalPages} — ${data.total} مستخدم</span>
+    <button class="btn btn-ghost btn-sm" data-users-page="${data.page + 1}" ${data.hasMore ? '' : 'disabled'}>التالي ←</button>`;
+}
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-users-page]');
+  if (!b || b.disabled) return;
+  usersPage = Math.max(1, Number(b.dataset.usersPage) || 1);
+  loadUsers();
+});
+
+// تغيير صف طالب من القائمة المنسدلة في الجدول
+document.addEventListener('change', async (e) => {
+  const sel = e.target.closest('select[data-grade-id]');
+  if (!sel) return;
+  const id = sel.dataset.gradeId;
+  try {
+    await req('POST', `/api/admin/users/${id}/grade`, { grade: sel.value });
+  } catch (err) {
+    alert(err.message || 'تعذّر حفظ الصف.');
+  }
+  loadUsers();
+});
 
 let t = null;
 $('#searchInput').addEventListener('input', () => {
   clearTimeout(t);
-  t = setTimeout(loadUsers, 250);
+  t = setTimeout(() => { usersPage = 1; loadUsers(); }, 250); // بحث جديد يعود للصفحة الأولى
 });
 
 $('#refreshBtn').addEventListener('click', () => { loadStats(); loadUsers(); });
@@ -187,7 +248,17 @@ document.addEventListener('submit', async (e) => {
     if (!res.ok) throw new Error(data.error || 'تعذّر الحفظ.');
     msg.textContent = data.provider?.enabled ? 'تم الحفظ ✓ والمزوّد مفعّل الآن' : 'تم الحفظ ✓';
     btn.disabled = false;
-    setTimeout(loadOauth, 1200);
+    // تحديث البطاقة المتأثرة فقط (بدون إعادة رسم القائمة التي تمسح ما يكتبه المدير في بطاقات المزوّدين الأخرى)
+    if (data.provider && data.provider.id) {
+      setTimeout(() => {
+        const box = document.getElementById('oauthAdminList');
+        const card = box?.querySelector(`[data-provider="${data.provider.id}"]`);
+        if (card) card.outerHTML = provCard(data.provider);
+        else loadOauth();
+      }, 1200); // مهلة قصيرة تُبقي رسالة «تم الحفظ» مرئية قبل استبدال البطاقة
+    } else {
+      setTimeout(loadOauth, 1200);
+    }
   } catch (err) {
     msg.className = 'prov-msg err';
     msg.textContent = err.message || 'تعذّر الحفظ.';
@@ -322,6 +393,8 @@ async function waitForServer(maxMs = 40000) {
 }
 
 $('#updApplyBtn').addEventListener('click', async () => {
+  // تحذير صريح قبل نشر التحديث: يسحب من GitHub ويوقف الخادم لحظات لكل الطلاب (تقرير التدقيق — المشكلة 2)
+  if (!window.confirm('تحذير: التحديث يسحب أحدث نسخة من GitHub ويعيد تشغيل الخادم — سيتوقف الموقع لحظات لكل الطلاب. هل تريد المتابعة؟')) return;
   const btn = $('#updApplyBtn');
   btn.disabled = true;
   updMsg('جارٍ سحب التحديث…');
@@ -344,6 +417,11 @@ $('#updApplyBtn').addEventListener('click', async () => {
 });
 
 (async () => {
+  // قائمة الصفوف أولًا (تحتاجها خلايا الجدول) ثم بقية البيانات
+  try {
+    const c = await (await fetch('/api/catalog')).json();
+    GRADES = (c.stages || []).map((s) => s.name);
+  } catch { /* يبقى الجدول بخيار «بدون صف» */ }
   await Promise.all([loadStats().catch(() => {}), loadUsers(), loadOauth(), loadUpdate()]);
 })();
 
@@ -1318,20 +1396,89 @@ document.addEventListener('click', (e) => {
 });
 
 
-/* ---------- إجراءات المستخدمين (إيقاف/تفعيل · مميز/مجاني) ---------- */
+/* ---------- إجراءات المستخدمين (إيقاف/تفعيل · مميز/مجاني · كلمة المرور) ---------- */
+
+// نافذة اختيار مدة «مميز»: 7/14/30/90 يومًا أو حقل مخصص (تقرير التدقيق 013)
+function openProDaysModal(id, name) {
+  openModal('ترقية إلى مميّز', `
+    <p class="muted" style="margin:0 0 12px;font-size:.88rem">اختيار مدة الاشتراك المميّز لـ «${esc(name)}»:</p>
+    <form id="proDaysForm">
+      <div class="chips" style="gap:8px;margin-bottom:12px">
+        ${[7, 14, 30, 90].map((d, i) => `
+          <label class="switch" style="display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid #ddd;border-radius:10px;cursor:pointer">
+            <input type="radio" name="proDays" value="${d}" ${i === 2 ? 'checked' : ''} /> <span>${d} يومًا</span>
+          </label>`).join('')}
+      </div>
+      <div class="field">
+        <label for="proCustomDays">مدة مخصصة (أيام — تتجاوز الاختيار أعلاه)</label>
+        <input id="proCustomDays" type="number" min="1" max="3650" placeholder="مثال: 120" />
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">ترقية الآن</button>
+    </form>`);
+  $('#proDaysForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const custom = Number($('#proCustomDays').value);
+    const picked = Number(document.querySelector('input[name="proDays"]:checked')?.value || 30);
+    const days = Number.isFinite(custom) && custom > 0 ? custom : picked;
+    try {
+      await req('POST', `/api/admin/users/${id}/plan`, { plan: 'pro', days });
+      closeModal();
+      loadStats().catch(() => {});
+      loadUsers();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+// نافذة إعادة تعيين كلمة المرور: كلمة يحددها المدير أو مؤقتة مولّدة — تُعرض مرة واحدة
+function openResetPwModal(id, name) {
+  openModal('إعادة تعيين كلمة المرور', `
+    <p class="muted" style="margin:0 0 12px;font-size:.88rem">لكلمة المرور الجديدة لـ «${esc(name)}». اترك الحقل فارغًا لتوليد كلمة مؤقتة تلقائيًا.</p>
+    <form id="resetPwForm">
+      <div class="field">
+        <label for="resetPwInput">كلمة مرور جديدة (8 أحرف على الأقل مع أرقام) — اختياري</label>
+        <input id="resetPwInput" type="text" autocomplete="off" placeholder="اتركه فارغًا للتوليد التلقائي" />
+      </div>
+      <div class="alert error hidden" id="resetPwMsg"></div>
+      <button class="btn btn-primary btn-block" type="submit">إعادة التعيين</button>
+    </form>`);
+  $('#resetPwForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = $('#resetPwMsg');
+    msg.classList.add('hidden');
+    try {
+      const r = await req('POST', `/api/admin/users/${id}/password`, { password: $('#resetPwInput').value });
+      const pw = r.temporaryPassword || $('#resetPwInput').value;
+      openModal('كلمة المرور الجديدة — تُعرض الآن فقط', `
+        <p class="muted" style="margin:0 0 10px;font-size:.88rem">احفظها وأبلغ المستخدم بها عبر وسيلتك المعتادة (واتساب مثلًا). لن تُعرض مرة أخرى.</p>
+        <div class="cb">
+          <code id="oneTimePw" dir="ltr" style="font-size:1.05rem;font-weight:700">${esc(pw)}</code>
+          <button type="button" class="btn btn-ghost btn-sm" id="copyPwBtn">نسخ</button>
+        </div>
+        ${r.generated ? '' : '<p class="muted" style="margin-top:10px;font-size:.82rem">كلمة محددة يدويًا من المدير.</p>'}`);
+      $('#copyPwBtn').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(pw); $('#copyPwBtn').textContent = 'تم النسخ ✓'; } catch {}
+      });
+    } catch (err) {
+      msg.textContent = err.message;
+      msg.classList.remove('hidden');
+    }
+  });
+}
 
 document.addEventListener('click', async (e) => {
   const btn = e.target.closest('[data-user-act]');
   if (!btn) return;
   const id = btn.dataset.id;
   const act = btn.dataset.userAct;
+  if (act === 'password') return openResetPwModal(id, btn.dataset.name || `#${id}`);
+  if (act === 'pro') return openProDaysModal(id, btn.dataset.name || `#${id}`);
   btn.disabled = true;
   try {
     if (act === 'status') {
       const makeActive = btn.dataset.active === '1';
       await req('POST', `/api/admin/users/${id}/status`, { isActive: makeActive });
-    } else if (act === 'pro') {
-      await req('POST', `/api/admin/users/${id}/plan`, { plan: 'pro', days: Number(btn.dataset.days) || 30 });
     } else if (act === 'free') {
       await req('POST', `/api/admin/users/${id}/plan`, { plan: 'free' });
     }
@@ -1363,6 +1510,17 @@ document.addEventListener('click', async (e) => {
       const parsed = JSON.parse(text);
       const content = parsed.content || parsed;
       const keep = !!document.getElementById('importKeep').checked;
+      // تأكيد صريح قبل الاستيراد الاستبدادي: المادة الموجودة ستُعاد بناها ويُمحى تقدم الطلاب فيها (تقرير التدقيق — المشكلة 3)
+      if (!keep) {
+        const subjName = content?.subject?.name || content?.subject?.title || 'غير معروفة';
+        const unitsCount = Array.isArray(content?.units) ? content.units.length : 0;
+        const lessonsCount = Array.isArray(content?.units) ? content.units.reduce((n, u) => n + (Array.isArray(u?.lessons) ? u.lessons.length : 0), 0) : 0;
+        if (!window.confirm(`تنبيه: الاستيراد بدون «إضافة دون حذف الموجود» سيستبدل مادة «${subjName}» الموجودة (${unitsCount} وحدة، ${lessonsCount} درس في الملف) مع كل وحداتها ودروسها واختباراتها — وسيُمحى تقدم الطلاب المسجّل عليها. هل تريد المتابعة؟`)) {
+          btn.disabled = false;
+          msg.textContent = 'أُلغي الاستيراد.';
+          return;
+        }
+      }
       const r = await req('POST', '/api/admin/content/import', { content, keep });
       msg.textContent = `تم ✓ ${r.subject}: ${r.units} وحدة · ${r.lessons} درس · ${r.quizzes} اختبار · ${r.questions} سؤال` + ((r.errors || []).length ? ` — تحذيرات: ${r.errors.length}` : '');
       fileInput.value = '';

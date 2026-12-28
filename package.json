@@ -14,6 +14,7 @@
     "test:quiz": "node scripts/test-quiz.js",
     "test:users": "node scripts/test-users.js",
     "test:insights": "node scripts/test-insights.js",
+    "test:batch2": "node scripts/test-batch2.js",
     "audit:content": "node scripts/audit-content.js",
     "audit:deep": "node scripts/audit-deep.js",
     "cleanup:content": "node scripts/cleanup-content.js",

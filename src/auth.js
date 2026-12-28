@@ -50,7 +50,7 @@ async function userFromToken(token) {
   if (!token) return null;
   const row = await db.get(
     `SELECT u.id, u.name, u.email, u.role, u.plan, u.plan_expires_at, u.trial_ends_at, u.is_active, u.created_at,
-            u.last_login_at, s.expires_at AS session_expires
+            u.last_login_at, u.grade, s.expires_at AS session_expires
        FROM sessions s JOIN users u ON u.id = s.user_id
       WHERE s.token_hash = ?`,
     [sha256(token)]
@@ -89,6 +89,16 @@ function clearSessionCookie(res, secure = false) {
   res.setHeader('Set-Cookie', `${COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? '; Secure' : ''}`);
 }
 
+/**
+ * حذف الجلسات المنتهية من جدول sessions (تعمل بنفس الطريقة على PostgreSQL و SQLite
+ * لأن expires_at نص ISO-8601 وقارنه النصي متطابق على المحركين).
+ * تُستدعى عند إقلاع الخادم ودوريًا كل ساعة — تقرير التدقيق: «الجلسات المنتهية لا تُحذف».
+ */
+async function cleanupExpiredSessions() {
+  const r = await db.run('DELETE FROM sessions WHERE expires_at < ?', [new Date().toISOString()]);
+  return r?.changes ?? 0;
+}
+
 function publicUser(u) {
   return {
     id: u.id,
@@ -97,6 +107,7 @@ function publicUser(u) {
     role: u.role,
     plan: u.plan,
     planExpiresAt: u.plan_expires_at || null,
+    grade: u.grade || null, // الصف الدراسي (اسم المرحلة من الكتالوج) — null للمسجلين قديمًا
     createdAt: u.created_at,
   };
 }
@@ -111,5 +122,6 @@ module.exports = {
   parseCookies,
   setSessionCookie,
   clearSessionCookie,
+  cleanupExpiredSessions,
   publicUser,
 };

@@ -62,9 +62,11 @@ function computeStatus(user, trialDays) {
     };
   }
 
-  // منتهي — يحتاج تفعيل
+  // منتهي — يحتاج تفعيل. نفرّق بين انتهاء التجربة المجانية وانتهاء الاشتراك المدفوع
+  // (plan يبقى 'pro' في القاعدة بعد الانتهاء — تقرير التدقيق 011)
   return {
     plan: 'free', access: 'expired', isAdmin: false,
+    subscriptionExpired: user.plan === 'pro',
     trialEndsAt: Number.isFinite(trialMs) ? new Date(trialMs).toISOString() : null,
     expiresAt: null, daysLeft: 0,
   };

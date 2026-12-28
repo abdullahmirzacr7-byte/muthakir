@@ -37,9 +37,11 @@ app.use((req, res, next) => {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   next();
 });
-// الثقة بالبروكسي الأمامي (Render/Railway/Fly/VPS + nginx) حتى يُقرأ البروتوكول الصحيح
+// الثقة بالبروكسي الأمامي (Render وكيل واحد فقط أمام الخادم) حتى يُقرأ البروتوكول الصحيح
 // من X-Forwarded-Proto، فتُبنى روابط إعادة التوجيه https://domain تلقائيًا بدون BASE_URL.
-app.set('trust proxy', true);
+// القيمة 1 (وليس true) مقصودة: نثق بالقفزة الأخيرة فقط (بروكسي Render) — وهكذا لا يستطيع
+// العميل تزوير req.ip بسلسلة X-Forwarded-For مزيفة لتجاوز rate limiting على الدخول/التسجيل.
+app.set('trust proxy', 1);
 
 app.use(express.json({ limit: '1mb' })); // 1MB: يسمح باستيراد محتوى JSON من لوحة المدير
 app.use(express.urlencoded({ extended: false, limit: '20kb' })); // callback آبل (form_post)
@@ -129,6 +131,14 @@ function requireAdminApi(req, res, next) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// سياسة قوة كلمة المرور (نفس سياسة التسجيل): 8 أحرف على الأقل وتحتوي أحرفًا وأرقامًا
+const passwordPolicyError = (password) => {
+  if (password.length < 8) return 'كلمة المرور يجب أن تكون 8 أحرف على الأقل.';
+  if (!/[\p{L}]/u.test(password) || !/\d/.test(password))
+    return 'كلمة المرور يجب أن تحتوي على أحرف وأرقام معًا.';
+  return null;
+};
+
 app.post('/api/auth/signup', rateLimit(10 * 60 * 1000, 20), async (req, res) => {
   const name = String(req.body?.name ?? '').trim().replace(/\s+/g, ' ');
   const email = String(req.body?.email ?? '').trim().toLowerCase();
@@ -143,6 +153,12 @@ app.post('/api/auth/signup', rateLimit(10 * 60 * 1000, 20), async (req, res) => 
   if (!/[\p{L}]/u.test(password) || !/\d/.test(password))
     return res.status(400).json({ error: 'كلمة المرور يجب أن تحتوي على أحرف وأرقام معًا.' });
 
+  // الصف الدراسي: اختياري في الـAPI (تسجيل OAuth ينشئ حسابًا بلا صف)، لكنه إن وُرد فيجب أن يكون
+  // اسم مرحلة كاملًا من الكتالوج. نموذج التسجيل في الواجهة يشترطه (قائمة إجبارية).
+  const grade = String(req.body?.grade ?? '').trim();
+  if (grade && !catalog.getCatalog().stages.some((st) => st.name === grade))
+    return res.status(400).json({ error: 'قيمة الصف الدراسي غير معروفة.' });
+
   const exists = await db.get('SELECT id FROM users WHERE email = ?', [email]);
   if (exists) return res.status(409).json({ error: 'هذا البريد الإلكتروني مسجّل مسبقًا.' });
 
@@ -150,9 +166,9 @@ app.post('/api/auth/signup', rateLimit(10 * 60 * 1000, 20), async (req, res) => 
   const trialEnds = new Date(Date.now() + trialDays * access.DAY_MS).toISOString();
 
   const id = await db.insert(
-    `INSERT INTO users (name, email, password_hash, role, plan, created_at, last_login_at, trial_ends_at)
-     VALUES (?, ?, ?, 'student', 'free', ?, ?, ?)`,
-    [name, email, auth.hashPassword(password), now(), now(), trialEnds]
+    `INSERT INTO users (name, email, password_hash, role, plan, grade, created_at, last_login_at, trial_ends_at)
+     VALUES (?, ?, ?, 'student', 'free', ?, ?, ?, ?)`,
+    [name, email, auth.hashPassword(password), grade || null, now(), now(), trialEnds]
   );
 
   const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
@@ -190,6 +206,37 @@ app.post('/api/auth/logout', async (req, res) => {
 app.get('/api/auth/me', async (req, res) => {
   if (!req.user) return res.json({ user: null });
   res.json({ user: await userPayload(req.user) });
+});
+
+/* ---------- الصف الدراسي للطالب ---------- */
+
+// تغيير صف الطالب من إعداداته داخل /app (قيمة فارغة = «الكل» / بلا صف)
+app.patch('/api/users/me/grade', requireAuthApi, async (req, res) => {
+  const grade = String(req.body?.grade ?? '').trim();
+  if (grade && !catalog.getCatalog().stages.some((st) => st.name === grade))
+    return res.status(400).json({ error: 'قيمة الصف الدراسي غير معروفة.' });
+  await db.run('UPDATE users SET grade = ? WHERE id = ?', [grade || null, req.user.id]);
+  const user = await db.get('SELECT * FROM users WHERE id = ?', [req.user.id]);
+  res.json({ ok: true, grade: user.grade || '', user: await userPayload(user) });
+});
+
+/* ---------- تغيير كلمة المرور (للطالب من إعداداته) ---------- */
+
+// الطالب يغيّر كلمته من داخل /app: يطلب الحالية (تحقق) والجديدة بنفس سياسة القوة
+app.post('/api/auth/password', requireAuthApi, async (req, res) => {
+  const current = String(req.body?.currentPassword ?? '');
+  const next = String(req.body?.newPassword ?? '');
+
+  const full = await db.get('SELECT password_hash FROM users WHERE id = ?', [req.user.id]);
+  if (!full) return res.status(401).json({ error: 'يجب تسجيل الدخول أولًا.' });
+  if (!auth.verifyPassword(current, full.password_hash))
+    return res.status(400).json({ error: 'كلمة المرور الحالية غير صحيحة.' });
+
+  const policyErr = passwordPolicyError(next);
+  if (policyErr) return res.status(400).json({ error: policyErr });
+
+  await db.run('UPDATE users SET password_hash = ? WHERE id = ?', [auth.hashPassword(next), req.user.id]);
+  res.json({ ok: true });
 });
 
 /* ---------- تسجيل الدخول الاجتماعي (Google · Apple · Microsoft · GitHub) ---------- */
@@ -262,7 +309,15 @@ app.get('/api/admin/stats', requireAdminApi, async (req, res) => {
     users: await one('SELECT COUNT(*) AS n FROM users'),
     students: await one("SELECT COUNT(*) AS n FROM users WHERE role = 'student'"),
     admins: await one("SELECT COUNT(*) AS n FROM users WHERE role = 'admin'"),
-    pro: await one("SELECT COUNT(*) AS n FROM users WHERE plan = 'pro'"),
+    pro: await one(
+      "SELECT COUNT(*) AS n FROM users WHERE plan = 'pro' AND (plan_expires_at IS NULL OR plan_expires_at > ?)",
+      [now()]
+    ),
+    // عدّاد منفصل لمن انتهت صلاحيتهم (computeStatus يعتبرهم expired رغم بقاء plan='pro' في القاعدة)
+    proExpired: await one(
+      "SELECT COUNT(*) AS n FROM users WHERE plan = 'pro' AND plan_expires_at IS NOT NULL AND plan_expires_at <= ?",
+      [now()]
+    ),
     newThisWeek: await one('SELECT COUNT(*) AS n FROM users WHERE created_at >= ?', [weekAgo]),
     attempts: await one('SELECT COUNT(*) AS n FROM quiz_attempts'),
     avgPercent: Math.round(Number((await db.get('SELECT AVG(percent) AS a FROM quiz_attempts')).a) || 0),
@@ -276,17 +331,18 @@ app.get('/api/admin/stats', requireAdminApi, async (req, res) => {
 
 app.get('/api/admin/users', requireAdminApi, async (req, res) => {
   const q = String(req.query.q ?? '').trim().toLowerCase();
-  const rows = q
-    ? await db.all(
-        `SELECT id, name, email, role, plan, plan_expires_at, trial_ends_at, is_active, created_at, last_login_at
-           FROM users WHERE lower(name) LIKE ? OR lower(email) LIKE ?
-          ORDER BY id DESC LIMIT 200`,
-        [`%${q}%`, `%${q}%`]
-      )
-    : await db.all(
-        `SELECT id, name, email, role, plan, plan_expires_at, trial_ends_at, is_active, created_at, last_login_at
-           FROM users ORDER BY id DESC LIMIT 200`
-      );
+  // ترقيم صفحات: الحد نفسه السابق (200) لكل صفحة — السلوك الافتراضي دون ?page= يبقى كما كان
+  const perPage = 200;
+  const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+  const cond = q ? 'WHERE lower(name) LIKE ? OR lower(email) LIKE ?' : '';
+  const condParams = q ? [`%${q}%`, `%${q}%`] : [];
+  const total = Number((await db.get(`SELECT COUNT(*) AS n FROM users ${cond}`, condParams)).n);
+  const rows = await db.all(
+    `SELECT id, name, email, role, plan, plan_expires_at, trial_ends_at, is_active, grade, created_at, last_login_at
+       FROM users ${cond}
+      ORDER BY id DESC LIMIT ? OFFSET ?`,
+    [...condParams, perPage, (page - 1) * perPage]
+  );
   res.json({
     users: rows.map((u) => ({
       id: u.id,
@@ -296,10 +352,16 @@ app.get('/api/admin/users', requireAdminApi, async (req, res) => {
       plan: u.plan,
       planExpiresAt: u.plan_expires_at || null,
       trialEndsAt: u.trial_ends_at || null,
+      grade: u.grade || '',
       isActive: !!u.is_active,
       createdAt: u.created_at,
       lastLoginAt: u.last_login_at || null,
     })),
+    total,
+    page,
+    perPage,
+    totalPages: Math.max(1, Math.ceil(total / perPage)),
+    hasMore: page * perPage < total,
   });
 });
 
@@ -330,6 +392,51 @@ app.post('/api/admin/users/:id/plan', requireAdminApi, async (req, res) => {
   }
   await db.run("UPDATE users SET plan = 'free', plan_expires_at = NULL WHERE id = ?", [user.id]);
   res.json({ ok: true, plan: 'free' });
+});
+
+// تعديل صف طالب من لوحة المدير (قيمة فارغة = بلا صف)
+app.post('/api/admin/users/:id/grade', requireAdminApi, async (req, res) => {
+  const id = Number(req.params.id);
+  const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
+  if (!user) return res.status(404).json({ error: 'المستخدم غير موجود.' });
+  const grade = String(req.body?.grade ?? '').trim();
+  if (grade && !catalog.getCatalog().stages.some((st) => st.name === grade))
+    return res.status(400).json({ error: 'قيمة الصف الدراسي غير معروفة.' });
+  await db.run('UPDATE users SET grade = ? WHERE id = ?', [grade || null, user.id]);
+  res.json({ ok: true, grade: grade || '' });
+});
+
+// إعادة تعيين كلمة المرور لأي مستخدم من لوحة المدير:
+// يحدد المدير كلمة أو يتركها فارغة ليُولَّدت كلمة مؤقتة — تُعاد في الاستجابة مرة واحدة فقط (لا بريد)
+const TEMP_PW_ALPHABET = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789';
+app.post('/api/admin/users/:id/password', requireAdminApi, async (req, res) => {
+  const id = Number(req.params.id);
+  const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
+  if (!user) return res.status(404).json({ error: 'المستخدم غير موجود.' });
+
+  const provided = typeof req.body?.password === 'string' ? req.body.password : '';
+  let temporary = null;
+  if (provided) {
+    const policyErr = passwordPolicyError(provided);
+    if (policyErr) return res.status(400).json({ error: policyErr });
+  } else {
+    // كلمة مؤقتة عشوائية (10 محارف) تضمن سياسة الأحرف+الأرقام
+    const bytes = require('node:crypto').randomBytes(10);
+    let pw = [...bytes].map((b) => TEMP_PW_ALPHABET[b % TEMP_PW_ALPHABET.length]).join('');
+    if (!/\d/.test(pw)) pw = '7' + pw.slice(1);
+    if (!/[\p{L}]/u.test(pw)) pw = pw.slice(0, -1) + 'a';
+    temporary = pw;
+  }
+
+  const password = provided || temporary;
+  await db.run('UPDATE users SET password_hash = ? WHERE id = ?', [auth.hashPassword(password), user.id]);
+  // سحب جلسات المستخدم المُعاد تعيينه (إن كان المدير يصفّر حسابه هو فتبقى جلسته الحالية)
+  if (user.id !== req.user.id) await db.run('DELETE FROM sessions WHERE user_id = ?', [user.id]);
+  res.json({
+    ok: true,
+    generated: !provided,
+    temporaryPassword: temporary, // تُعرض مرة واحدة في الواجهة ثم لا يمكن استرجاعها
+  });
 });
 
 /* ---------- إدارة: مفاتيح تسجيل الدخول الاجتماعي ---------- */
@@ -408,15 +515,8 @@ app.get('/api/health', async (req, res) => {
   } catch {
     dbOk = false;
   }
-  const commit = (process.env.RENDER_GIT_COMMIT || '').slice(0, 7) || null;
-  res.status(dbOk ? 200 : 500).json({
-    ok: dbOk,
-    version: require('./package.json').version,
-    commit,
-    driver: db.driver,
-    baseUrl: baseUrl(req), // العنوان الفعّال المُستخدَم في روابط إعادة التوجيه (BASE_URL أو من الطلب)
-    time: new Date().toISOString(),
-  });
+  // استجابة مُقلّصة: لا نسخة/commit/driver/baseUrl للعموم (تقرير التدقيق الأمني P3-14)
+  res.status(dbOk ? 200 : 500).json({ ok: dbOk });
 });
 
 /* ---------- الصفحات ---------- */
@@ -505,6 +605,19 @@ async function ensureAdminFromEnv() {
 async function boot() {
   await db.initDb();
   await ensureAdminFromEnv();
+  // تنظيف الجلسات المنتهية: عند الإقلاع ثم كل ساعة (يعمل على PostgreSQL و SQLite)
+  const cleanupSessions = async () => {
+    try {
+      const n = await auth.cleanupExpiredSessions();
+      if (n > 0) console.log(`[sessions] حُذفت ${n} جلسة منتهية.`);
+    } catch (err) {
+      console.error('[sessions] فشل التنظيف الدوري:', err.message);
+    }
+  };
+  await cleanupSessions();
+  const sessionTimer = setInterval(cleanupSessions, 60 * 60 * 1000);
+  if (typeof sessionTimer.unref === 'function') sessionTimer.unref();
+
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`\n  مُذاكِر — يعمل الآن على:  http://localhost:${PORT}  (قاعدة البيانات: ${db.driver})\n`);
     if (!ON_RENDER) {

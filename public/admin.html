@@ -49,7 +49,8 @@
     <div class="stats" id="stats">
       <div class="stat"><div class="n" id="stUsers">—</div><div class="l">إجمالي المستخدمين</div></div>
       <div class="stat"><div class="n" id="stStudents">—</div><div class="l">الطلاب</div></div>
-      <div class="stat"><div class="n" id="stPro">—</div><div class="l">مشتركو الخطة المميزة</div></div>
+      <div class="stat"><div class="n" id="stPro">—</div><div class="l">مشتركو الخطة المميزة (فعّالون)</div></div>
+      <div class="stat"><div class="n" id="stProExpired">—</div><div class="l">مشتركون منتهو الصلاحية</div></div>
       <div class="stat"><div class="n" id="stWeek">—</div><div class="l">حسابات جديدة هذا الأسبوع</div></div>
       <div class="stat"><div class="n" id="stActive">—</div><div class="l">طلاب نشطون هذا الأسبوع</div></div>
       <div class="stat"><div class="n" id="stSubjects">—</div><div class="l">مواد منشورة</div></div>
@@ -113,16 +114,18 @@
             <th>البريد الإلكتروني</th>
             <th>الدور</th>
             <th>الخطة</th>
+            <th>الصف</th>
             <th>تاريخ التسجيل</th>
             <th>آخر دخول</th>
             <th>إجراءات</th>
           </tr>
         </thead>
         <tbody id="usersBody">
-          <tr><td colspan="8"><div class="empty">جارٍ التحميل…</div></td></tr>
+          <tr><td colspan="9"><div class="empty">جارٍ التحميل…</div></td></tr>
         </tbody>
       </table>
     </div>
+    <div id="usersPager" style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"></div>
     </section>
 
     <section class="apane hidden" id="pane-content">

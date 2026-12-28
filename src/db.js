@@ -152,6 +152,7 @@ const SQLITE_SCHEMA = `
     role            TEXT    NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'admin')),
     plan            TEXT    NOT NULL DEFAULT 'free'  CHECK (plan IN ('free', 'pro')),
     plan_expires_at TEXT,
+    grade           TEXT,
     is_active       INTEGER NOT NULL DEFAULT 1,
     created_at      TEXT    NOT NULL,
     last_login_at   TEXT
@@ -164,6 +165,7 @@ const SQLITE_SCHEMA = `
     expires_at TEXT    NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
+  CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
 
   CREATE TABLE IF NOT EXISTS codes (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -364,6 +366,8 @@ async function initDb() {
   for (const stmt of [
     'ALTER TABLE users ADD COLUMN trial_ends_at TEXT',
     "ALTER TABLE quizzes ADD COLUMN category TEXT NOT NULL DEFAULT 'practice'",
+    // الصف الدراسي للطالب (نظير migration 005_user_grade.sql على PostgreSQL)
+    'ALTER TABLE users ADD COLUMN grade TEXT',
   ]) {
     try {
       sqlite.exec(stmt);

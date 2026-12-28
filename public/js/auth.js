@@ -132,6 +132,7 @@ signupForm.addEventListener('submit', async (e) => {
   const name = nameEl.value.trim().replace(/\s+/g, ' ');
   const email = emailEl.value.trim().toLowerCase();
   const password = passEl.value;
+  const grade = $('#signupGrade').value;
 
   if (name.length < 2) return markInvalid(nameEl, true, 'اكتب اسمك الكامل (حرفان على الأقل).');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return markInvalid(emailEl, true, 'صيغة البريد الإلكتروني غير صحيحة.');
@@ -139,11 +140,12 @@ signupForm.addEventListener('submit', async (e) => {
   if (!/\p{L}/u.test(password) || !/\d/.test(password))
     return markInvalid(passEl, true, 'كلمة المرور يجب أن تحتوي على أحرف وأرقام معًا.');
   if (password !== confirmEl.value) return markInvalid(confirmEl, true, 'كلمتا المرور غير متطابقتين.');
+  if (!grade) return markInvalid($('#signupGrade'), true, 'اختر صفك الدراسي.');
 
   const btn = $('#signupBtn');
   setLoading(btn, true);
   try {
-    await postJson('/api/auth/signup', { name, email, password });
+    await postJson('/api/auth/signup', { name, email, password, grade });
     btn.innerHTML = '<span class="spinner"></span>';
     location.href = '/app';
   } catch (err) {
@@ -210,6 +212,25 @@ function showOauthErrorFromUrl() {
   const qs = params.toString();
   history.replaceState(null, '', location.pathname + (qs ? `?${qs}` : ''));
 }
+
+/* ---------- قائمة الصفوف في نموذج إنشاء الحساب (من كتالوج المناهج) ---------- */
+
+(async () => {
+  const sel = $('#signupGrade');
+  if (!sel) return;
+  try {
+    const res = await fetch('/api/catalog');
+    const { stages } = await res.json();
+    for (const st of stages || []) {
+      const opt = document.createElement('option');
+      opt.value = st.name;
+      opt.textContent = st.name;
+      sel.appendChild(opt);
+    }
+  } catch {
+    /* فشل التحميل: يبقى الخيار الوحيد ويظهر تحقق «اختر صفك الدراسي» عند الإرسال */
+  }
+})();
 
 loadProviders();
 showOauthErrorFromUrl();
