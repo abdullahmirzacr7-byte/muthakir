@@ -241,7 +241,7 @@
   max-width: var(--read-width);
   margin-inline: auto;
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  margin: var(--sp-3) 0 var(--sp-6);
+  margin-block: var(--sp-3) var(--sp-6);
   padding-bottom: var(--sp-5);
   border-bottom: 1px solid var(--line);
   color: var(--muted); font-size: var(--fs-xs);
@@ -511,7 +511,7 @@
 .quiz-bar .qprog i { display: block; height: 100%; width: 0; background: var(--brand); border-radius: inherit; transition: width var(--dur-3) var(--ease-out); }
 .quiz-bar .btn { padding: 9px 18px; }
 
-.q-card { padding: var(--sp-5); margin-bottom: var(--sp-3); }
+.q-card { padding: var(--sp-5); margin-bottom: var(--sp-3); scroll-margin-bottom: 96px; }
 .q-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: var(--sp-4); }
 .q-num {
   flex: 0 0 28px; height: 28px;
@@ -524,6 +524,7 @@
 .q-text { flex: 1; font-weight: 600; font-size: var(--fs-base); line-height: 1.85; }
 .q-opts { display: flex; flex-direction: column; gap: 8px; }
 .q-opt {
+  position: relative;
   display: flex; align-items: center; gap: 12px;
   padding: 11px 14px;
   border: 1px solid var(--line-2);
@@ -537,14 +538,22 @@
 .q-opt:hover { border-color: var(--brand); background: var(--card-2); }
 .q-opt:active { transform: scale(.995); }
 .q-opt input { accent-color: var(--brand); width: 18px; height: 18px; flex: none; margin: 0; }
+/* خيارات الاختيار من متعدد: دائرة الحرف هي مؤشّر الاختيار (نخفي زر الراديو الأصلي) */
+.q-opt:has(.opt-key) input[type="radio"] {
+  position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none;
+}
 .q-opt .opt-key {
-  flex: none; width: 26px; height: 26px;
+  flex: none; width: 30px; height: 30px;
   display: grid; place-items: center;
   border-radius: 50%;
-  background: var(--bg-2); color: var(--ink-2);
-  font-size: var(--fs-2xs); font-weight: 600;
+  background: var(--card); color: var(--ink-2);
+  border: 1.5px solid var(--line-2);
+  font-size: var(--fs-sm); font-weight: 600;
+  transition: background var(--dur-2), color var(--dur-2), border-color var(--dur-2);
 }
-.q-opt:has(input:checked) .opt-key { background: var(--brand); color: var(--brand-ink); }
+.q-opt:hover .opt-key { border-color: var(--brand); }
+.q-opt:has(input:checked) .opt-key { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+.q-opt:has(input:focus-visible) { border-color: var(--brand); box-shadow: var(--ring); }
 .q-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); box-shadow: var(--ring); }
 #quizQuestions { padding-bottom: 8px; }
 .q-short-input {
@@ -833,6 +842,7 @@
 .plan li.off { color: var(--muted); }
 .plan li.off .ic { color: var(--muted); }
 .plan .btn { width: 100%; padding: 12px 18px; }
+.plan .price + .btn { margin-top: var(--sp-4); }
 .plan .plan-note { font-size: var(--fs-2xs); color: var(--muted); margin: var(--sp-3) 0 0; line-height: 1.9; }
 .plan.pro {
   order: -1;

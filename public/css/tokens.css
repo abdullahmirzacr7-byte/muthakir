@@ -113,6 +113,10 @@
   --z-modal: 60;
   --z-toast: 70;
 
+  /* ---- أيقونات السمة (mask) ---- */
+  --ico-moon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z'/%3E%3C/svg%3E");
+  --ico-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41'/%3E%3C/svg%3E");
+
   /* ---- تدرّج الهوية (للشعار والألواح فقط، ليس لكل شيء) ---- */
   --grad-brand: linear-gradient(150deg, #15936e 0%, #0e6b50 46%, #083f30 100%);
   --grad-panel: radial-gradient(1100px 620px at 88% -12%, rgba(46, 196, 148, .30), transparent 62%),

@@ -196,8 +196,16 @@ pre { font-family: var(--font-mono); }
 .icon-btn .ic { width: 19px; height: 19px; }
 
 /* زر تبديل السمة: يكتب theme.js نصًّا فقط للأزرار غير .theme-btn */
-.theme-btn::before { content: "☀️"; font-size: 15px; line-height: 1; }
-html:not([data-theme="dark"]) .theme-btn::before { content: "🌙"; }
+.theme-btn::before {
+  content: ""; display: block; width: 19px; height: 19px;
+  background: currentColor;
+  -webkit-mask: var(--ico-sun) center / contain no-repeat;
+  mask: var(--ico-sun) center / contain no-repeat;
+}
+html:not([data-theme="dark"]) .theme-btn::before {
+  -webkit-mask-image: var(--ico-moon);
+  mask-image: var(--ico-moon);
+}
 
 .spinner {
   width: 18px; height: 18px; flex: none;
@@ -648,7 +656,7 @@ td b { color: var(--ink); }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--r-xl);
-  box-shadow: var(--shadow-3);
+  box-shadow: var(--shadow-2);
   padding: clamp(22px, 3vw, 34px);
 }
 .auth-head { margin-bottom: var(--sp-5); }
@@ -705,7 +713,7 @@ td b { color: var(--ink); }
 
 .divider {
   display: flex; align-items: center; gap: 12px;
-  color: var(--muted); font-size: var(--fs-2xs);
+  color: var(--muted); font-size: var(--fs-xs);
   margin: 2px 0 var(--sp-4);
 }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }

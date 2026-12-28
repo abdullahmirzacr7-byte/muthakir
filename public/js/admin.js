@@ -69,7 +69,7 @@ async function loadStats() {
     $('#stAvg').textContent = (s.avgPercent ?? 0) + '%';
     $('#stActive').textContent = s.activeThisWeek ?? '—';
   }
-  $('#refreshedAt').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA');
+  $('#refreshedAt').textContent = 'آخر تحديث: ' + new Date().toLocaleTimeString('ar-SA-u-nu-latn');
 }
 
 async function loadUsers() {
@@ -265,7 +265,7 @@ function renderUpdate(d) {
   }
 
   $('#updChecked').textContent = u.checkedAt
-    ? new Date(u.checkedAt).toLocaleTimeString('ar-SA')
+    ? new Date(u.checkedAt).toLocaleTimeString('ar-SA-u-nu-latn')
     : '—';
 }
 
